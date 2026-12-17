@@ -1,0 +1,846 @@
+{
+ "_leia": "Conteúdo do Guia do Rosa. 'notas': uma por direção de onde o vento vem, na ordem de 'direcoes' (3 = ótimo, 2 = bom, 1 = regular, 0 = ruim); null = praia ainda sem nota de vento. 'perfis' é interno e nunca aparece: S = sossegada, T = com trilha, F = vista para fotos, A = com agito. Só entram em 'fatos' informações confirmadas. Praias: 'so_trilha' = só se chega a pé (sai do 'Vá para' quando chove). 'comer_revisado' = mês da última revisão do Onde comer. Trilhas: 'inicio' = texto buscado no mapa para chegar ao começo. 'comer' vem do guia gastronômico do anfitrião: 'secao' (ids de 'secoes'), 'regiao' (ids de 'regioes'), 'preco' 1 a 3 (● até R$60 · ●● 60–130 · ●●● acima de 130 por pessoa), 'mapa' null = sem endereço (delivery). 'epocas': experiências e épocas do ano.",
+ "ponto": {
+  "lat": -28.11,
+  "lon": -48.65
+ },
+ "vento_forte_nos": 20,
+ "vento_fraco_nos": 5,
+ "direcoes": [
+  "N",
+  "NNE",
+  "NE",
+  "ENE",
+  "L",
+  "ESE",
+  "SE",
+  "SSE",
+  "S",
+  "SSO",
+  "SO",
+  "OSO",
+  "O",
+  "ONO",
+  "NO",
+  "NNO"
+ ],
+ "praias": [
+  {
+   "id": "siriu",
+   "nome": "Siriú",
+   "abre": "L",
+   "mapa": "Praia do Siriú, Garopaba SC",
+   "notas": [1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1],
+   "km": null,
+   "perfis": "",
+   "agua": {"pt": "Monitorada pelo IMA (ponto na Estrada Geral da Praia do Siriú).", "es": "Monitoreada por el IMA (punto en la Estrada Geral da Praia do Siriú)."},
+   "resumo": {"pt": "Praia cercada por grandes dunas, onde se pratica sandboard.", "es": "Playa rodeada de grandes dunas, donde se practica sandboard."},
+   "fatos": [
+    {"pt": "As Dunas do Siriú são grandes e é ali que se pratica sandboard.", "es": "Las Dunas do Siriú son grandes y ahí se practica sandboard."},
+    {"pt": "Acesso de carro sem dificuldade; só há trânsito nos horários de pico.", "es": "Acceso en auto sin dificultad; solo hay tránsito en horas pico."}
+   ],
+   "dif": 1
+  },
+  {
+   "id": "garopaba",
+   "nome": "Garopaba centro",
+   "abre": "NE",
+   "mapa": "Praia Central de Garopaba SC",
+   "notas": [1,0,0,0,3,3,3,3,3,3,2,2,2,1,1,1],
+   "km": null,
+   "perfis": "",
+   "agua": {"pt": "Monitorada pelo IMA em dois pontos: em frente à praça e na Rua Lauro Severiano Müller. Os dois podem ter resultados diferentes.", "es": "Monitoreada por el IMA en dos puntos: frente a la plaza y en la Rua Lauro Severiano Müller. Pueden tener resultados distintos."},
+   "resumo": {"pt": "A praia mais urbanizada de Garopaba, com mar calmo e calçadão.", "es": "La playa más urbanizada de Garopaba, con mar calmo y rambla."},
+   "fatos": [
+    {"pt": "Mar calmo, bom para banho.", "es": "Mar calmo, bueno para bañarse."},
+    {"pt": "Calçadão, bares, restaurantes e comércio do centro.", "es": "Rambla, bares, restaurantes y comercios del centro."},
+    {"pt": "Acesso de carro sem dificuldade; só há trânsito nos horários de pico.", "es": "Acceso en auto sin dificultad; solo hay tránsito en horas pico."}
+   ],
+   "dif": 1
+  },
+  {
+   "id": "silveira",
+   "nome": "Silveira",
+   "abre": "SE",
+   "mapa": "Praia da Silveira, Garopaba SC",
+   "notas": [3,3,3,3,1,0,0,0,0,1,1,1,3,3,3,3],
+   "km": 9.1,
+   "perfis": "SF",
+   "dif": 2,
+   "dist": {"pt": "cerca de 9 km", "es": "unos 9 km"},
+   "melhor": {"pt": "Manhã; fim de tarde para fotos do alto.", "es": "Mañana; atardecer para fotos desde arriba."},
+   "resumo": {"pt": "Surf de nível e mar forte, perto do centro de Garopaba, com ladeira íngreme na chegada.", "es": "Surf de nivel y mar fuerte, cerca del centro de Garopaba, con una bajada empinada al llegar."},
+   "fatos": [
+    {"pt": "Fica a cerca de 2 a 2,5 km do centro de Garopaba.", "es": "Está a unos 2 a 2,5 km del centro de Garopaba."},
+    {"pt": "Ladeira íngreme na chegada.", "es": "Bajada empinada al llegar."},
+    {"pt": "Surf de nível e mar forte: atenção no banho.", "es": "Surf de nivel y mar fuerte: cuidado al bañarse."},
+    {"pt": "O trecho final até a areia é uma estradinha de terra curta.", "es": "El último tramo hasta la arena es un caminito de tierra corto."}
+   ],
+   "trilhas": [
+    "guardiao"
+   ]
+  },
+  {
+   "id": "vigia",
+   "nome": "Vigia",
+   "abre": "",
+   "mapa": "Praia da Vigia, Garopaba SC",
+   "notas": null,
+   "km": 10.2,
+   "perfis": "SF",
+   "dif": 1,
+   "dist": {"pt": "cerca de 10 km", "es": "unos 10 km"},
+   "melhor": {"pt": "Dias de semana, de manhã ou no pôr do sol.", "es": "Días de semana, a la mañana o al atardecer."},
+   "resumo": {"pt": "Prainha com inscrições rupestres e oficina lítica, de onde sai a trilha do Guardião do Sol.", "es": "Playita con inscripciones rupestres y taller lítico, de donde sale el sendero del Guardião do Sol."},
+   "fatos": [
+    {"pt": "Inscrições rupestres e oficina lítica, deixadas por povos antigos.", "es": "Inscripciones rupestres y taller lítico de pueblos antiguos."},
+    {"pt": "Mar calmo.", "es": "Mar calmo."},
+    {"pt": "Estacionamento pequeno perto da entrada.", "es": "Estacionamiento chico cerca de la entrada."},
+    {"pt": "Na temporada da tainha, pescadores acampam na praia.", "es": "En temporada de lisa, los pescadores acampan en la playa."},
+    {"pt": "A Ponta da Vigia é ponto de avistamento de baleias-francas, de julho a novembro.", "es": "La Ponta da Vigia es un punto para avistar ballenas francas, de julio a noviembre."}
+   ],
+   "agua": {"pt": "Monitorada pelo IMA, em frente ao acesso principal.", "es": "Monitoreada por el IMA, frente al acceso principal."},
+   "trilhas": [
+    "guardiao"
+   ]
+  },
+  {
+   "id": "amores",
+   "nome": "Praia dos Amores",
+   "abre": "",
+   "mapa": "Praia dos Amores, Imbituba SC",
+   "notas": null,
+   "km": 10.4,
+   "perfis": "T",
+   "dif": 3,
+   "dist": {"pt": "cerca de 10 km", "es": "unos 10 km"},
+   "melhor": {"pt": "Manhã, com mar calmo.", "es": "Mañana, con mar calmo."},
+   "resumo": {"pt": "Prainha de cerca de 50 m entre morros, alcançada por uma trilha curta a partir da Ribanceira.", "es": "Playita de unos 50 m entre morros, a la que se llega por un sendero corto desde Ribanceira."},
+   "fatos": [
+    {"pt": "Tem cerca de 50 m, espremida entre morros.", "es": "Tiene unos 50 m, encajada entre morros."},
+    {"pt": "Chega-se por uma trilha de cerca de 300 m a partir do canto da Praia da Ribanceira.", "es": "Se llega por un sendero de unos 300 m desde el extremo de la Praia da Ribanceira."},
+    {"pt": "Dá para seguir pelo costão até a Praia d'Água.", "es": "Se puede seguir por la costa rocosa hasta la Praia d'Água."}
+   ],
+   "so_trilha": true
+  },
+  {
+   "id": "vila",
+   "nome": "Praia da Vila (Imbituba)",
+   "abre": "",
+   "mapa": "Praia da Vila, Imbituba SC",
+   "notas": null,
+   "km": 14,
+   "perfis": "SF",
+   "dif": 1,
+   "dist": {"pt": "cerca de 14 km", "es": "unos 14 km"},
+   "melhor": {"pt": "Manhã para surf e trilha; de julho a novembro para baleias.", "es": "Mañana para surf y sendero; de julio a noviembre para ballenas."},
+   "resumo": {"pt": "Praia urbana de Imbituba, com estrutura completa e a Trilha do Farol.", "es": "Playa urbana de Imbituba, con toda la estructura y el Sendero del Faro."},
+   "fatos": [
+    {"pt": "Estrutura completa: estacionamento, calçadão, quiosques e restaurantes.", "es": "Estructura completa: estacionamiento, rambla, paradores y restaurantes."},
+    {"pt": "Dos costões da Praia da Vila e da Trilha do Farol avistam-se baleias-francas, de julho a novembro.", "es": "Desde las costas rocosas de la Praia da Vila y el Sendero del Faro se avistan ballenas francas, de julio a noviembre."}
+   ],
+   "trilhas": [
+    "farol"
+   ]
+  },
+  {
+   "id": "ferrugem",
+   "nome": "Ferrugem",
+   "abre": "ESE",
+   "mapa": "Praia da Ferrugem, Garopaba SC",
+   "notas": [2,2,2,1,0,0,1,1,1,1,1,2,2,2,2,2],
+   "km": 4.7,
+   "perfis": "FA",
+   "dif": 1,
+   "dist": {"pt": "cerca de 5 km", "es": "unos 5 km"},
+   "melhor": {"pt": "De dia para surf e praia; à noite, de dezembro ao Carnaval, para festa.", "es": "De día para surf y playa; de noche, de diciembre a Carnaval, para la fiesta."},
+   "resumo": {"pt": "Principal polo de vida noturna no verão, com piscinas naturais no canto sul.", "es": "El principal punto de vida nocturna en verano, con piscinas naturales en el extremo sur."},
+   "fatos": [
+    {"pt": "Principal polo de vida noturna da região no verão.", "es": "El principal punto de vida nocturna de la zona en verano."},
+    {"pt": "No canto sul: piscinas naturais, rancho de pesca e o sambaqui do Morro do Índio.", "es": "En el extremo sur: piscinas naturales, rancho de pesca y el sambaquí del Morro do Índio."}
+   ],
+   "agua": {"pt": "O mar da Ferrugem não tem ponto do IMA; a Lagoa da Ferrugem tem (Estrada Geral da Ferrugem).", "es": "El mar de Ferrugem no tiene punto del IMA; la Laguna de Ferrugem sí (Estrada Geral da Ferrugem)."}
+  },
+  {
+   "id": "barra",
+   "nome": "Barra",
+   "abre": "ESE",
+   "mapa": "Praia da Barra, Garopaba SC",
+   "notas": [0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1],
+   "km": 3.8,
+   "perfis": "SF",
+   "dif": 1,
+   "dist": {"pt": "cerca de 4 km", "es": "unos 4 km"},
+   "melhor": {"pt": "Manhã de verão com crianças; fim de tarde para fotos.", "es": "Mañana de verano con niños; atardecer para fotos."},
+   "trilhas": [
+    "caranha"
+   ],
+   "resumo": {"pt": "Praia tranquila onde a lagoa encontra o mar, com água rasa e quase sem ondas.", "es": "Playa tranquila donde la laguna se junta con el mar, con agua baja y casi sin olas."},
+   "fatos": [
+    {"pt": "Onde a lagoa encontra o mar, a água fica rasa e quase sem ondas: é procurada por famílias com crianças.", "es": "Donde la laguna se junta con el mar, el agua es baja y casi sin olas: la eligen familias con niños."},
+    {"pt": "O pequeno morro que a separa da Ferrugem é um sambaqui, antigo sítio dos povos indígenas.", "es": "El pequeño morro que la separa de Ferrugem es un sambaquí, antiguo sitio de pueblos indígenas."}
+   ]
+  },
+  {
+   "id": "ouvidor",
+   "nome": "Ouvidor",
+   "abre": "ENE",
+   "mapa": "Praia do Ouvidor, Garopaba SC",
+   "notas": [1,1,1,0,0,0,2,2,2,1,1,1,1,1,1,1],
+   "km": 2.6,
+   "perfis": "SF",
+   "dif": 2,
+   "dist": {"pt": "cerca de 2,6 km", "es": "unos 2,6 km"},
+   "melhor": {"pt": "Manhã. Com vento nordeste, prefira o canto norte.", "es": "Mañana. Con viento noreste, mejor el extremo norte."},
+   "resumo": {"pt": "Praia vizinha ao Grama e ponto de partida das trilhas para a Vermelha e a Caranha.", "es": "Playa vecina al Grama y punto de partida de los senderos a la Vermelha y la Caranha."},
+   "fatos": [
+    {"pt": "Dá para ir de carro até perto da areia; o trecho final é de estrada de terra.", "es": "Se llega en auto hasta cerca de la arena; el último tramo es de tierra."},
+    {"pt": "Ondas médias, que mudam bastante com o vento e a maré.", "es": "Olas medianas, que cambian bastante con el viento y la marea."}
+   ],
+   "trilhas": ["vermelha", "caranha"]
+  },
+  {
+   "id": "vermelha",
+   "nome": "Vermelha",
+   "abre": "ESE",
+   "mapa": "Praia Vermelha, Imbituba SC",
+   "notas": [3,3,3,3,0,0,0,3,3,3,3,3,3,3,3,3],
+   "km": 2.2,
+   "perfis": "T",
+   "dif": 3,
+   "dist": {"pt": "2,2 km de carro + trilha", "es": "2,2 km en auto + sendero"},
+   "melhor": {"pt": "Manhã cedo, para pegar sombra e praia vazia.", "es": "Temprano, para tener sombra y playa vacía."},
+   "resumo": {"pt": "Praia em área privada, sem comércio, que só se alcança a pé por trilha fácil.", "es": "Playa en área privada, sin comercios, a la que solo se llega a pie por un sendero fácil."},
+   "fatos": [
+    {"pt": "Só se chega a pé, por trilha, pelo Rosa Norte ou pelo Ouvidor.", "es": "Solo se llega a pie, por sendero, desde Rosa Norte o desde Ouvidor."},
+    {"pt": "Fica em propriedade privada.", "es": "Está en propiedad privada."},
+    {"pt": "Não há quiosques nem comércio: leve água e lanche.", "es": "No hay paradores ni comercios: llevá agua y algo para comer."}
+   ],
+   "agua": {"pt": "Sem ponto oficial de coleta do IMA.", "es": "Sin punto oficial de muestreo del IMA."},
+   "trilhas": [
+    "vermelha"
+   ],
+   "so_trilha": true
+  },
+  {
+   "id": "rosa-norte",
+   "nome": "Rosa Norte",
+   "abre": "SE",
+   "mapa": "Estacionamento Praia Rosa Norte e Lagoa do Meio",
+   "notas": [2,2,2,2,1,0,0,0,0,1,1,1,2,2,2,2],
+   "km": 2.2,
+   "perfis": "TSFA",
+   "dif": 2,
+   "dist": {"pt": "2,2 km · 6 min de carro", "es": "2,2 km · 6 min en auto"},
+   "melhor": {"pt": "Manhã. Evite fins de semana de janeiro e o Carnaval.", "es": "Mañana. Evitá los fines de semana de enero y Carnaval."},
+   "resumo": {"pt": "Canto norte do Rosa, sem carro na orla e pouca estrutura na areia; público jovem e surfista.", "es": "Extremo norte del Rosa, sin autos en la costa y poca estructura en la arena; público joven y surfista."},
+   "fatos": [
+    {"pt": "O estacionamento fica antes da praia, do outro lado do morro. É particular e pago (valor único), com chuveiro e banheiro.", "es": "El estacionamiento está antes de la playa, del otro lado del morro. Es privado y pago (tarifa única), con ducha y baño."},
+    {"pt": "Os carros ficam no alto do morro e o trecho final é a pé.", "es": "Los autos quedan arriba del morro y el último tramo es a pie."},
+    {"pt": "Não se circula de carro na orla: só há entradas norte e sul.", "es": "No se circula en auto por la costa: solo hay entradas norte y sur."},
+    {"pt": "Na alta temporada as ruas congestionam e a vaga é disputada.", "es": "En temporada alta las calles se congestionan y cuesta encontrar lugar."},
+    {"pt": "Piscina natural: na bifurcação do início da trilha da Vermelha, cerca de 5 min e um caminho de pedras.", "es": "Piscina natural: en la bifurcación al inicio del sendero a la Vermelha, unos 5 min y un camino de piedras."},
+    {"pt": "Pouca estrutura na areia. Restaurantes e banheiros ficam no Rosa Sul.", "es": "Poca estructura en la arena. Restaurantes y baños están en Rosa Sul."},
+    {"pt": "Na maré alta sobra pouca areia seca e passa-se por pedras.", "es": "Con marea alta queda poca arena seca y hay que pasar por piedras."},
+    {"pt": "Público jovem e surfista.", "es": "Público joven y surfista."}
+   ],
+   "agua": {"pt": "Sem ponto oficial de coleta do IMA.", "es": "Sin punto oficial de muestreo del IMA."},
+   "trilhas": [
+    "vermelha"
+   ]
+  },
+  {
+   "id": "rosa-meio",
+   "nome": "Rosa Centro",
+   "abre": "ESE",
+   "mapa": "Praia do Rosa, Imbituba SC",
+   "notas": [1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1],
+   "km": null,
+   "perfis": "",
+   "resumo": {"pt": "Centro da praia do Rosa, com estacionamento pago e barzinhos com serviço na areia.", "es": "Centro de la playa del Rosa, con estacionamiento pago y barcitos con servicio en la arena."},
+   "fatos": [
+    {"pt": "O acesso é pelo estacionamento pago do meio da praia.", "es": "Se accede por el estacionamiento pago del medio de la playa."},
+    {"pt": "Tem uma série de barzinhos mais sofisticados, com serviço na areia.", "es": "Hay varios barcitos más sofisticados, con servicio en la arena."}
+   ]
+  },
+  {
+   "id": "lagoa-meio",
+   "nome": "Lagoa do Meio",
+   "abre": "lagoa",
+   "mapa": "Lagoa do Meio, Praia do Rosa SC",
+   "notas": [2,2,2,3,3,3,3,3,2,2,2,2,2,2,2,2],
+   "km": 2.2,
+   "perfis": "S",
+   "dif": 2,
+   "dist": {"pt": "2,2 km · pelo estacionamento do Rosa Norte", "es": "2,2 km · por el estacionamiento de Rosa Norte"},
+   "melhor": {"pt": "Tarde quente de verão.", "es": "Tarde calurosa de verano."},
+   "resumo": {"pt": "Lagoa no centro da praia do Rosa, entre o Norte e o Sul, com SUP e caiaque.", "es": "Laguna en el centro de la playa del Rosa, entre Norte y Sur, con SUP y kayak."},
+   "fatos": [
+    {"pt": "Fica no centro da praia e separa o Rosa Norte do Rosa Sul.", "es": "Está en el centro de la playa y separa Rosa Norte de Rosa Sul."},
+    {"pt": "Aluguel de SUP e caiaque na alta temporada.", "es": "Alquiler de SUP y kayak en temporada alta."}
+   ],
+   "agua": {"pt": "Sem ponto oficial de coleta do IMA. Antes de entrar na lagoa, vale olhar o boletim da semana.", "es": "Sin punto oficial de muestreo del IMA. Antes de entrar a la laguna, conviene mirar el boletín de la semana."}
+  },
+  {
+   "id": "rosa-sul",
+   "nome": "Rosa Sul",
+   "abre": "L",
+   "mapa": "Praia do Rosa Sul, Imbituba SC",
+   "notas": [1,1,1,0,0,0,2,2,2,2,3,3,3,3,3,3],
+   "km": 3.8,
+   "perfis": "SFA",
+   "dif": 1,
+   "dist": {"pt": "3,8 km · 10 min de carro", "es": "3,8 km · 10 min en auto"},
+   "melhor": {"pt": "Nascer do sol ou fim de tarde, e jantar no centrinho.", "es": "Amanecer o atardecer, y cena en el centrito."},
+   "resumo": {"pt": "Lado estruturado do Rosa, com mar mais manso, centrinho de duas ruas e balada no verão.", "es": "El lado con más estructura del Rosa, mar más manso, un centrito de dos calles y boliches en verano."},
+   "fatos": [
+    {"pt": "Centrinho de cerca de duas ruas com bares, restaurantes e lojas.", "es": "Centrito de unas dos calles con bares, restaurantes y tiendas."},
+    {"pt": "Mar mais manso no lado sul.", "es": "Mar más manso del lado sur."},
+    {"pt": "Algumas baladas no verão (a Ferrugem é mais festiva).", "es": "Algunos boliches en verano (Ferrugem es más fiestera)."},
+    {"pt": "O réveillon do Rosa é dos mais disputados de Santa Catarina.", "es": "El Año Nuevo del Rosa es de los más buscados de Santa Catarina."},
+    {"pt": "Dos costões do Rosa avistam-se baleias-francas, de julho a novembro.", "es": "Desde las costas rocosas del Rosa se avistan ballenas francas, de julio a noviembre."}
+   ],
+   "agua": {"pt": "Monitorada pelo IMA no canto sul, junto ao posto de guarda-vidas; costuma sair própria.", "es": "Monitoreada por el IMA en el extremo sur, junto al puesto de guardavidas; suele salir apta."},
+   "trilhas": [
+    "caminho-rei"
+   ]
+  },
+  {
+   "id": "luz",
+   "nome": "Luz",
+   "abre": "SE",
+   "mapa": "Praia da Luz, Imbituba SC",
+   "notas": [2,2,2,1,0,0,0,0,0,1,1,1,1,1,1,1],
+   "km": 3.9,
+   "perfis": "SF",
+   "dif": 2,
+   "dist": {"pt": "cerca de 4 km · ou 2 km a pé do Rosa Sul", "es": "unos 4 km · o 2 km a pie desde Rosa Sul"},
+   "melhor": {"pt": "Fim de tarde, para o pôr do sol. Tardes com vento para kite.", "es": "Atardecer, para la puesta de sol. Tardes con viento para kite."},
+   "resumo": {"pt": "Praia ampla e quase selvagem entre morros e a Lagoa de Ibiraquera.", "es": "Playa amplia y casi salvaje entre morros y la Laguna de Ibiraquera."},
+   "fatos": [
+    {"pt": "Praia ampla e quase selvagem, entre morros e a Lagoa de Ibiraquera.", "es": "Playa amplia y casi salvaje, entre morros y la Laguna de Ibiraquera."},
+    {"pt": "Dá para chegar de carro perto da areia.", "es": "Se llega en auto cerca de la arena."},
+    {"pt": "Lagoa de Ibiraquera, vizinha: kite, windsurf e SUP. É formada pelas lagoas de Cima, do Meio e de Baixo.", "es": "Laguna de Ibiraquera, al lado: kite, windsurf y SUP. La forman las lagunas de Cima, do Meio y de Baixo."},
+    {"pt": "Ponto de avistamento de baleias-francas, de julho a novembro.", "es": "Punto para avistar ballenas francas, de julio a noviembre."}
+   ],
+   "agua": {"pt": "A Praia do Luz não tem ponto do IMA. A Lagoa de Ibiraquera é monitorada perto da foz.", "es": "La Praia do Luz no tiene punto del IMA. La Laguna de Ibiraquera se monitorea cerca de la desembocadura."},
+   "trilhas": [
+    "caminho-rei"
+   ]
+  }
+ ],
+ "trilhas": [
+  {
+   "id": "vermelha",
+   "nome": "Rosa Norte → Praia Vermelha",
+   "dif": {"pt": "Fácil", "es": "Fácil"},
+   "ext": {"pt": "1,5 a 3 km só de ida, conforme o caminho · subida de 50 a 130 m", "es": "1,5 a 3 km solo ida, según el camino · subida de 50 a 130 m"},
+   "melhor": {"pt": "Manhã cedo, para pegar sombra e praia vazia.", "es": "Temprano, para tener sombra y playa vacía."},
+   "fatos": [
+    {"pt": "Começa no canto norte do Rosa Norte, com placa e passarela de madeira.", "es": "Empieza en el extremo norte de Rosa Norte, con cartel y pasarela de madera."},
+    {"pt": "Também dá para chegar pelo Ouvidor.", "es": "También se llega desde Ouvidor."},
+    {"pt": "Tem gente em qualquer horário do dia.", "es": "Hay gente a cualquier hora del día."},
+    {"pt": "Na bifurcação do início, cerca de 5 min e um caminho de pedras levam a uma piscina natural.", "es": "En la bifurcación del inicio, unos 5 min y un camino de piedras llevan a una piscina natural."},
+    {"pt": "Na Vermelha não há comércio: leve água.", "es": "En la Vermelha no hay comercios: llevá agua."},
+    {"pt": "É ponto de avistamento de baleias-francas, de julho a novembro.", "es": "Es un punto para avistar ballenas francas, de julio a noviembre."}
+   ],
+   "praias": ["rosa-norte", "vermelha", "ouvidor"],
+   "links": [
+    ["Wikiloc", "https://pt.wikiloc.com/wikiloc/map.do?q=praia%20vermelha%20rosa%20garopaba"]
+   ],
+   "inicio": "Estacionamento Praia Rosa Norte e Lagoa do Meio"
+  },
+  {
+   "id": "caminho-rei",
+   "nome": "Caminho do Rei (Rosa Sul → Luz)",
+   "dif": {"pt": "Fácil", "es": "Fácil"},
+   "ext": {"pt": "cerca de 2 km só de ida · circuito de 5 a 6 km", "es": "unos 2 km solo ida · circuito de 5 a 6 km"},
+   "melhor": {"pt": "Manhã cedo. Evite o meio-dia de verão (trechos sem sombra) e dias de chuva.", "es": "Temprano. Evitá el mediodía de verano (tramos sin sombra) y los días de lluvia."},
+   "fatos": [
+    {"pt": "Começa no Rosa Sul, na Rua Caminho do Rei.", "es": "Empieza en Rosa Sul, en la Rua Caminho do Rei."}
+   ],
+   "praias": ["rosa-sul", "luz"],
+   "links": [
+    ["Wikiloc", "https://pt.wikiloc.com/trilhas-trekking/trilha-caminho-do-rei-rosa-sul-praia-do-luz-28271810"]
+   ],
+   "inicio": "Rua Caminho do Rei, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "caranha",
+   "nome": "Trilha da Caranha (Ouvidor ↔ Barra)",
+   "dif": {"pt": "Moderada a difícil", "es": "Moderada a difícil"},
+   "ext": {"pt": "cerca de 1,8 km só de ida", "es": "unos 1,8 km solo ida"},
+   "melhor": {"pt": "Manhã cedo ou fim de tarde. Evite dias de chuva.", "es": "Temprano o al atardecer. Evitá los días de lluvia."},
+   "fatos": [
+    {"pt": "Liga o Ouvidor ao canto sul da Barra pelo costão, do lado da Ferrugem.", "es": "Une Ouvidor con el extremo sur de la Barra por la costa rocosa, del lado de Ferrugem."}
+   ],
+   "praias": ["ouvidor", "barra"],
+   "inicio": "Praia do Ouvidor, Garopaba SC"
+  },
+  {
+   "id": "guardiao",
+   "nome": "Guardião do Sol (Vigia → Silveira)",
+   "dif": {"pt": "Moderada a difícil", "es": "Moderada a difícil"},
+   "ext": {"pt": "3,5 a 4,3 km só de ida · conte 3 horas com paradas", "es": "3,5 a 4,3 km solo ida · calculá 3 horas con paradas"},
+   "melhor": {"pt": "Manhã cedo, com mar calmo, para aproveitar as piscinas.", "es": "Temprano, con mar calmo, para aprovechar las piscinas."},
+   "fatos": [
+    {"pt": "Liga a Vigia ao Silveira pelo costão.", "es": "Une la Vigia con Silveira por la costa rocosa."},
+    {"pt": "Piscinas naturais e inscrições rupestres no percurso.", "es": "Piscinas naturales e inscripciones rupestres en el recorrido."},
+    {"pt": "Pedra em forma de esfinge, o Guardião do Sol.", "es": "Una piedra con forma de esfinge, el Guardião do Sol."}
+   ],
+   "praias": ["vigia", "silveira"],
+   "inicio": "Praia da Vigia, Garopaba SC"
+  },
+  {
+   "id": "farol",
+   "nome": "Trilha do Farol (Praia da Vila)",
+   "dif": {"pt": "Moderada a difícil", "es": "Moderada a difícil"},
+   "ext": {"pt": "cerca de 3 km, conforme o caminho escolhido", "es": "unos 3 km, según el camino elegido"},
+   "melhor": {"pt": "Manhã.", "es": "Mañana."},
+   "fatos": [
+    {"pt": "Sai do canto norte da Praia da Vila, com dois caminhos: pelo costão ou pelo morro.", "es": "Sale del extremo norte de la Praia da Vila, con dos caminos: por la costa rocosa o por el morro."},
+    {"pt": "O caminho mais fácil leva cerca de 30 minutos até o farol.", "es": "El camino más fácil lleva unos 30 minutos hasta el faro."}
+   ],
+   "praias": [
+    "vila"
+   ],
+   "inicio": "Praia da Vila, Imbituba SC"
+  }
+ ],
+ "comer": [
+  {
+   "id": "refugio",
+   "nome": "Refúgio do Pescador",
+   "secao": "frutos",
+   "regiao": "rosa",
+   "onde": {"pt": "Praia do Rosa", "es": "Praia do Rosa"},
+   "desc": {"pt": "Mais de 20 anos de casa, horta própria e lareira. Peça a vieira com bacon ou o arroz de polvo.", "es": "Más de 20 años, huerta propia y hogar a leña. Pedí la vieira con panceta o el arroz con pulpo."},
+   "preco": 3,
+   "mapa": "Refúgio do Pescador, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "urucum",
+   "nome": "Urucum",
+   "secao": "frutos",
+   "regiao": "rosa",
+   "onde": {"pt": "Centrinho do Rosa", "es": "Centrito del Rosa"},
+   "desc": {"pt": "Moqueca capixaba do chef Rafael Miralha, servida em panela de barro; tem versão vegana. Esteve fechado para reforma no inverno, com reabertura prevista para a temporada 2026/27: confirme antes.", "es": "Moqueca capixaba del chef Rafael Miralha, servida en olla de barro; tiene versión vegana. Cerró por reforma en invierno y reabriría en la temporada 2026/27: confirmá antes."},
+   "preco": 3,
+   "mapa": "Restaurante Urucum, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "engenho",
+   "nome": "Engenho do Mar",
+   "secao": "frutos",
+   "regiao": "rosa",
+   "onde": {"pt": "Praia do Rosa", "es": "Praia do Rosa"},
+   "desc": {"pt": "Cozinha internacional com técnica brasileira e vista para a praia: spaghetti di mare e risoto de camarão.", "es": "Cocina internacional con técnica brasileña y vista a la playa: spaghetti di mare y risotto de camarón."},
+   "preco": 2,
+   "mapa": "Engenho do Mar, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "san-diego",
+   "nome": "San Diego",
+   "secao": "areia",
+   "regiao": "rosa",
+   "onde": {"pt": "Praia do Rosa", "es": "Praia do Rosa"},
+   "desc": {"pt": "Tex-mex e frutos do mar com vista panorâmica da praia; ótimo para almoço e drinks. Todos os dias, das 11 h às 17 h.", "es": "Tex-mex y mariscos con vista panorámica de la playa; ideal para almorzar y tomar algo. Todos los días, de 11 a 17 h."},
+   "preco": 2,
+   "mapa": "San Diego, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "maram",
+   "nome": "Maram Beach Garden",
+   "secao": "areia",
+   "regiao": "rosa",
+   "onde": {"pt": "Na areia da Praia do Rosa", "es": "En la arena de Praia do Rosa"},
+   "desc": {"pt": "Mesa direto na praia, com consumação mínima.", "es": "Mesa directo en la playa, con consumo mínimo."},
+   "preco": 3,
+   "mapa": "Maram Beach Garden, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "tartaruga",
+   "nome": "Restaurante Tartaruga",
+   "secao": "areia",
+   "regiao": "ibiraquera",
+   "onde": {"pt": "Praia de Ibiraquera", "es": "Praia de Ibiraquera"},
+   "desc": {"pt": "Frutos do mar em porções grandes para dividir. Sexta a domingo.", "es": "Mariscos en porciones grandes para compartir. De viernes a domingo."},
+   "preco": 2,
+   "mapa": "Restaurante Tartaruga, Ibiraquera, Imbituba SC"
+  },
+  {
+   "id": "ragu",
+   "nome": "Ragu Cucina",
+   "secao": "italiana",
+   "regiao": "rosa",
+   "onde": {"pt": "Praia do Rosa", "es": "Praia do Rosa"},
+   "desc": {"pt": "Massas e risotos caseiros; jantar todos os dias.", "es": "Pastas y risottos caseros; cena todos los días."},
+   "preco": 3,
+   "mapa": "Ragù Cucina, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "favaro",
+   "nome": "Fávarô Bistrô",
+   "secao": "italiana",
+   "regiao": "rosa",
+   "onde": {"pt": "Praia do Rosa", "es": "Praia do Rosa"},
+   "desc": {"pt": "Mediterrâneo dentro de um engenho centenário, com vista para a lagoa e o mar.", "es": "Mediterráneo dentro de un antiguo ingenio centenario, con vista a la laguna y al mar."},
+   "preco": 3,
+   "mapa": "Fávarô Bistrô, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "nonna",
+   "nome": "Cantina Nonna Ines",
+   "secao": "italiana",
+   "regiao": "ibiraquera",
+   "onde": {"pt": "Ibiraquera", "es": "Ibiraquera"},
+   "desc": {"pt": "Buffet italiano no almoço, ótimo custo-benefício.", "es": "Buffet italiano al mediodía, muy buena relación precio-calidad."},
+   "preco": 1,
+   "mapa": "Cantina Nonna Ines, Ibiraquera, Imbituba SC"
+  },
+  {
+   "id": "issho",
+   "nome": "Issho",
+   "secao": "japonesa",
+   "regiao": "rosa",
+   "onde": {"pt": "Praia do Rosa", "es": "Praia do Rosa"},
+   "desc": {"pt": "Japonês no meio da mata nativa; muita gente considera o melhor sushi da região.", "es": "Japonés en medio del monte nativo; muchos lo consideran el mejor sushi de la zona."},
+   "preco": 2,
+   "mapa": "Issho, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "sushi-rosa",
+   "nome": "Sushi Rosa",
+   "secao": "japonesa",
+   "regiao": "rosa",
+   "onde": {"pt": "Delivery", "es": "Delivery"},
+   "desc": {"pt": "Do chef Rafael Tanaka; entrega nos chalés.", "es": "Del chef Rafael Tanaka; entrega en los chalés."},
+   "preco": 2,
+   "mapa": null
+  },
+  {
+   "id": "peruano",
+   "nome": "Peruano Restaurante",
+   "secao": "japonesa",
+   "regiao": "rosa",
+   "onde": {"pt": "Entrada do Rosa Norte", "es": "Entrada de Rosa Norte"},
+   "desc": {"pt": "Ceviche, lomo saltado e pisco, de chef formado no Le Cordon Bleu. Aceita cães.", "es": "Ceviche, lomo saltado y pisco, de un chef formado en Le Cordon Bleu. Acepta perros."},
+   "preco": 2,
+   "mapa": "Peruano Restaurante, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "sea",
+   "nome": "Sea Restaurant",
+   "secao": "autoral",
+   "regiao": "ibiraquera",
+   "onde": {"pt": "Ibiraquera", "es": "Ibiraquera"},
+   "desc": {"pt": "Degustação autoral de sete etapas do chef Enzo Ceccin (ex-MasterChef Profissionais), só com reserva; o gelato de cogumelos é a assinatura da casa.", "es": "Degustación de autor en siete pasos del chef Enzo Ceccin (ex MasterChef Profesionales), solo con reserva; el gelato de hongos es la firma de la casa."},
+   "preco": 3,
+   "mapa": "Sea Restaurant, Ibiraquera, Imbituba SC"
+  },
+  {
+   "id": "nomad",
+   "nome": "NOMAD",
+   "secao": "autoral",
+   "regiao": "rosa",
+   "onde": {"pt": "Praia do Rosa", "es": "Praia do Rosa"},
+   "desc": {"pt": "Cozinha cosmopolita do chef Pedro Amaral (bao de peixe, paella de frutos do mar); bom para jantar a dois.", "es": "Cocina cosmopolita del chef Pedro Amaral (bao de pescado, paella de mariscos); ideal para cenar en pareja."},
+   "preco": 3,
+   "mapa": "Nomad, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "prazeres",
+   "nome": "Prazeres da Gastronomia",
+   "secao": "autoral",
+   "regiao": "garopaba",
+   "onde": {"pt": "Palhocinha, Garopaba", "es": "Palhocinha, Garopaba"},
+   "desc": {"pt": "Restaurante e escola de culinária: técnica francesa com sabores mediterrâneos; a chef Rô apresenta os pratos à mesa.", "es": "Restaurante y escuela de cocina: técnica francesa con sabores mediterráneos; la chef Rô presenta los platos en la mesa."},
+   "preco": 3,
+   "mapa": "Prazeres da Gastronomia, Garopaba SC"
+  },
+  {
+   "id": "warth",
+   "nome": "Warth Beef and Beer",
+   "secao": "carnes",
+   "regiao": "rosa",
+   "onde": {"pt": "Praia do Rosa", "es": "Praia do Rosa"},
+   "desc": {"pt": "Steakhouse rústica e caprichada.", "es": "Parrilla rústica y muy cuidada."},
+   "mapa": "Warth Beef and Beer, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "rincao",
+   "nome": "Rincão Parrilla",
+   "secao": "carnes",
+   "regiao": "garopaba",
+   "onde": {"pt": "Garopaba", "es": "Garopaba"},
+   "desc": {"pt": "Primeiro restaurante certificado de carne Hereford em SC.", "es": "Primer restaurante con certificación de carne Hereford en SC."},
+   "preco": 2,
+   "mapa": "Rincão Parrilla, Garopaba SC"
+  },
+  {
+   "id": "marca-toro",
+   "nome": "Marca Toro Parrilla",
+   "secao": "carnes",
+   "regiao": "garopaba",
+   "onde": {"pt": "Garopaba, Ora Garden", "es": "Garopaba, Ora Garden"},
+   "desc": {"pt": "Cortes na parrilla, nhoque e drinks.", "es": "Cortes a la parrilla, ñoquis y tragos."},
+   "mapa": "Marca Toro Parrilla, Garopaba SC"
+  },
+  {
+   "id": "chiang-mai",
+   "nome": "Chiang Mai",
+   "secao": "asiatica",
+   "regiao": "ibiraquera",
+   "onde": {"pt": "Ibiraquera", "es": "Ibiraquera"},
+   "desc": {"pt": "Tailandesa de chef; só jantar, de quarta a sábado.", "es": "Tailandesa de autor; solo cena, de miércoles a sábado."},
+   "preco": 3,
+   "mapa": "Chiang Mai Thai, Ibiraquera, Imbituba SC"
+  },
+  {
+   "id": "tigre",
+   "nome": "Tigre Asiático",
+   "secao": "asiatica",
+   "regiao": "rosa",
+   "onde": {"pt": "Centrinho do Rosa", "es": "Centrito del Rosa"},
+   "desc": {"pt": "Ambiente balinês; prefira os curries tailandeses e indonésios.", "es": "Ambiente balinés; mejor los curries tailandeses e indonesios."},
+   "preco": 2,
+   "mapa": "Tigre Asiático, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "mexicano",
+   "nome": "Recanto Mexicano",
+   "secao": "asiatica",
+   "regiao": "garopaba",
+   "onde": {"pt": "Campo Duna, Garopaba", "es": "Campo Duna, Garopaba"},
+   "desc": {"pt": "Mexicano artesanal.", "es": "Mexicano artesanal."},
+   "preco": 2,
+   "mapa": "Recanto Mexicano, Garopaba SC"
+  },
+  {
+   "id": "himola",
+   "nome": "Hímola Ristorante",
+   "secao": "pizza",
+   "regiao": "rosa",
+   "onde": {"pt": "Praia do Rosa", "es": "Praia do Rosa"},
+   "preco": 1,
+   "desc": {"pt": "Pizzas e cozinha italiana, no Rosa.", "es": "Pizzas y cocina italiana, en el Rosa."},
+   "mapa": "Hímola Ristorante, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "rosa-ventos",
+   "nome": "Rosa dos Ventos",
+   "secao": "pizza",
+   "regiao": "garopaba",
+   "onde": {"pt": "SC-434, Garopaba", "es": "SC-434, Garopaba"},
+   "desc": {"pt": "Longa fermentação (48 a 72 h) e ingredientes italianos, do chef Maurício de Oliveira.", "es": "Fermentación larga (48 a 72 h) e ingredientes italianos, del chef Maurício de Oliveira."},
+   "preco": 2,
+   "mapa": "Pizzaria Rosa dos Ventos, Garopaba SC"
+  },
+  {
+   "id": "grano",
+   "nome": "Grano Pizzeria Napoletana",
+   "secao": "pizza",
+   "regiao": "garopaba",
+   "onde": {"pt": "Garopaba", "es": "Garopaba"},
+   "desc": {"pt": "Napolitana de verdade, com farinha 00.", "es": "Napolitana de verdad, con harina 00."},
+   "preco": 2,
+   "mapa": "Grano Pizzeria Napoletana, Garopaba SC"
+  },
+  {
+   "id": "guna",
+   "nome": "Guna Hamburgueria",
+   "secao": "burger",
+   "regiao": "garopaba",
+   "onde": {"pt": "Garopaba", "es": "Garopaba"},
+   "desc": {"pt": "A mais popular da cidade, com carne na brasa e o aioli da casa. Todos os dias.", "es": "La más popular de la ciudad, con carne a la brasa y el alioli de la casa. Todos los días."},
+   "preco": 2,
+   "mapa": "Guna Hamburgueria, Garopaba SC"
+  },
+  {
+   "id": "sabor-sul",
+   "nome": "Hamburgueria Sabor do Sul",
+   "secao": "burger",
+   "regiao": "garopaba",
+   "onde": {"pt": "Campo Duna, Garopaba", "es": "Campo Duna, Garopaba"},
+   "desc": {"pt": "Perto dos chalés, com delivery.", "es": "Cerca de los chalés, con delivery."},
+   "preco": 1,
+   "mapa": "Hamburgueria Sabor do Sul, Campo Duna, Garopaba SC"
+  },
+  {
+   "id": "kumaras",
+   "nome": "Kumaras",
+   "secao": "veg",
+   "regiao": "garopaba",
+   "onde": {"pt": "Encantada, Garopaba", "es": "Encantada, Garopaba"},
+   "desc": {"pt": "Vegetariano com vista para a lagoa e os morros.", "es": "Vegetariano con vista a la laguna y los morros."},
+   "preco": 2,
+   "mapa": "Kumaras, Garopaba SC"
+  },
+  {
+   "id": "broto",
+   "nome": "Brotô",
+   "secao": "veg",
+   "regiao": "garopaba",
+   "onde": {"pt": "Garopaba", "es": "Garopaba"},
+   "desc": {"pt": "Comida natural com terraço.", "es": "Comida natural con terraza."},
+   "preco": 2,
+   "mapa": "Brotô Restaurante, Garopaba SC"
+  },
+  {
+   "id": "madre",
+   "nome": "Madre",
+   "secao": "veg",
+   "regiao": "rosa",
+   "onde": {"pt": "Perto do Centrinho do Rosa", "es": "Cerca del Centrito del Rosa"},
+   "desc": {"pt": "Buffet de almoço da chef Morgana, livre ou por quilo, com muitas opções vegetarianas e veganas; o ceviche de frutas é a estrela. Segunda a sábado, só almoço. Tem lareira e espaço para crianças.", "es": "Buffet de almuerzo de la chef Morgana, libre o por kilo, con muchas opciones vegetarianas y veganas; el ceviche de frutas es la estrella. De lunes a sábado, solo almuerzo. Tiene hogar a leña y espacio para niños."},
+   "preco": 1,
+   "mapa": "Madre, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "cafezao",
+   "nome": "Cafezão do Rosa",
+   "secao": "cafes",
+   "regiao": "rosa",
+   "onde": {"pt": "Praia do Rosa", "es": "Praia do Rosa"},
+   "desc": {"pt": "Café da manhã com waffle e terraço.", "es": "Desayuno con waffles y terraza."},
+   "preco": 1,
+   "mapa": "Cafezão do Rosa, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "mawa",
+   "nome": "Mawa Café",
+   "secao": "cafes",
+   "regiao": "rosa",
+   "onde": {"pt": "Rosa Norte", "es": "Rosa Norte"},
+   "desc": {"pt": "Café da manhã; bom para trabalhar no notebook.", "es": "Desayuno; bueno para trabajar con la notebook."},
+   "preco": 1,
+   "mapa": "MAWA Café, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "cafecito",
+   "nome": "Cafecito Co.",
+   "secao": "cafes",
+   "regiao": "garopaba",
+   "onde": {"pt": "Garopaba", "es": "Garopaba"},
+   "desc": {"pt": "Torrefação de cafés especiais, aberta todos os dias.", "es": "Tostadero de cafés de especialidad, abierto todos los días."},
+   "preco": 1,
+   "mapa": "Cafecito Co, Garopaba SC"
+  },
+  {
+   "id": "belem",
+   "nome": "Belém Bakery",
+   "secao": "padarias",
+   "regiao": "rosa",
+   "onde": {"pt": "Estrada do Rosa/Ouvidor", "es": "Camino del Rosa/Ouvidor"},
+   "desc": {"pt": "Padaria artesanal pertinho dos chalés; o croissant e o café são os destaques. Quarta a sábado.", "es": "Panadería artesanal muy cerca de los chalés; el croissant y el café son lo mejor. De miércoles a sábado."},
+   "preco": 1,
+   "mapa": "Belém Bakery, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "leggero",
+   "nome": "Leggero Bakery",
+   "secao": "padarias",
+   "regiao": "ibiraquera",
+   "onde": {"pt": "Ibiraquera", "es": "Ibiraquera"},
+   "desc": {"pt": "Fermentação natural; a mais perto do Rosa.", "es": "Masa madre; la más cercana al Rosa."},
+   "preco": 1,
+   "mapa": "Leggero Bakery, Ibiraquera, Imbituba SC"
+  },
+  {
+   "id": "pureza",
+   "nome": "Pureza Pães",
+   "secao": "padarias",
+   "regiao": "garopaba",
+   "onde": {"pt": "Garopaba", "es": "Garopaba"},
+   "desc": {"pt": "Fermentação natural e viennoiserie.", "es": "Masa madre y viennoiserie."},
+   "preco": 1,
+   "mapa": "Pureza Pães, Garopaba SC"
+  },
+  {
+   "id": "shakers",
+   "nome": "The Shakers",
+   "secao": "sorvetes",
+   "regiao": "garopaba",
+   "onde": {"pt": "Garopaba", "es": "Garopaba"},
+   "desc": {"pt": "Milkshakes e sorvetes; o mais famoso da cidade.", "es": "Milkshakes y helados; el más famoso de la ciudad."},
+   "preco": 1,
+   "mapa": "The Shakers, Garopaba SC"
+  },
+  {
+   "id": "gelomel",
+   "nome": "Gelomel",
+   "secao": "sorvetes",
+   "regiao": "garopaba",
+   "onde": {"pt": "Garopaba", "es": "Garopaba"},
+   "desc": {"pt": "Tradição desde 1977: restaurante e sorveteria na beira-mar e loja de sorvete artesanal no centro.", "es": "Tradición desde 1977: restaurante y heladería frente al mar y local de helado artesanal en el centro."},
+   "mapa": "Gelomel, Garopaba SC"
+  },
+  {
+   "id": "bukit",
+   "nome": "Bukit",
+   "secao": "bares",
+   "regiao": "rosa",
+   "onde": {"pt": "Centrinho do Rosa", "es": "Centrito del Rosa"},
+   "desc": {"pt": "Música ao vivo e bons drinks; aberto até tarde.", "es": "Música en vivo y buenos tragos; abierto hasta tarde."},
+   "preco": 2,
+   "mapa": "Bukit Steak n Beer, Praia do Rosa, Imbituba SC"
+  },
+  {
+   "id": "zado",
+   "nome": "Bar do Zado",
+   "secao": "bares",
+   "regiao": "ferrugem",
+   "onde": {"pt": "Canto da Praia da Ferrugem", "es": "Extremo de la Praia da Ferrugem"},
+   "desc": {"pt": "Clássico de fim de tarde; aceita cães e crianças.", "es": "Clásico del atardecer; acepta perros y niños."},
+   "preco": 1,
+   "mapa": "Bar do Zado, Praia da Ferrugem, Garopaba SC"
+  }
+ ],
+ "regioes": [
+  ["rosa", "Rosa", "Rosa"],
+  ["ibiraquera", "Ibiraquera", "Ibiraquera"],
+  ["garopaba", "Garopaba", "Garopaba"],
+  ["ferrugem", "Ferrugem", "Ferrugem"],
+  ["imbituba", "Imbituba", "Imbituba"],
+  ["siriu", "Siriú", "Siriú"]
+ ],
+ "secoes": [
+  ["frutos", "Frutos do mar e cozinha açoriana", "Mariscos y cocina azoriana", "Frutos do mar", "Mariscos"],
+  ["areia", "Pé na areia", "En la arena", "Pé na areia", "En la arena"],
+  ["italiana", "Italiana e mediterrânea", "Italiana y mediterránea", "Italiana", "Italiana"],
+  ["japonesa", "Japonesa, nikkei e peruana", "Japonesa, nikkei y peruana", "Japonesa e peruana", "Japonesa y peruana"],
+  ["autoral", "Autoral, bistrôs e vista", "De autor, bistrós y vista", "Autoral", "De autor"],
+  ["carnes", "Carnes e parrilla", "Carnes y parrilla", "Carnes", "Carnes"],
+  ["asiatica", "Asiática e outras cozinhas", "Asiática y otras cocinas", "Asiática e outras", "Asiática y otras"],
+  ["pizza", "Pizzarias", "Pizzerías", "Pizza", "Pizza"],
+  ["burger", "Hambúrgueres", "Hamburguesas", "Hambúrguer", "Hamburguesas"],
+  ["veg", "Vegetariana e natural", "Vegetariana y natural", "Vegetariana", "Vegetariana"],
+  ["cafes", "Cafés e brunch", "Cafés y brunch", "Cafés", "Cafés"],
+  ["padarias", "Padarias e confeitarias", "Panaderías y confiterías", "Padarias", "Panaderías"],
+  ["sorvetes", "Sorvetes e açaí", "Helados y açaí", "Sorvetes", "Helados"],
+  ["bares", "Bares", "Bares", "Bares", "Bares"]
+ ],
+ "epocas": [
+  {
+   "nome": {"pt": "Engenho e Alambique Vô Zéca", "es": "Ingenio y Alambique Vô Zéca"},
+   "desc": {"pt": "Alambique tradicional de cachaça artesanal na Estrada de Paulo Lopes, Garopaba. Aberto para visita de segunda a sábado, em horário comercial.", "es": "Alambique tradicional de cachaça artesanal en la Estrada de Paulo Lopes, Garopaba. Abierto para visitas de lunes a sábado, en horario comercial."},
+   "mapa": "Engenho Alambique Vô Zéca, Garopaba SC"
+  },
+  {
+   "nome": {"pt": "Safra da tainha (maio a julho)", "es": "Temporada de la lisa (mayo a julio)"},
+   "desc": {"pt": "Época da pesca artesanal de arrastão nas praias de Garopaba e Imbituba, quando a tainha fresca aparece nos cardápios.", "es": "Época de la pesca artesanal de arrastre en las playas de Garopaba e Imbituba, cuando la lisa fresca aparece en los menús."},
+   "meses": [5,6,7]
+  },
+  {
+   "nome": {"pt": "Garopaba Sabor (agosto a outubro)", "es": "Garopaba Sabor (agosto a octubre)"},
+   "desc": {"pt": "Circuito gastronômico da cidade, com cerca de 30 casas participantes.", "es": "Circuito gastronómico de la ciudad, con unas 30 casas participantes."},
+   "meses": [8,9,10]
+  },
+  {
+   "nome": {"pt": "Festival da Rota da Baleia Franca (setembro a outubro)", "es": "Festival de la Ruta de la Ballena Franca (septiembre a octubre)"},
+   "desc": {"pt": "Restaurantes de Garopaba, Imbituba e Laguna criam um prato temático a preço fixo, na temporada das baleias.", "es": "Restaurantes de Garopaba, Imbituba y Laguna crean un plato temático a precio fijo, en temporada de ballenas."},
+   "meses": [9,10]
+  }
+ ],
+ "comer_revisado": {"pt": "dez/2026", "es": "dic/2026"}
+}

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia do Rosa · Chalés Caramelo do Rosa</title>
+<meta name="theme-color" content="#f5eedd">
+<style>
+  :root { --marca:#b15f24; --marca-escura:#8a4518; --fundo:#f5eedd; --texto:#2a2420; --suave:#6b625a; --linha:rgba(177,95,36,.14);
+          --faixa:rgba(177,95,36,.13);
+          --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+          --otimo:#1f9d47; --bom:#b8e2a6; --regular:#fcd88a; --ruim:#e03b2c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--texto); min-height:100vh;
+         background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23b15f24' stroke-opacity='.09' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 30c30-10 60-10 90 0s60 10 90 0 45-8 60-4'/%3E%3Cpath d='M20 50c25-7 50-7 75 0'/%3E%3Cpath d='M120 92c30-10 60-10 90 0'/%3E%3Cpath d='M150 108c20-5 40-5 60 0'/%3E%3C/g%3E%3C/svg%3E") repeat, linear-gradient(180deg,#f5eedd 0%,#f0dfc4 45%,#e9cfac 100%); }
+  html.es [data-l="pt"], html:not(.es) [data-l="es"] { display:none; }
+  a { color:inherit; text-decoration:none; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+  header { max-width:560px; margin:0 auto; padding:14px 16px 10px; text-align:center;
+           color:var(--marca-escura); }
+  @font-face { font-family:"Cormorant Garamond"; font-style:normal; font-weight:600; font-display:swap; src:url(cormorant-600.woff2) format("woff2"); }
+  .nota-mar { margin:10px 0 0; font-size:.85rem; color:var(--suave); }
+  .sos a { color:inherit; font-weight:700; }
+  .logo { display:block; width:min(250px,70%); height:auto; margin:0 auto 6px; }
+  .titulo { display:flex; align-items:center; justify-content:center; gap:12px; position:relative; }
+  header h1 { margin:0; font-family:var(--serif); font-weight:600; font-size:1.7rem; line-height:1; }
+  #idioma { position:absolute; right:0; background:transparent; color:var(--marca-escura); border:1.5px solid var(--marca);
+            border-radius:8px; padding:5px 10px; font-weight:700; font-size:.85rem; }
+  main { max-width:560px; margin:0 auto; padding:12px; }
+  section { background:rgba(255,251,244,.62); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+            border:1px solid rgba(177,95,36,.16); border-radius:18px; padding:16px; margin-bottom:12px;
+            box-shadow:0 6px 20px rgba(120,60,20,.07); }
+
+  /* destaque: a resposta */
+  .quando { margin:0; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--marca-escura); }
+  .vento { margin:4px 0 12px; font-size:1.15rem; }
+  .chamada { margin:0 0 8px; font-weight:600; }
+  .destinos { display:flex; flex-direction:column; gap:8px; }
+  .destino { display:flex; align-items:center; gap:10px; border-radius:12px; padding:13px 14px;
+             font-weight:700; font-size:1.1rem; }
+  .destino svg { width:26px; height:26px; flex:none; }
+  .destino span { flex:1; }
+  .destino i { font-style:normal; font-size:1.4rem; opacity:.8; }
+  .aviso { background:rgba(177,95,36,.08); border-radius:8px; padding:8px 10px; margin:10px 0 0; font-size:.92rem; }
+
+  /* grade praias × períodos */
+  .grade { padding:12px 10px; }
+  .cab, .linha { display:grid; grid-template-columns:minmax(96px,1fr) repeat(var(--n), minmax(46px,62px)); column-gap:4px; align-items:center; }
+  .cab { border-bottom:1px solid var(--linha); z-index:1; align-items:stretch; }
+  .dia { text-align:center; padding:2px 0 4px; border-bottom:1px solid var(--linha); margin:0 2px; }
+  .dia span { font-size:.8rem; font-weight:700; color:var(--texto); }
+  .dia.hoje { border-bottom:none; margin:0 -2px; padding:6px 0 4px; background:var(--faixa); border-radius:10px 10px 0 0; }
+  .dia.hoje span { background:var(--marca); color:#fff; border-radius:999px; padding:2px 10px; }
+  .faixa { background:var(--faixa); margin:0 -2px; padding-left:2px; padding-right:2px; }
+  .linha > .faixa { align-self:stretch; display:flex; align-items:center; margin-top:-4px; margin-bottom:-4px; padding-top:4px; padding-bottom:4px; }
+  .linha > .faixa > .nota { flex:1; }
+  .col { white-space:nowrap; display:flex; flex-direction:column; align-items:center; text-align:center; font-size:.72rem; line-height:1.25; color:var(--suave); letter-spacing:-.01em; padding:4px 0 6px; }
+  .col b { color:var(--texto); font-size:.78rem; }
+  .tempo { display:flex; align-items:center; gap:2px; color:var(--texto); font-weight:600; margin:3px 0 1px; }
+  .tempo svg { width:20px; height:20px; }
+  .vdir { color:var(--texto); font-weight:600; }
+  .linha { padding:4px 0; border-bottom:1px solid var(--linha); }
+  .linha:active { background:rgba(177,95,36,.08); }
+  .praia { font-size:.92rem; padding-left:4px; line-height:1.2; }
+  .nota { height:38px; border-radius:9px; display:flex; align-items:center; justify-content:center; }
+  .nota svg { width:24px; height:24px; }
+  .otimo { background:var(--otimo); color:#fff; }
+  .bom { background:var(--bom); color:#14401f; }
+  .regular { background:var(--regular); color:#5a3c00; }
+  .ruim { background:var(--ruim); color:#fff; }
+  .dica { font-size:.8rem; color:var(--suave); margin:10px 4px 6px; }
+  .legenda { display:flex; flex-wrap:wrap; gap:6px 14px; margin:0 4px; font-size:.82rem; }
+  .leg { display:inline-flex; align-items:center; gap:5px; }
+  .mini { width:24px; height:22px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; }
+  .mini svg { width:16px; height:16px; }
+
+  /* abas */
+  nav.abas { position:fixed; left:0; right:0; bottom:0; z-index:5; background:rgba(250,244,232,.96); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+             border-top:1px solid rgba(177,95,36,.2); padding-bottom:env(safe-area-inset-bottom,0px); }
+  nav.abas div { max-width:560px; margin:0 auto; display:flex; }
+  nav.abas a { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 2px 7px; min-height:56px;
+               font-size:.75rem; font-weight:700; color:var(--suave); white-space:nowrap; }
+  nav.abas a svg { width:24px; height:24px; }
+  nav.abas a[aria-current=page] { color:var(--marca-escura); }
+  nav.abas a[aria-current=page] svg { color:var(--marca); }
+  body { padding-bottom:calc(64px + env(safe-area-inset-bottom,0px)); }
+  /* 1: cabeçalho compacto fora da tela Hoje */
+  body.compacto header { display:flex; align-items:center; gap:10px; padding:8px 16px; text-align:left; }
+  body.compacto .logo { width:92px; margin:0; }
+  body.compacto .titulo { flex:1; justify-content:space-between; }
+  body.compacto header h1 { font-size:1.35rem; }
+  body.compacto #idioma { position:static; }
+  details.clima { margin:0 0 12px; display:block; color:var(--suave); font-size:.95rem; }
+  details.clima > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; }
+  details.clima > summary::-webkit-details-marker { display:none; }
+  details.clima > summary::after { content:"›"; margin-left:2px; transform:rotate(90deg); transition:transform .2s; color:var(--marca); }
+  details.clima[open] > summary::after { transform:rotate(-90deg); }
+  details.clima summary svg { width:22px; height:22px; flex:none; }
+  details.clima .nw { font-style:normal; white-space:nowrap; }
+  details.clima b { color:var(--texto); }
+  .turnos { list-style:none; margin:8px 0 0; padding:0; }
+  .turnos li { display:grid; grid-template-columns:22px 5.5em 4.8em 1fr; align-items:center; gap:8px; padding:5px 0; border-top:1px solid rgba(177,95,36,.12); }
+  .turnos li svg { width:20px; height:20px; }
+  .turnos small { text-align:right; color:var(--suave); white-space:nowrap; }
+  .clima-tit { margin:12px 0 0; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--marca-escura); }
+  details.mais { margin-bottom:12px; }
+  details.mais > summary { list-style:none; cursor:pointer; background:rgba(255,251,244,.62); border:1px solid rgba(177,95,36,.16); border-radius:14px;
+                           padding:14px 16px; font-weight:700; color:var(--marca-escura); display:flex; justify-content:space-between; }
+  details.mais > summary::-webkit-details-marker { display:none; }
+  details.mais > summary::after { content:"›"; transform:rotate(90deg); transition:transform .2s; }
+  details.mais[open] > summary::after { transform:rotate(-90deg); }
+  details.mais[open] > summary { margin-bottom:8px; }
+  footer p.linha { display:block; border:0; padding:2px 0; text-align:center; margin:0; }
+  footer p.sos { margin-bottom:6px; }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--marca); outline-offset:2px; border-radius:6px; }
+  [hidden] { display:none !important; }
+  .destino small { display:block; font-weight:400; font-size:.88rem; line-height:1.3; margin-top:2px; opacity:.9; }
+  .outra { margin-top:14px; }
+  .trilhas-mini { display:flex; flex-wrap:wrap; gap:6px; }
+  .trilhas-mini a { border:1.5px solid var(--marca); color:var(--marca-escura); border-radius:999px; padding:8px 12px; font-weight:600; font-size:.92rem; }
+  .baleias { background:rgba(23,74,110,.1); border-color:rgba(23,74,110,.22); }
+  .baleias b { color:#17496e; }
+  .baleias p { margin:4px 0 0; font-size:.95rem; }
+  .baleias a { color:#17496e; font-weight:700; white-space:nowrap; }
+  /* praias e trilhas */
+  .filtros { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 10px; }
+  .filtros button { border:1.5px solid rgba(177,95,36,.35); background:rgba(255,251,244,.7); color:var(--texto); border-radius:999px;
+                    padding:8px 13px; min-height:40px; font:600 .92rem system-ui,sans-serif; }
+  .filtros button[aria-pressed=true] { background:var(--marca); border-color:var(--marca); color:#fff; }
+  .contagem { font-size:.85rem; color:var(--suave); margin:0 4px 8px; }
+  .item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px; align-items:center; padding:12px 4px; border-bottom:1px solid var(--linha); }
+  .item:last-child { border-bottom:0; }
+  .item h3 { margin:0; font-size:1.05rem; }
+  .item p { grid-column:1/-1; margin:0; font-size:.9rem; color:var(--suave); line-height:1.35; }
+  .item .km { display:block; font-size:.85rem; color:var(--suave); margin-top:2px; }
+  .selo { display:inline-flex; align-items:center; gap:4px; font-size:.78rem; font-weight:700; border-radius:999px; padding:2px 8px 2px 4px; white-space:nowrap; }
+  .selo svg { width:16px; height:16px; }
+  .pend { background:rgba(177,95,36,.12); color:var(--marca-escura); padding:2px 8px; }
+  .coz { color:var(--marca-escura); font-weight:600; }
+  #filtros-comer .filtros { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 -12px 8px; padding:2px 12px; }
+  #filtros-comer .filtros button { flex:none; }
+  #filtros-comer .cozinhas { overflow-x:auto; scrollbar-width:none; margin:0 -12px 8px; padding:2px 12px; display:flex; flex-direction:column; gap:6px; }
+  #filtros-comer .cozinhas > div { display:flex; gap:6px; width:max-content; }
+  #filtros-comer .cozinhas button { flex:none; border:1.5px solid rgba(177,95,36,.35); background:rgba(255,251,244,.7); color:var(--texto); border-radius:999px; padding:6px 12px; min-height:36px; font:600 .88rem system-ui,sans-serif; }
+  #filtros-comer .cozinhas button[aria-pressed=true] { background:var(--marca); border-color:var(--marca); color:#fff; }
+  .ir.pin { width:40px; height:40px; padding:0; display:grid; place-items:center; border-radius:50%; }
+  .ir.pin svg { width:20px; height:20px; }
+  #v-comer .lugar { padding:9px 4px; }
+  #v-comer .lugar p { font-size:.86rem; }
+  .estrela { color:var(--marca); }
+  .preco { letter-spacing:.05em; color:var(--marca-escura); white-space:nowrap; }
+  .preco i { font-style:normal; opacity:.25; }
+  .grupo { font-family:var(--serif); font-size:1.25rem; color:var(--marca-escura); margin:0 4px 4px; }
+  .lugar { padding:11px 4px; border-bottom:1px solid var(--linha); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 10px; align-items:center; }
+  .lugar:last-child { border-bottom:0; }
+  .lugar h3 { margin:0; font-size:1.02rem; }
+  .lugar p { grid-column:1/2; margin:0; font-size:.9rem; color:var(--suave); line-height:1.35; }
+  .lugar .ir { grid-row:1/3; grid-column:2; border:1.5px solid var(--marca); color:var(--marca-escura); border-radius:10px; padding:8px 11px; font-weight:700; font-size:.85rem; white-space:nowrap; }
+  .ficha h2 { font-family:var(--serif); font-size:2rem; line-height:1.05; margin:4px 0 8px; color:var(--marca-escura); }
+  .voltar { background:none; border:0; color:var(--marca-escura); font:700 1rem system-ui,sans-serif; padding:8px 0; min-height:44px; }
+  .lead { margin:0 0 12px; font-size:1.02rem; }
+  .dados { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr)); gap:8px; margin:0 0 14px; }
+  .dados div { background:rgba(177,95,36,.07); border-radius:10px; padding:9px 11px; }
+  .dados > div > span { display:block; font-size:.75rem; color:var(--suave); margin-bottom:3px; }
+  .dados strong { font-size:.95rem; font-weight:600; }
+  .ficha h3 { font-size:1rem; margin:16px 0 6px; color:var(--marca-escura); }
+  .ficha ul { margin:0; padding-left:20px; }
+  .ficha li { margin:5px 0; }
+  .agua { background:rgba(23,74,110,.08); border-radius:10px; padding:9px 11px; margin-top:14px; font-size:.92rem; }
+  .agua a { color:#17496e; }
+  .ligadas { display:flex; flex-wrap:wrap; gap:6px; }
+  .ligadas a { border:1.5px solid var(--marca); color:var(--marca-escura); border-radius:999px; padding:7px 12px; font-weight:600; font-size:.9rem; }
+  .botoes { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .botao { background:var(--marca); color:#fff; border-radius:12px; padding:11px 16px; font-weight:700; min-height:44px; display:inline-flex; align-items:center; }
+  .botao.leve { background:none; color:var(--marca-escura); border:1.5px solid var(--marca); }
+  #velho { display:none; background:#fff3cd; border-radius:10px; padding:10px; margin:0 0 12px; }
+  footer { max-width:560px; margin:0 auto; padding:0 16px 28px; font-size:.78rem; color:var(--suave); }
+  footer a { text-decoration:underline; }
+  .baleia { display:block; width:52px; margin:6px auto 4px; color:var(--marca); opacity:.7; }
+  .assinatura { text-align:center; font-family:var(--serif); font-size:1rem; color:var(--marca-escura); margin:0 0 14px; }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="logo.webp" width="640" height="323" alt="Chalés Caramelo do Rosa">
+  <div class="titulo">
+    <h1><span data-l="pt">Guia do Rosa</span><span data-l="es">Guía del Rosa</span></h1>
+    <button id="idioma" type="button" aria-label="Idioma"><span data-l="pt">ES</span><span data-l="es">PT</span></button>
+  </div>
+</header>
+<nav class="abas" aria-label="Seções"><div>
+  <a href="#hoje" id="a-hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-l="pt">Hoje</span><span data-l="es">Hoy</span></a>
+  <a href="#praias" id="a-praias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 6 0 0 1 16 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 12v8M3 20c2-1.3 4-1.3 6 0s4 1.3 6 0 4-1.3 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-l="pt">Praias</span><span data-l="es">Playas</span></a>
+  <a href="#trilhas" id="a-trilhas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-l="pt">Trilhas</span><span data-l="es">Senderos</span></a>
+  <a href="#comer" id="a-comer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1-4 3.5-4 7v3h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-l="pt">Onde comer</span><span data-l="es">Dónde comer</span></a>
+</div></nav>
+<main>
+  <p id="velho"><span data-l="pt">Atenção: esta previsão está desatualizada.</span><span data-l="es">Atención: este pronóstico está desactualizado.</span></p>
+  <div id="v-hoje">{{CORPO}}</div>
+  <div id="v-praias" hidden>
+    <div class="filtros" id="filtros"></div>
+    <section><p class="contagem" id="contagem"></p><div id="lista"></div></section>
+  </div>
+  <div id="v-trilhas" hidden><section id="lista-trilhas"></section></div>
+  <div id="v-comer" hidden>
+    <div id="filtros-comer"></div>
+    <p class="contagem"><span data-l="pt">Preço por pessoa: ● até R$ 60 · ●● até R$ 130 · ●●● mais</span><span data-l="es">Precio por persona: ● hasta R$ 60 · ●● hasta R$ 130 · ●●● más</span></p>
+    <div id="lista-comer"></div>
+    <section id="epocas"></section>
+    <p class="contagem"><span data-l="pt">Lista revisada em</span><span data-l="es">Lista revisada en</span> {{COMER_REVISADO}}. <span data-l="pt">Horários mudam muito entre alta e baixa temporada, e vários lugares abrem só à noite ou só nos fins de semana. Confirme no Google Maps ou no Instagram antes de sair e reserve com antecedência de dezembro a março.</span><span data-l="es">Los horarios cambian mucho entre temporada alta y baja, y varios lugares abren solo de noche o solo los fines de semana. Confirmá en Google Maps o Instagram antes de salir y reservá con anticipación de diciembre a marzo.</span></p>
+  </div>
+  <div id="v-ficha" hidden><section class="ficha" id="ficha"></section></div>
+</main>
+<footer>
+  <svg class="baleia" viewBox="0 0 48 28" aria-hidden="true"><path d="M24 21C24 17 23.4 14.5 22 12.6 16.5 12 9.5 9.5 4.5 3.5 10.5 5.5 17.5 6.3 24 9.2 30.5 6.3 37.5 5.5 43.5 3.5 38.5 9.5 31.5 12 26 12.6 24.6 14.5 24 17 24 21z" fill="currentColor"/><path d="M6 23.5c3-2 6-2 9 0s6 2 9 0 6-2 9 0 6 2 9 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+  <p class="assinatura"><span data-l="pt">Praia do Rosa · refúgio da baleia-franca</span><span data-l="es">Praia do Rosa · refugio de la ballena franca</span></p>
+  <p class="linha sos"><span data-l="pt">Emergência:</span><span data-l="es">Emergencia:</span> <a href="tel:193">193</a> <span data-l="pt">Bombeiros e guarda-vidas</span><span data-l="es">Bomberos y guardavidas</span> · <a href="tel:192">192</a> SAMU · <a href="tel:190">190</a> <span data-l="pt">Polícia</span><span data-l="es">Policía</span></p>
+  <p class="linha sos"><a href="https://wa.me/{{WHATSAPP}}?text=Ol%C3%A1!%20Vi%20algo%20errado%20no%20Guia%20do%20Rosa%3A%20" target="_blank" rel="noopener" data-l="pt">Algo errado? Avise a casa</a><a href="https://wa.me/{{WHATSAPP}}?text=%C2%A1Hola!%20Vi%20algo%20mal%20en%20la%20Gu%C3%ADa%20del%20Rosa%3A%20" target="_blank" rel="noopener" data-l="es">¿Algo mal? Avisá a la casa</a></p>
+  <p class="linha"><span data-l="pt">Atualizado em</span><span data-l="es">Actualizado el</span> {{ATUALIZADO}} ·
+     <span data-l="pt">informações conferidas pela casa; confira o mar e o céu antes de sair</span><span data-l="es">información revisada por la casa; mirá el mar y el cielo antes de salir</span> ·
+     <a href="https://api.met.no/" rel="noopener">MET Norway</a> (CC BY 4.0)</p>
+</footer>
+<script id="dados" type="application/json">{{DADOS}}</script>
+<script>
+  (function () {
+    var h = document.documentElement, k = "idioma", salvo = null;
+    try { salvo = localStorage.getItem(k); } catch (e) {}
+    var es = salvo ? salvo === "es" : /^es/i.test(navigator.language || "");
+    function aplicar() { h.classList.toggle("es", es); h.lang = es ? "es" : "pt-BR"; }
+    aplicar();
+    document.getElementById("idioma").onclick = function () {
+      es = !es; aplicar();
+      try { localStorage.setItem(k, es ? "es" : "pt"); } catch (e) {}
+    };
+    if (Date.now() - new Date("{{ATUALIZADO_ISO}}").getTime() > 5 * 3600 * 1000)
+      document.getElementById("velho").style.display = "block";
+  })();
+  {
+    const D = JSON.parse(document.getElementById("dados").textContent);
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const t = (pt, es) => `<span data-l="pt">${pt}</span><span data-l="es">${es}</span>`;
+    const tt = o => o ? t(esc(o.pt), esc(o.es)) : "";
+    const ROT = {3:["otimo","Ótimo","Excelente"],2:["bom","Bom","Bueno"],1:["regular","Regular","Regular"],0:["ruim","Evite","Evitar"]};
+    const GS = {
+      em_pe:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 7 0 0 1 18 0z" fill="currentColor"/><path d="M12 11v10M9 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      inclinado:'<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-38 12 14)"><path d="M3 11a9 7 0 0 1 18 0z" fill="currentColor"/><path d="M12 11v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><path d="M7 21h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      virado:'<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(6 0) rotate(-30 12 21)"><path d="M2 4Q4.5 6.5 7 4.5Q9.5 6.8 12 4.5Q14.5 6.8 17 4.5Q19.5 6.5 22 4L12 12Z" fill="currentColor"/><path d="M12 12v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><path d="M13.5 21h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'};
+    const icone = n => GS[n >= 2 ? "em_pe" : n === 1 ? "inclinado" : "virado"];
+    const FILTROS = [["", "Todas", "Todas"], ["S", "Sossegada", "Tranquila"], ["T", "Com trilha", "Con sendero"],
+                     ["F", "Vista para fotos", "Vista para fotos"], ["A", "Com agito", "Con movida"]];
+    const mapa = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+    const nn = (v, d) => (v === null || v === undefined) ? d : v;  // sem "??", para celulares antigos
+    const idade = Date.now() - new Date("{{ATUALIZADO_ISO}}").getTime();
+    if (idade > 12 * 3600 * 1000) {
+      // previsão velha demais: não recomenda nada com base nela
+      D.nota = {}; D.quando = null; D.depois = null;
+      document.querySelectorAll("#v-hoje .destaque, #v-hoje .grade").forEach(s => { s.hidden = true; });
+      const v = document.getElementById("velho");
+      v.style.display = "block";
+      v.innerHTML = t("A previsão está desatualizada e as recomendações de praia foram escondidas. Olhe o céu e o mar antes de sair.",
+                      "El pronóstico está desactualizado y se ocultaron las recomendaciones de playa. Mirá el cielo y el mar antes de salir.");
+    }
+    if (D.fim && D.depois && Date.now() >= new Date(D.fim).getTime()) {
+      // a página atrasou e o turno já virou: mostra o turno seguinte
+      D.nota = D.depois.nota; D.quando = D.depois.quando;
+      const ds = document.querySelectorAll("#v-hoje .destaque");
+      if (ds.length > 1) { ds[0].hidden = true; ds[1].hidden = false; }
+    }
+    const nota = p => (D.nota && p.id in D.nota) ? D.nota[p.id] : null;
+    const selo = p => {
+      const n = nota(p);
+      return n == null ? "" : `<span class="selo ${ROT[n][0]}">${icone(n)}${t(ROT[n][1], ROT[n][2])}</span>`;
+    };
+    const temFicha = p => p.fatos && p.fatos.length;
+    let filtro = "";
+    try { filtro = localStorage.getItem("guia-filtro") || ""; } catch (e) {}
+    if (!FILTROS.some(f => f[0] === filtro)) filtro = "";
+
+    function lista() {
+      $("filtros").innerHTML = FILTROS.map(([k, pt, es]) =>
+        `<button type="button" data-k="${k}" aria-pressed="${filtro === k}">${t(pt, es)}</button>`).join("");
+      const xs = D.praias.filter(p => !filtro || (p.perfis || "").includes(filtro))
+        .slice().sort((a, b) => ((nn(nota(b), -1) - nn(nota(a), -1)) || (nn(a.km, 99) - nn(b.km, 99))));
+      const q = D.quando;
+      $("contagem").innerHTML = (q ? t(`Ordenadas pelo vento de ${esc(q.pt)}`, `Ordenadas por el viento de ${esc(q.es)}`)
+                                   : t("Da mais perto para a mais longe", "De la más cerca a la más lejos"));
+      $("lista").innerHTML = xs.map(p => `<a class="item" href="#${esc(p.id)}">
+        <h3>${esc(p.nome)}</h3>${selo(p)}
+        <p>${p.resumo ? tt(p.resumo) : t("Ficha em conferência.", "Ficha en revisión.")}${p.dist ? `<span class="km">${tt(p.dist)}</span>` : ""}</p></a>`).join("");
+    }
+    let sec = "";
+    function comer() {
+      const todos = D.comer || [];
+      const secs = (D.secoes || []).filter(s => todos.some(c => c.secao === s[0]));
+      const chip = (grp, k, lab, on) => `<button type="button" data-g="${grp}" data-k="${k}" aria-pressed="${on}">${lab}</button>`;
+      $("filtros-comer").innerHTML =
+        (() => {
+          const cs = [chip("s", "", t("Tudo", "Todo"), !sec)].concat(secs.map(s => chip("s", s[0], t(s[3] || s[1], s[4] || s[2]), sec === s[0])));
+          const n = Math.ceil(cs.length / 3);
+          return `<div class="cozinhas">${[0, 1, 2].map(i => `<div>${cs.slice(i * n, i * n + n).join("")}</div>`).join("")}</div>`;
+        })();
+      const xs = todos.filter(c => !sec || c.secao === sec);
+      const preco = n => n ? `<span class="preco" aria-label="${n} de 3">${"●".repeat(n)}<i>${"●".repeat(3 - n)}</i></span>` : "";
+      $("lista-comer").innerHTML = (D.secoes || []).filter(s => xs.some(c => c.secao === s[0])).map(s =>
+        `<section><h2 class="grupo">${t(s[1], s[2])}</h2>` +
+        xs.filter(c => c.secao === s[0]).map(c => `<div class="lugar"><h3>${esc(c.nome)}</h3>
+          ${c.mapa ? `<a class="ir pin" href="${mapa(c.mapa)}" target="_blank" rel="noopener" aria-label="Mapa: ${esc(c.nome)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg></a>` : ""}
+          <p><span class="coz">${tt(c.onde)}</span>${c.preco ? " · " + preco(c.preco) : ""}<br>${tt(c.desc)}</p></div>`).join("") +
+        `</section>`).join("") || `<section><p class="contagem">${t("Nada com esses filtros.", "Nada con esos filtros.")}</p></section>`;
+      const mes = D.mes || (new Date().getMonth() + 1);
+      const ep = D.epocas || [];
+      $("epocas").innerHTML = ep.length ? `<h2 class="grupo">${t("Experiências e épocas do ano", "Experiencias y épocas del año")}</h2>` + ep.map(e =>
+        `<div class="lugar"><h3>${tt(e.nome)}${(e.meses || []).includes(mes) ? ` <span class="selo bom">${t("agora", "ahora")}</span>` : ""}</h3>
+          ${e.mapa ? `<a class="ir" href="${mapa(e.mapa)}" target="_blank" rel="noopener">${t("Mapa", "Mapa")} ›</a>` : ""}
+          <p>${tt(e.desc)}</p></div>`).join("") : "";
+    }
+    $("filtros-comer").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      sec = b.dataset.k;
+      comer();
+    });
+    function trilhas() {
+      $("lista-trilhas").innerHTML = D.trilhas.map(tr => `<a class="item" href="#trilha-${esc(tr.id)}">
+        <h3>${esc(tr.nome)}</h3>${tr.dif ? `<span class="selo pend">${tt(tr.dif)}</span>` : ""}
+        <p>${tr.ext ? tt(tr.ext) + " · " : ""}${tt(tr.melhor)}</p></a>`).join("") +
+        `<p class="contagem" style="margin-top:10px">${t("Leve água e evite as trilhas em dia de chuva.", "Llevá agua y evitá los senderos en días de lluvia.")}</p>`;
+    }
+    const ul = a => `<ul>${a.map(f => `<li>${tt(f)}</li>`).join("")}</ul>`;
+    const voltar = (h, pt, es) => `<button type="button" class="voltar" data-h="${h}">← ${t(pt, es)}</button>`;
+    function fichaPraia(p) {
+      const n = nota(p), q = D.quando;
+      const ligadas = (p.trilhas || []).map(id => D.trilhas.find(x => x.id === id)).filter(Boolean);
+      const lead = p.resumo ? tt(p.resumo) : t("Ainda estamos conferindo as informações desta praia. Pergunte ao anfitrião antes de ir.",
+                                                "Todavía estamos revisando la información de esta playa. Consultá al anfitrión antes de ir.");
+      $("ficha").innerHTML = voltar("praias", "Todas as praias", "Todas las playas") + `<h2>${esc(p.nome)}</h2>
+        ${temFicha(p) ? "" : `<p class="lead">${lead}</p>`}
+        <div class="dados">
+          ${n != null && q ? `<div><span>${t("Vento de " + esc(q.pt), "Viento de " + esc(q.es))}</span><strong>${selo(p)}</strong></div>` : ""}
+          ${p.dist ? `<div><span>${t("Distância de casa", "Distancia desde casa")}</span><strong>${tt(p.dist)}</strong></div>` : ""}
+          ${p.dif ? `<div><span>${t("Dificuldade de acesso", "Dificultad de acceso")}</span><strong aria-label="${p.dif} de 5">${"●".repeat(p.dif)}${"○".repeat(5 - p.dif)}</strong></div>` : ""}
+          ${p.melhor ? `<div><span>${t("Melhor momento", "Mejor momento")}</span><strong>${tt(p.melhor)}</strong></div>` : ""}
+        </div>
+        ${temFicha(p) ? `<h3>${t("O que saber", "Qué saber")}</h3>${ul(p.fatos)}` : ""}
+        ${ligadas.length ? `<h3>${t("Trilhas daqui", "Senderos desde acá")}</h3><div class="ligadas">${ligadas.map(tr => `<a href="#trilha-${esc(tr.id)}">${esc(tr.nome)}</a>`).join("")}</div>` : ""}
+        ${p.agua ? `<p class="agua"><b>${t("Água", "Agua")}:</b> ${tt(p.agua)} <a href="https://balneabilidade.ima.sc.gov.br/" target="_blank" rel="noopener">${t("Boletim do IMA", "Boletín del IMA")}</a></p>` : ""}
+        <div class="botoes"><a class="botao" href="${mapa(p.mapa)}" target="_blank" rel="noopener">${t("Como chegar", "Cómo llegar")}</a></div>`;
+    }
+    function fichaTrilha(tr) {
+      const pr = (tr.praias || []).map(id => D.praias.find(x => x.id === id)).filter(Boolean);
+      $("ficha").innerHTML = voltar("trilhas", "Todas as trilhas", "Todos los senderos") + `<h2>${esc(tr.nome)}</h2>
+        <div class="dados">
+          ${tr.dif ? `<div><span>${t("Dificuldade", "Dificultad")}</span><strong>${tt(tr.dif)}</strong></div>` : ""}
+          ${tr.ext ? `<div><span>${t("Extensão", "Extensión")}</span><strong>${tt(tr.ext)}</strong></div>` : ""}
+          <div><span>${t("Melhor momento", "Mejor momento")}</span><strong>${tt(tr.melhor)}</strong></div>
+        </div>
+        <h3>${t("O que saber", "Qué saber")}</h3>${ul(tr.fatos)}
+        ${pr.length ? `<h3>${t("Praias no caminho", "Playas en el camino")}</h3><div class="ligadas">${pr.map(p => `<a href="#${esc(p.id)}">${esc(p.nome)}</a>`).join("")}</div>` : ""}
+        <div class="botoes">${tr.inicio ? `<a class="botao" href="${mapa(tr.inicio)}" target="_blank" rel="noopener">${t("Como chegar ao início", "Cómo llegar al inicio")}</a>` : ""}${(tr.links || []).map(([n, u]) => `<a class="botao leve" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</div>`;
+    }
+    function rota() {
+      const h = location.hash.slice(1) || "hoje";
+      const p = D.praias.find(x => x.id === h);
+      const tr = h.startsWith("trilha-") && D.trilhas.find(x => "trilha-" + x.id === h);
+      const aba = p ? "praias" : tr ? "trilhas" : (["hoje", "praias", "trilhas", "comer"].includes(h) ? h : "hoje");
+      $("v-hoje").hidden = aba !== "hoje" || !!p || !!tr;
+      $("v-praias").hidden = h !== "praias";
+      $("v-trilhas").hidden = h !== "trilhas";
+      $("v-comer").hidden = h !== "comer";
+      $("v-ficha").hidden = !(p || tr);
+      document.body.classList.toggle("compacto", aba !== "hoje" || !!p || !!tr);
+      for (const a of ["hoje", "praias", "trilhas", "comer"])
+        if (a === aba) $("a-" + a).setAttribute("aria-current", "page"); else $("a-" + a).removeAttribute("aria-current");
+      if (p) fichaPraia(p);
+      if (tr) fichaTrilha(tr);
+      window.scrollTo(0, 0);
+    }
+    $("filtros").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      filtro = b.dataset.k; try { localStorage.setItem("guia-filtro", filtro); } catch (err) {}
+      lista();
+    });
+    $("ficha").addEventListener("click", e => {
+      const b = e.target.closest(".voltar"); if (b) location.hash = b.dataset.h;
+    });
+    addEventListener("hashchange", rota);
+    lista(); trilhas(); comer(); rota();
+  }
+</script>
+</body>
+</html>
