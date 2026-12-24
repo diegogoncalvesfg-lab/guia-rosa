@@ -1,29 +1,9 @@
 {
- "_leia": "Conteúdo do Guia do Rosa. 'notas': uma por direção de onde o vento vem, na ordem de 'direcoes' (3 = ótimo, 2 = bom, 1 = regular, 0 = ruim); null = praia ainda sem nota de vento. 'perfis' é interno e nunca aparece: S = sossegada, T = com trilha, F = vista para fotos, A = com agito. Só entram em 'fatos' informações confirmadas. Praias: 'so_trilha' = só se chega a pé (sai do 'Vá para' quando chove). 'comer_revisado' = mês da última revisão do Onde comer. Trilhas: 'inicio' = texto buscado no mapa para chegar ao começo. 'comer' vem do guia gastronômico do anfitrião: 'secao' (ids de 'secoes'), 'regiao' (ids de 'regioes'), 'preco' 1 a 3 (● até R$60 · ●● 60–130 · ●●● acima de 130 por pessoa), 'mapa' null = sem endereço (delivery). 'epocas': experiências e épocas do ano.",
- "ponto": {
-  "lat": -28.11,
-  "lon": -48.65
- },
+ "_leia": "Conteúdo do Guia do Rosa. 'notas': uma por direção de onde o vento vem, na ordem de 'direcoes' (3 = ótimo, 2 = bom, 1 = regular, 0 = ruim); null = praia ainda sem nota de vento. 'perfis' é interno e nunca aparece: S = sossegada, T = com trilha, F = vista para fotos, A = com agito. Só entram em 'fatos' informações confirmadas. Praias aparecem na ordem do arquivo (geográfica, de norte a sul). 'dif' da praia: 1 fácil (carro até perto), 2 média (trecho a pé, ladeira ou terra), 3 difícil (só a pé, por trilha). 'tipo': 'lagoa' mostra o selo Lagoa. Praias: 'so_trilha' = só se chega a pé (sai do 'Vá para' quando chove). 'comer_revisado' = mês da última revisão do Onde comer. Trilhas: 'nivel' 1 fácil, 2 média, 3 difícil; 'inicio' = texto buscado no mapa para chegar ao começo. 'comer' vem do guia gastronômico do anfitrião: 'secao' (ids de 'secoes'), 'regiao' (ids de 'regioes'), 'preco' 1 a 3 (● até R$60 · ●● 60–130 · ●●● acima de 130 por pessoa), 'mapa' null = sem endereço (delivery). 'epocas': experiências e épocas do ano. 'grupos': filtros do Onde comer, cada um junta seções. 'rajada_forte_nos': com rajadas acima disso, praias que não são ótimas perdem um nível. Nunca coloque telefone neste arquivo: o site é público e a página não é gerada se houver um.",
+ "ponto": {"lat": -28.11, "lon": -48.65},
  "vento_forte_nos": 20,
  "vento_fraco_nos": 5,
- "direcoes": [
-  "N",
-  "NNE",
-  "NE",
-  "ENE",
-  "L",
-  "ESE",
-  "SE",
-  "SSE",
-  "S",
-  "SSO",
-  "SO",
-  "OSO",
-  "O",
-  "ONO",
-  "NO",
-  "NNO"
- ],
+ "direcoes": ["N", "NNE", "NE", "ENE", "L", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
  "praias": [
   {
    "id": "siriu",
@@ -59,28 +39,6 @@
    "dif": 1
   },
   {
-   "id": "silveira",
-   "nome": "Silveira",
-   "abre": "SE",
-   "mapa": "Praia da Silveira, Garopaba SC",
-   "notas": [3,3,3,3,1,0,0,0,0,1,1,1,3,3,3,3],
-   "km": 9.1,
-   "perfis": "SF",
-   "dif": 2,
-   "dist": {"pt": "cerca de 9 km", "es": "unos 9 km"},
-   "melhor": {"pt": "Manhã; fim de tarde para fotos do alto.", "es": "Mañana; atardecer para fotos desde arriba."},
-   "resumo": {"pt": "Surf de nível e mar forte, perto do centro de Garopaba, com ladeira íngreme na chegada.", "es": "Surf de nivel y mar fuerte, cerca del centro de Garopaba, con una bajada empinada al llegar."},
-   "fatos": [
-    {"pt": "Fica a cerca de 2 a 2,5 km do centro de Garopaba.", "es": "Está a unos 2 a 2,5 km del centro de Garopaba."},
-    {"pt": "Ladeira íngreme na chegada.", "es": "Bajada empinada al llegar."},
-    {"pt": "Surf de nível e mar forte: atenção no banho.", "es": "Surf de nivel y mar fuerte: cuidado al bañarse."},
-    {"pt": "O trecho final até a areia é uma estradinha de terra curta.", "es": "El último tramo hasta la arena es un caminito de tierra corto."}
-   ],
-   "trilhas": [
-    "guardiao"
-   ]
-  },
-  {
    "id": "vigia",
    "nome": "Vigia",
    "abre": "",
@@ -100,48 +58,27 @@
     {"pt": "A Ponta da Vigia é ponto de avistamento de baleias-francas, de julho a novembro.", "es": "La Ponta da Vigia es un punto para avistar ballenas francas, de julio a noviembre."}
    ],
    "agua": {"pt": "Monitorada pelo IMA, em frente ao acesso principal.", "es": "Monitoreada por el IMA, frente al acceso principal."},
-   "trilhas": [
-    "guardiao"
-   ]
+   "trilhas": ["guardiao"]
   },
   {
-   "id": "amores",
-   "nome": "Praia dos Amores",
-   "abre": "",
-   "mapa": "Praia dos Amores, Imbituba SC",
-   "notas": null,
-   "km": 10.4,
-   "perfis": "T",
-   "dif": 3,
-   "dist": {"pt": "cerca de 10 km", "es": "unos 10 km"},
-   "melhor": {"pt": "Manhã, com mar calmo.", "es": "Mañana, con mar calmo."},
-   "resumo": {"pt": "Prainha de cerca de 50 m entre morros, alcançada por uma trilha curta a partir da Ribanceira.", "es": "Playita de unos 50 m entre morros, a la que se llega por un sendero corto desde Ribanceira."},
-   "fatos": [
-    {"pt": "Tem cerca de 50 m, espremida entre morros.", "es": "Tiene unos 50 m, encajada entre morros."},
-    {"pt": "Chega-se por uma trilha de cerca de 300 m a partir do canto da Praia da Ribanceira.", "es": "Se llega por un sendero de unos 300 m desde el extremo de la Praia da Ribanceira."},
-    {"pt": "Dá para seguir pelo costão até a Praia d'Água.", "es": "Se puede seguir por la costa rocosa hasta la Praia d'Água."}
-   ],
-   "so_trilha": true
-  },
-  {
-   "id": "vila",
-   "nome": "Praia da Vila (Imbituba)",
-   "abre": "",
-   "mapa": "Praia da Vila, Imbituba SC",
-   "notas": null,
-   "km": 14,
+   "id": "silveira",
+   "nome": "Silveira",
+   "abre": "SE",
+   "mapa": "Praia da Silveira, Garopaba SC",
+   "notas": [3,3,3,3,1,0,0,0,0,1,1,1,3,3,3,3],
+   "km": 9.1,
    "perfis": "SF",
-   "dif": 1,
-   "dist": {"pt": "cerca de 14 km", "es": "unos 14 km"},
-   "melhor": {"pt": "Manhã para surf e trilha; de julho a novembro para baleias.", "es": "Mañana para surf y sendero; de julio a noviembre para ballenas."},
-   "resumo": {"pt": "Praia urbana de Imbituba, com estrutura completa e a Trilha do Farol.", "es": "Playa urbana de Imbituba, con toda la estructura y el Sendero del Faro."},
+   "dif": 2,
+   "dist": {"pt": "cerca de 9 km", "es": "unos 9 km"},
+   "melhor": {"pt": "Manhã; fim de tarde para fotos do alto.", "es": "Mañana; atardecer para fotos desde arriba."},
+   "resumo": {"pt": "Surf de nível e mar forte, perto do centro de Garopaba, com ladeira íngreme na chegada.", "es": "Surf de nivel y mar fuerte, cerca del centro de Garopaba, con una bajada empinada al llegar."},
    "fatos": [
-    {"pt": "Estrutura completa: estacionamento, calçadão, quiosques e restaurantes.", "es": "Estructura completa: estacionamiento, rambla, paradores y restaurantes."},
-    {"pt": "Dos costões da Praia da Vila e da Trilha do Farol avistam-se baleias-francas, de julho a novembro.", "es": "Desde las costas rocosas de la Praia da Vila y el Sendero del Faro se avistan ballenas francas, de julio a noviembre."}
+    {"pt": "Fica a cerca de 2 a 2,5 km do centro de Garopaba.", "es": "Está a unos 2 a 2,5 km del centro de Garopaba."},
+    {"pt": "Ladeira íngreme na chegada.", "es": "Bajada empinada al llegar."},
+    {"pt": "Surf de nível e mar forte: atenção no banho.", "es": "Surf de nivel y mar fuerte: cuidado al bañarse."},
+    {"pt": "O trecho final até a areia é uma estradinha de terra curta.", "es": "El último tramo hasta la arena es un caminito de tierra corto."}
    ],
-   "trilhas": [
-    "farol"
-   ]
+   "trilhas": ["guardiao"]
   },
   {
    "id": "ferrugem",
@@ -172,9 +109,7 @@
    "dif": 1,
    "dist": {"pt": "cerca de 4 km", "es": "unos 4 km"},
    "melhor": {"pt": "Manhã de verão com crianças; fim de tarde para fotos.", "es": "Mañana de verano con niños; atardecer para fotos."},
-   "trilhas": [
-    "caranha"
-   ],
+   "trilhas": ["caranha"],
    "resumo": {"pt": "Praia tranquila onde a lagoa encontra o mar, com água rasa e quase sem ondas.", "es": "Playa tranquila donde la laguna se junta con el mar, con agua baja y casi sin olas."},
    "fatos": [
     {"pt": "Onde a lagoa encontra o mar, a água fica rasa e quase sem ondas: é procurada por famílias com crianças.", "es": "Donde la laguna se junta con el mar, el agua es baja y casi sin olas: la eligen familias con niños."},
@@ -217,9 +152,7 @@
     {"pt": "Não há quiosques nem comércio: leve água e lanche.", "es": "No hay paradores ni comercios: llevá agua y algo para comer."}
    ],
    "agua": {"pt": "Sem ponto oficial de coleta do IMA.", "es": "Sin punto oficial de muestreo del IMA."},
-   "trilhas": [
-    "vermelha"
-   ],
+   "trilhas": ["vermelha"],
    "so_trilha": true
   },
   {
@@ -245,23 +178,7 @@
     {"pt": "Público jovem e surfista.", "es": "Público joven y surfista."}
    ],
    "agua": {"pt": "Sem ponto oficial de coleta do IMA.", "es": "Sin punto oficial de muestreo del IMA."},
-   "trilhas": [
-    "vermelha"
-   ]
-  },
-  {
-   "id": "rosa-meio",
-   "nome": "Rosa Centro",
-   "abre": "ESE",
-   "mapa": "Praia do Rosa, Imbituba SC",
-   "notas": [1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1],
-   "km": null,
-   "perfis": "",
-   "resumo": {"pt": "Centro da praia do Rosa, com estacionamento pago e barzinhos com serviço na areia.", "es": "Centro de la playa del Rosa, con estacionamiento pago y barcitos con servicio en la arena."},
-   "fatos": [
-    {"pt": "O acesso é pelo estacionamento pago do meio da praia.", "es": "Se accede por el estacionamiento pago del medio de la playa."},
-    {"pt": "Tem uma série de barzinhos mais sofisticados, com serviço na areia.", "es": "Hay varios barcitos más sofisticados, con servicio en la arena."}
-   ]
+   "trilhas": ["vermelha"]
   },
   {
    "id": "lagoa-meio",
@@ -279,7 +196,22 @@
     {"pt": "Fica no centro da praia e separa o Rosa Norte do Rosa Sul.", "es": "Está en el centro de la playa y separa Rosa Norte de Rosa Sul."},
     {"pt": "Aluguel de SUP e caiaque na alta temporada.", "es": "Alquiler de SUP y kayak en temporada alta."}
    ],
-   "agua": {"pt": "Sem ponto oficial de coleta do IMA. Antes de entrar na lagoa, vale olhar o boletim da semana.", "es": "Sin punto oficial de muestreo del IMA. Antes de entrar a la laguna, conviene mirar el boletín de la semana."}
+   "agua": {"pt": "Sem ponto oficial de coleta do IMA. Antes de entrar na lagoa, vale olhar o boletim da semana.", "es": "Sin punto oficial de muestreo del IMA. Antes de entrar a la laguna, conviene mirar el boletín de la semana."},
+   "tipo": "lagoa"
+  },
+  {
+   "id": "rosa-meio",
+   "nome": "Rosa Centro",
+   "abre": "ESE",
+   "mapa": "Praia do Rosa, Imbituba SC",
+   "notas": [1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1],
+   "km": null,
+   "perfis": "",
+   "resumo": {"pt": "Centro da praia do Rosa, com estacionamento pago e barzinhos com serviço na areia.", "es": "Centro de la playa del Rosa, con estacionamiento pago y barcitos con servicio en la arena."},
+   "fatos": [
+    {"pt": "O acesso é pelo estacionamento pago do meio da praia.", "es": "Se accede por el estacionamiento pago del medio de la playa."},
+    {"pt": "Tem uma série de barzinhos mais sofisticados, com serviço na areia.", "es": "Hay varios barcitos más sofisticados, con servicio en la arena."}
+   ]
   },
   {
    "id": "rosa-sul",
@@ -301,9 +233,7 @@
     {"pt": "Dos costões do Rosa avistam-se baleias-francas, de julho a novembro.", "es": "Desde las costas rocosas del Rosa se avistan ballenas francas, de julio a noviembre."}
    ],
    "agua": {"pt": "Monitorada pelo IMA no canto sul, junto ao posto de guarda-vidas; costuma sair própria.", "es": "Monitoreada por el IMA en el extremo sur, junto al puesto de guardavidas; suele salir apta."},
-   "trilhas": [
-    "caminho-rei"
-   ]
+   "trilhas": ["caminho-rei"]
   },
   {
    "id": "luz",
@@ -324,9 +254,44 @@
     {"pt": "Ponto de avistamento de baleias-francas, de julho a novembro.", "es": "Punto para avistar ballenas francas, de julio a noviembre."}
    ],
    "agua": {"pt": "A Praia do Luz não tem ponto do IMA. A Lagoa de Ibiraquera é monitorada perto da foz.", "es": "La Praia do Luz no tiene punto del IMA. La Laguna de Ibiraquera se monitorea cerca de la desembocadura."},
-   "trilhas": [
-    "caminho-rei"
-   ]
+   "trilhas": ["caminho-rei"]
+  },
+  {
+   "id": "amores",
+   "nome": "Praia dos Amores",
+   "abre": "",
+   "mapa": "Praia dos Amores, Imbituba SC",
+   "notas": null,
+   "km": 10.4,
+   "perfis": "T",
+   "dif": 3,
+   "dist": {"pt": "cerca de 10 km", "es": "unos 10 km"},
+   "melhor": {"pt": "Manhã, com mar calmo.", "es": "Mañana, con mar calmo."},
+   "resumo": {"pt": "Prainha de cerca de 50 m entre morros, alcançada por uma trilha curta a partir da Ribanceira.", "es": "Playita de unos 50 m entre morros, a la que se llega por un sendero corto desde Ribanceira."},
+   "fatos": [
+    {"pt": "Tem cerca de 50 m, espremida entre morros.", "es": "Tiene unos 50 m, encajada entre morros."},
+    {"pt": "Chega-se por uma trilha de cerca de 300 m a partir do canto da Praia da Ribanceira.", "es": "Se llega por un sendero de unos 300 m desde el extremo de la Praia da Ribanceira."},
+    {"pt": "Dá para seguir pelo costão até a Praia d'Água.", "es": "Se puede seguir por la costa rocosa hasta la Praia d'Água."}
+   ],
+   "so_trilha": true
+  },
+  {
+   "id": "vila",
+   "nome": "Praia da Vila (Imbituba)",
+   "abre": "",
+   "mapa": "Praia da Vila, Imbituba SC",
+   "notas": null,
+   "km": 14,
+   "perfis": "SF",
+   "dif": 1,
+   "dist": {"pt": "cerca de 14 km", "es": "unos 14 km"},
+   "melhor": {"pt": "Manhã para surf e trilha; de julho a novembro para baleias.", "es": "Mañana para surf y sendero; de julio a noviembre para ballenas."},
+   "resumo": {"pt": "Praia urbana de Imbituba, com estrutura completa e a Trilha do Farol.", "es": "Playa urbana de Imbituba, con toda la estructura y el Sendero del Faro."},
+   "fatos": [
+    {"pt": "Estrutura completa: estacionamento, calçadão, quiosques e restaurantes.", "es": "Estructura completa: estacionamiento, rambla, paradores y restaurantes."},
+    {"pt": "Dos costões da Praia da Vila e da Trilha do Farol avistam-se baleias-francas, de julho a novembro.", "es": "Desde las costas rocosas de la Praia da Vila y el Sendero del Faro se avistan ballenas francas, de julio a noviembre."}
+   ],
+   "trilhas": ["farol"]
   }
  ],
  "trilhas": [
@@ -345,10 +310,9 @@
     {"pt": "É ponto de avistamento de baleias-francas, de julho a novembro.", "es": "Es un punto para avistar ballenas francas, de julio a noviembre."}
    ],
    "praias": ["rosa-norte", "vermelha", "ouvidor"],
-   "links": [
-    ["Wikiloc", "https://pt.wikiloc.com/wikiloc/map.do?q=praia%20vermelha%20rosa%20garopaba"]
-   ],
-   "inicio": "Estacionamento Praia Rosa Norte e Lagoa do Meio"
+   "links": [["Wikiloc", "https://pt.wikiloc.com/wikiloc/map.do?q=praia%20vermelha%20rosa%20garopaba"]],
+   "inicio": "Estacionamento Praia Rosa Norte e Lagoa do Meio",
+   "nivel": 1
   },
   {
    "id": "caminho-rei",
@@ -360,10 +324,9 @@
     {"pt": "Começa no Rosa Sul, na Rua Caminho do Rei.", "es": "Empieza en Rosa Sul, en la Rua Caminho do Rei."}
    ],
    "praias": ["rosa-sul", "luz"],
-   "links": [
-    ["Wikiloc", "https://pt.wikiloc.com/trilhas-trekking/trilha-caminho-do-rei-rosa-sul-praia-do-luz-28271810"]
-   ],
-   "inicio": "Rua Caminho do Rei, Praia do Rosa, Imbituba SC"
+   "links": [["Wikiloc", "https://pt.wikiloc.com/trilhas-trekking/trilha-caminho-do-rei-rosa-sul-praia-do-luz-28271810"]],
+   "inicio": "Rua Caminho do Rei, Praia do Rosa, Imbituba SC",
+   "nivel": 1
   },
   {
    "id": "caranha",
@@ -375,7 +338,8 @@
     {"pt": "Liga o Ouvidor ao canto sul da Barra pelo costão, do lado da Ferrugem.", "es": "Une Ouvidor con el extremo sur de la Barra por la costa rocosa, del lado de Ferrugem."}
    ],
    "praias": ["ouvidor", "barra"],
-   "inicio": "Praia do Ouvidor, Garopaba SC"
+   "inicio": "Praia do Ouvidor, Garopaba SC",
+   "nivel": 3
   },
   {
    "id": "guardiao",
@@ -389,7 +353,8 @@
     {"pt": "Pedra em forma de esfinge, o Guardião do Sol.", "es": "Una piedra con forma de esfinge, el Guardião do Sol."}
    ],
    "praias": ["vigia", "silveira"],
-   "inicio": "Praia da Vigia, Garopaba SC"
+   "inicio": "Praia da Vigia, Garopaba SC",
+   "nivel": 3
   },
   {
    "id": "farol",
@@ -401,10 +366,9 @@
     {"pt": "Sai do canto norte da Praia da Vila, com dois caminhos: pelo costão ou pelo morro.", "es": "Sale del extremo norte de la Praia da Vila, con dos caminos: por la costa rocosa o por el morro."},
     {"pt": "O caminho mais fácil leva cerca de 30 minutos até o farol.", "es": "El camino más fácil lleva unos 30 minutos hasta el faro."}
    ],
-   "praias": [
-    "vila"
-   ],
-   "inicio": "Praia da Vila, Imbituba SC"
+   "praias": ["vila"],
+   "inicio": "Praia da Vila, Imbituba SC",
+   "nivel": 3
   }
  ],
  "comer": [
@@ -796,30 +760,8 @@
    "mapa": "Bar do Zado, Praia da Ferrugem, Garopaba SC"
   }
  ],
- "regioes": [
-  ["rosa", "Rosa", "Rosa"],
-  ["ibiraquera", "Ibiraquera", "Ibiraquera"],
-  ["garopaba", "Garopaba", "Garopaba"],
-  ["ferrugem", "Ferrugem", "Ferrugem"],
-  ["imbituba", "Imbituba", "Imbituba"],
-  ["siriu", "Siriú", "Siriú"]
- ],
- "secoes": [
-  ["frutos", "Frutos do mar e cozinha açoriana", "Mariscos y cocina azoriana", "Frutos do mar", "Mariscos"],
-  ["areia", "Pé na areia", "En la arena", "Pé na areia", "En la arena"],
-  ["italiana", "Italiana e mediterrânea", "Italiana y mediterránea", "Italiana", "Italiana"],
-  ["japonesa", "Japonesa, nikkei e peruana", "Japonesa, nikkei y peruana", "Japonesa e peruana", "Japonesa y peruana"],
-  ["autoral", "Autoral, bistrôs e vista", "De autor, bistrós y vista", "Autoral", "De autor"],
-  ["carnes", "Carnes e parrilla", "Carnes y parrilla", "Carnes", "Carnes"],
-  ["asiatica", "Asiática e outras cozinhas", "Asiática y otras cocinas", "Asiática e outras", "Asiática y otras"],
-  ["pizza", "Pizzarias", "Pizzerías", "Pizza", "Pizza"],
-  ["burger", "Hambúrgueres", "Hamburguesas", "Hambúrguer", "Hamburguesas"],
-  ["veg", "Vegetariana e natural", "Vegetariana y natural", "Vegetariana", "Vegetariana"],
-  ["cafes", "Cafés e brunch", "Cafés y brunch", "Cafés", "Cafés"],
-  ["padarias", "Padarias e confeitarias", "Panaderías y confiterías", "Padarias", "Panaderías"],
-  ["sorvetes", "Sorvetes e açaí", "Helados y açaí", "Sorvetes", "Helados"],
-  ["bares", "Bares", "Bares", "Bares", "Bares"]
- ],
+ "regioes": [["rosa", "Rosa", "Rosa"], ["ibiraquera", "Ibiraquera", "Ibiraquera"], ["garopaba", "Garopaba", "Garopaba"], ["ferrugem", "Ferrugem", "Ferrugem"], ["imbituba", "Imbituba", "Imbituba"], ["siriu", "Siriú", "Siriú"]],
+ "secoes": [["frutos", "Frutos do mar e cozinha açoriana", "Mariscos y cocina azoriana", "Frutos do mar", "Mariscos"], ["areia", "Pé na areia", "En la arena", "Pé na areia", "En la arena"], ["italiana", "Italiana e mediterrânea", "Italiana y mediterránea", "Italiana", "Italiana"], ["japonesa", "Japonesa, nikkei e peruana", "Japonesa, nikkei y peruana", "Japonesa e peruana", "Japonesa y peruana"], ["autoral", "Autoral, bistrôs e vista", "De autor, bistrós y vista", "Autoral", "De autor"], ["carnes", "Carnes e parrilla", "Carnes y parrilla", "Carnes", "Carnes"], ["asiatica", "Asiática e outras cozinhas", "Asiática y otras cocinas", "Asiática e outras", "Asiática y otras"], ["pizza", "Pizzarias", "Pizzerías", "Pizza", "Pizza"], ["burger", "Hambúrgueres", "Hamburguesas", "Hambúrguer", "Hamburguesas"], ["veg", "Vegetariana e natural", "Vegetariana y natural", "Vegetariana", "Vegetariana"], ["cafes", "Cafés e brunch", "Cafés y brunch", "Cafés", "Cafés"], ["padarias", "Padarias e confeitarias", "Panaderías y confiterías", "Padarias", "Panaderías"], ["sorvetes", "Sorvetes e açaí", "Helados y açaí", "Sorvetes", "Helados"], ["bares", "Bares", "Bares", "Bares", "Bares"]],
  "epocas": [
   {
    "nome": {"pt": "Engenho e Alambique Vô Zéca", "es": "Ingenio y Alambique Vô Zéca"},
@@ -842,5 +784,56 @@
    "meses": [9,10]
   }
  ],
- "comer_revisado": {"pt": "dez/2026", "es": "dic/2026"}
+ "comer_revisado": {"pt": "dez/2026", "es": "dic/2026"},
+ "rajada_forte_nos": 30,
+ "grupos": [
+  [
+   "mar",
+   "Frutos do mar e pé na areia",
+   "Mariscos y en la arena",
+   ["frutos", "areia"]
+  ],
+  [
+   "ita",
+   "Italiana e pizza",
+   "Italiana y pizza",
+   ["italiana", "pizza"]
+  ],
+  [
+   "asia",
+   "Japonesa e asiática",
+   "Japonesa y asiática",
+   ["japonesa", "asiatica"]
+  ],
+  [
+   "carne",
+   "Carnes e hambúrguer",
+   "Carnes y hamburguesas",
+   ["carnes", "burger"]
+  ],
+  [
+   "autoral",
+   "Autoral",
+   "De autor",
+   ["autoral"]
+  ],
+  [
+   "veg",
+   "Vegetariana",
+   "Vegetariana",
+   ["veg"]
+  ],
+  [
+   "doce",
+   "Cafés, padarias e sorvetes",
+   "Cafés, panaderías y helados",
+   ["cafes", "padarias", "sorvetes"]
+  ],
+  [
+   "bares",
+   "Bares",
+   "Bares",
+   ["bares"]
+  ]
+ ]
 }

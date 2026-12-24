@@ -1,23 +1,28 @@
 # Guia do Rosa · Chalés Caramelo do Rosa
 
-Página para hóspedes, em português e espanhol, com três telas:
+Página para hóspedes, em português e espanhol, com cinco abas:
 
-- **Hoje:** para onde ir com o vento previsto (manhã e tarde de hoje e amanhã). Em dia ruim
-  para praia, sugere trilhas; com previsão de chuva, avisa para evitá-las. De julho a novembro
-  aparece o aviso da temporada de baleias.
-- **Praias:** todas as praias, ordenadas pela nota do vento de agora, com filtros
-  (Sossegada, Com trilha, Vista para fotos, Com agito) e a ficha de cada uma.
-- **Trilhas:** as trilhas com extensão, dificuldade e melhor horário.
-- **Onde comer:** restaurantes, bares e cafés por região, com botão de mapa (lista `comer` no fim de `praias.json`).
-
-Ela é gerada a cada 3 horas, sozinha e sem custo. Substitui o antigo "Guia de vento".
+- **Hoje:** as melhores praias para o vento do turno atual (até 3), com distância e acesso, a
+  linha "Amanhã cedo", o tempo do dia e o quadro de vento de todas as praias. Em dia ruim para
+  praia, sugere trilhas fáceis; com chuva, avisa para evitá-las. De julho a novembro aparece a
+  linha das baleias; a época do ano (ex.: safra da tainha) aparece no mês certo.
+- **Praias:** lista fixa de norte a sul (ou mapa esquemático), filtros (Sossegada, Com trilha,
+  Vista para fotos, Com agito) e a ficha de cada praia.
+- **Trilhas:** dificuldade, extensão e melhor horário; ficha com o começo da trilha no mapa.
+- **Comer:** restaurantes, bares e cafés em 8 grupos, com preço em reais por pessoa.
+- **Casa:** números de emergência e informações sobre o guia. **Nenhum telefone ou contato
+  da casa entra no site**: ele é público. O `build.py` recusa gerar a página se achar um.
 
 ## Como funciona
 
-1. A cada 3 horas, o GitHub roda o `build.py`.
-2. O script busca a previsão da MET Norway para um ponto no Rosa, calcula a direção e a
-   velocidade médias de cada período e aplica as notas de `praias.json`.
-3. O resultado vai para uma página estática no GitHub Pages. O hóspede só abre a página.
+1. O GitHub roda o `build.py` várias vezes ao dia (o agendamento pede a cada 3 h; na prática o
+   GitHub roda cerca de 3 vezes por dia).
+2. O script busca a previsão completa da MET Norway (com rajadas), avalia manhã e tarde de hoje
+   até depois de amanhã e grava tudo na página.
+3. O celular do hóspede escolhe o turno atual e escreve "hoje"/"amanhã" pela própria data, então
+   a página continua certa mesmo quando a atualização atrasa. Com mais de 12 h aparece "Previsão
+   das HH:MM"; com mais de 24 h as recomendações somem e a tela aponta para a lista de praias.
+4. A página fica guardada no celular e abre sem internet (os mapas precisam de sinal).
 
 ## Instalação (uma vez, cerca de 10 minutos)
 
@@ -52,6 +57,11 @@ As trilhas ficam no fim do arquivo, no mesmo formato.
 
 Também ficam no arquivo:
 - `vento_forte_nos` (20): acima disso, só as praias ótimas aparecem como opção.
+- `rajada_forte_nos` (30): com rajadas acima disso, as praias que não são ótimas perdem um nível.
+- `grupos`: os filtros do Comer; cada grupo junta seções de `secoes`.
+- Praias aparecem na ordem do arquivo (de norte a sul). `dif`: 1 fácil, 2 médio, 3 só a pé.
+  `tipo: "lagoa"` mostra o selo Lagoa e tira a lagoa das recomendações de praia.
+- Trilhas: `nivel` 1 fácil, 2 média, 3 difícil.
 - `vento_fraco_nos` (5): abaixo disso, a direção é ignorada e toda praia fica no mínimo "bom".
 
 Dica: depois de editar, cole o conteúdo em https://jsonlint.com para conferir se não faltou
@@ -64,7 +74,11 @@ Substitua o arquivo `logo.webp` por outro com o mesmo nome. O fundo creme da pá
 
 ## Se algo parar
 
-- A página avisa o hóspede quando a previsão tem mais de 8 horas.
+- A página avisa o hóspede quando a previsão tem mais de 12 horas e esconde as recomendações
+  depois de 24 horas.
+- Vigia (opcional): crie uma verificação gratuita em healthchecks.io (período 3 h, tolerância
+  12 h), copie o endereço de ping e salve-o em **Settings → Secrets and variables → Actions**
+  com o nome `HC_URL`. Se a atualização parar, chega um e-mail.
 - O GitHub desliga agendamentos de repositórios sem atividade por 60 dias. O workflow tenta
   se reativar sozinho, mas, se chegar um e-mail do GitHub avisando que ele foi desativado,
   basta entrar em **Actions** e clicar em **Enable workflow**.
@@ -77,9 +91,9 @@ python3 build.py        # gera _site/index.html
 
 ## Manutenção
 - **Onde comer**: revise a lista a cada temporada (restaurantes fecham e mudam de horário) e atualize `comer_revisado` em `praias.json` com o mês da revisão.
-- **Praias só a pé**: `"so_trilha": true` tira a praia do "Vá para" quando a previsão é de chuva.
+- **Praias só a pé**: `"so_trilha": true` tira a praia das recomendações quando a previsão é de chuva.
+- **Imagens**: `icone-192.png`, `icone-512.png` (ícone da tela inicial) e `previa.png` (imagem do link no WhatsApp) saem do logo.
 - **Baleias**: a observação embarcada está proibida por decisão judicial desde 2012; confira a cada temporada se continua assim.
 - **Fonte**: `cormorant-600.woff2` é servida pelo próprio site (nenhum dado do hóspede vai para o Google Fonts). Licença SIL Open Font License.
 - Notas internas (checagem de fontes, guia gastronômico original) ficam fora deste repositório.
-- **WhatsApp** (opcional): para mostrar o link "Algo errado? Avise a casa", acrescente `"whatsapp": "55DDDNÚMERO"` em `praias.json`. Sem esse campo, o link não aparece. Atenção: o repositório é público e o número fica visível para qualquer pessoa.
 - **Erros no praias.json**: antes de gerar a página, o build confere o arquivo. Se houver erro, a execução no GitHub fica vermelha, a página anterior continua no ar e o registro da execução diz em português qual praia e qual campo corrigir.

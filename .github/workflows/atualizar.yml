@@ -35,6 +35,12 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Avisar a vigia (opcional)
+        # se o segredo HC_URL existir (endereço do healthchecks.io), avisa que a atualização rodou;
+        # sem aviso por 12 h, o serviço manda e-mail
+        env:
+          HC_URL: ${{ secrets.HC_URL }}
+        run: '[ -z "$HC_URL" ] || curl -fsS -m 10 --retry 3 "$HC_URL" > /dev/null || true'
       - name: Manter o agendamento ativo
         # o GitHub desliga agendamentos após 60 dias sem atividade no repositório;
         # reativar o próprio workflow a cada execução evita isso
