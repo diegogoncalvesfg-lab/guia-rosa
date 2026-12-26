@@ -3,685 +3,418 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guia do Rosa · Chalés Caramelo do Rosa</title>
-<meta name="description" content="Para onde ir hoje no Rosa: praias pelo vento, trilhas e onde comer. ¿Adónde ir hoy? Playas según el viento, senderos y dónde comer.">
+<title>Vento, praias e trilhas do Rosa · Chalés Caramelo do Rosa</title>
+<meta name="description" content="Para qual praia ir hoje no Rosa, pelo vento, e as trilhas da região.">
 <meta name="theme-color" content="#f5eedd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d1916" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Guia do Rosa · Chalés Caramelo do Rosa">
-<meta property="og:description" content="Para onde ir hoje: praias pelo vento, trilhas e onde comer.">
+<meta property="og:title" content="Vento, praias e trilhas do Rosa · Chalés Caramelo do Rosa">
+<meta property="og:description" content="Para qual praia ir hoje no Rosa, pelo vento, e as trilhas da região.">
 <meta property="og:url" content="{{URL}}">
 <meta property="og:image" content="{{URL}}previa.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-  @font-face { font-family:"Cormorant Garamond"; font-style:normal; font-weight:600; font-display:swap; src:url(cormorant-600.woff2) format("woff2"); }
-  /* ---------- kit visual: uma escala de texto, uma de espaço, um cartão, um selo, dois botões ---------- */
-  :root {
-    --t12:.75rem; --t14:.875rem; --t16:1rem; --t18:1.125rem; --t22:1.375rem; --t28:1.75rem;
-    --e1:.5rem; --e2:1rem; --e3:1.5rem; --e4:2rem; --raio:12px;
-    --marca:#b15f24; --acao:#8a4518; --sobre-acao:#fff; --fundo:#f5eedd; --cartao:#fffbf4; --texto:#2a2420; --suave:#5f574f;
-    --linha:rgba(138,69,24,.16); --tom:rgba(177,95,36,.10); --onda:.06;
-    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-    /* vento: superfície clara + tom escuro para texto e símbolo */
-    --otimo-f:#cfe8d3; --otimo-t:#14532d; --bom-f:#e4edd0; --bom-t:#3d5a1a;
-    --regular-f:#f6e2b6; --regular-t:#6b4500; --ruim-f:#f4d3c7; --ruim-t:#8a2a12;
-    --azul:#17496e; --azul-f:rgba(23,74,110,.09);
-  }
+  @font-face { font-family:"Cormorant Garamond"; font-weight:600; font-display:swap; src:url(cormorant-600.woff2) format("woff2"); }
+  /* paleta: 5 neutros + marca, 4 cores de faixa (só texto), 4 do gráfico (dia, noite, maré, sol) */
+  :root { --fundo:#f5eedd; --cartao:#fbf7ee; --texto:#2a2420; --suave:#5f574f; --acao:#8a4518; --linha:rgba(138,69,24,.16);
+          --n3:#0f5132; --n2:#174a7c; --n1:#6b4500; --n0:#8a2a12; --n1f:#f6e2b6;
+          --dia:#dcecf8; --noite:#1f2b45; --mare:#2f8fd8; --sol:#e0a23a;
+          --serif:"Cormorant Garamond",Georgia,serif; }
   @media (prefers-color-scheme: dark) {
-    :root { --fundo:#1d1916; --cartao:#2a2420; --texto:#f3ebe0; --suave:#c9bdb0; --marca:#e0955a; --acao:#e0955a; --sobre-acao:#1d1916;
-            --linha:rgba(224,149,90,.22); --tom:rgba(224,149,90,.14); --onda:.08;
-            --otimo-f:#1f4a2c; --otimo-t:#c9f0d2; --bom-f:#3a4a22; --bom-t:#e1edc4;
-            --regular-f:#4d3b12; --regular-t:#f7e2ad; --ruim-f:#55261a; --ruim-t:#f8cfc1;
-            --azul:#9cc8ea; --azul-f:rgba(156,200,234,.12); }
-    .logo { filter:brightness(1.05); background:#f5eedd; border-radius:8px; }
+    :root { --fundo:#1d1916; --cartao:#26211d; --texto:#f3ebe0; --suave:#c9bdb0; --acao:#e0955a; --linha:rgba(224,149,90,.22);
+            --n3:#8fd6a5; --n2:#9cc4ef; --n1:#e8c46e; --n0:#f0a58c; --n1f:#4d3b12; --dia:#33465c; --noite:#151c2b; }
   }
+  /* tipografia: 4 tamanhos (12, 14, 16, 22) */
   * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
-  body { margin:0; overflow-wrap:break-word; font:var(--t16)/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--texto); background-color:var(--fundo);
-         padding-bottom:calc(72px + env(safe-area-inset-bottom,0px)); }
-  body::before { content:""; position:fixed; inset:0; z-index:-1; opacity:var(--onda); pointer-events:none;
-         background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23b15f24' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 30c30-10 60-10 90 0s60 10 90 0 45-8 60-4'/%3E%3Cpath d='M20 50c25-7 50-7 75 0'/%3E%3Cpath d='M120 92c30-10 60-10 90 0'/%3E%3C/g%3E%3C/svg%3E"); }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow-wrap:break-word;
+         padding-bottom:env(safe-area-inset-bottom,0px); }
   html.es [data-l="pt"], html:not(.es) [data-l="es"] { display:none !important; }
-  a { color:inherit; }
   [hidden] { display:none !important; }
+  a { color:inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, .graf:focus-visible { outline:3px solid var(--acao); outline-offset:2px; border-radius:6px; }
+  h1, h2, h3, p { margin:0; }
+  header { max-width:600px; margin:0 auto; display:flex; align-items:center; gap:16px; padding:8px 16px; }
+  header b { flex:1; min-width:0; font:600 1.375rem/1.15 var(--serif); color:var(--acao); text-wrap:balance; }
+  .topo-link, .idioma { flex:none; border:0; background:none; padding:0; color:var(--acao); font:.875rem system-ui,sans-serif; min-height:44px; display:inline-flex; align-items:center; text-decoration:underline; text-underline-offset:3px; }
+  main { max-width:600px; margin:0 auto; padding:0 16px; }
+  .sec { font:600 1.375rem/1.1 var(--serif); color:var(--acao); }
+  .card { background:var(--cartao); border:1px solid var(--linha); border-radius:16px; padding:16px; margin-top:24px; overflow:hidden; }
+  .card:first-child { margin-top:8px; }
+  .sub, .nota, .legenda, .semalerta { color:var(--suave); font-size:.875rem; }
+  .legenda { font-size:.75rem; margin-top:8px; }
+  .aviso { background:var(--n1f); color:var(--n1); border-radius:12px; padding:8px 12px; margin:8px 0 0; font-size:.875rem; }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid var(--marca); outline-offset:2px; border-radius:6px; }
-  h2, h3 { margin:0; }
+  .ic { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; vertical-align:-3px; }
 
-  /* cabeçalho único */
-  header { position:sticky; top:0; z-index:4; background:var(--fundo); border-bottom:1px solid var(--linha); }
-  header > div { max-width:640px; margin:0 auto; display:flex; align-items:center; gap:var(--e1); padding:6px var(--e2); }
-  .logo { height:36px; width:auto; }
-  @media (max-width: 340px) { .logo { display:none; } }
-  header h1 { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; font:600 var(--t22)/1.1 var(--serif); color:var(--acao); }
-  .idioma { flex:none; display:flex; border:1.5px solid var(--marca); border-radius:999px; overflow:hidden; }
-  .idioma button { min-width:44px; min-height:44px; border:0; background:transparent; color:var(--texto); font:700 var(--t14) system-ui,sans-serif; }
-  .idioma button[aria-pressed=true] { background:var(--acao); color:var(--sobre-acao); }
+  /* 1. resumo */
+  .resumo { display:grid; grid-template-columns:1.1fr 1fr; gap:4px 16px; align-items:center; }
+  .resumo .quando { font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--suave); display:flex; align-items:center; gap:8px; }
+  .resumo h1 { font:600 1.375rem/1.15 var(--serif); margin-top:4px; }
+  .resumo .dir { border-left:1px solid var(--linha); padding-left:16px; font-size:.875rem; line-height:1.5; }
+  .medidor { display:inline-flex; gap:3px; align-items:flex-end; }
+  .medidor i { width:6px; border-radius:2px; background:var(--linha); } .medidor i:nth-child(1) { height:8px; } .medidor i:nth-child(2) { height:13px; } .medidor i:nth-child(3) { height:18px; }
+  .medidor i.on { background:var(--acao); }
 
-  main { max-width:640px; margin:0 auto; padding:var(--e2) 12px; }
-  .cartao { background:var(--cartao); border:1px solid var(--linha); border-radius:var(--raio); padding:var(--e2); margin-bottom:var(--e2); }
-  .tit { font:600 var(--t28)/1.1 var(--serif); color:var(--acao); margin:0 0 var(--e1); }
-  .sub { font:600 var(--t22)/1.15 var(--serif); color:var(--acao); margin:0 0 var(--e1); }
-  .meta { color:var(--suave); font-size:var(--t14); margin:0; }
-  .aviso { background:var(--tom); border-radius:8px; padding:var(--e1) 12px; margin:var(--e1) 0 0; font-size:var(--t14); }
-  .linha-info > span { min-width:0; }
-  .linha-info { display:flex; gap:var(--e1); align-items:flex-start; margin:var(--e1) 0 0; font-size:var(--t14); color:var(--suave); }
-  .linha-info svg { width:18px; height:18px; flex:none; margin-top:1px; }
+  /* 2. gráfico por turno */
+  .graf { overflow-x:auto; margin:8px -16px 0; padding:0 16px 4px; -webkit-overflow-scrolling:touch; }
+  .graf svg { display:block; font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .graf .b-dia { fill:var(--dia); } .graf .b-noite { fill:var(--noite); }
+  .graf .passou { fill:var(--fundo); fill-opacity:.4; }
+  .graf .b-chuva { fill:var(--suave); fill-opacity:.25; }
+  .graf .tc { fill:#13314d; } .graf .te { fill:#e8eefb; } .graf .tx { fill:var(--texto); } .graf .ts { fill:var(--suave); }
+  .graf .ic-c { stroke:#13314d; } .graf .ic-e { stroke:#e8eefb; }
+  @media (prefers-color-scheme: dark) { .graf svg .tc { fill:#eef3fa; } .graf svg .ic-c { stroke:#eef3fa; } }
+  .graf .sep { stroke:var(--fundo); stroke-width:2; }
+  .graf .mar { fill:none; stroke:var(--mare); stroke-width:2; } .graf .marf { fill:var(--mare); fill-opacity:.16; }
+  .graf .eixo { stroke:var(--suave); stroke-width:1; }
+  .graf .arco { fill:none; stroke:var(--sol); stroke-width:1.5; stroke-dasharray:3 3; } .graf .arcol { fill:none; stroke:var(--suave); stroke-width:1.5; stroke-dasharray:3 3; }
+  .graf .sol { fill:var(--sol); } .graf .solh { stroke:var(--sol); stroke-width:2; }
 
-  /* botões: principal e secundário */
-  .botao { display:inline-flex; flex-wrap:wrap; text-align:left; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:10px 18px; border-radius:var(--raio);
-           background:var(--acao); color:var(--sobre-acao); font-weight:700; text-decoration:none; border:0; font-size:var(--t16); }
-  .botao.leve { background:transparent; color:var(--acao); border:1.5px solid var(--marca); }
-  .botao:active, .item:active, .destino:active, .chip:active, .q-linha:active { filter:brightness(.93); }
-  .ext::after { content:" ↗"; font-weight:400; }
+  /* 3–4. grades que abrem para baixo */
+  .grade { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 16px; margin-top:8px; }
+  .grade details[open] { grid-column:1 / -1; background:color-mix(in srgb,var(--linha) 45%,transparent); border-radius:12px; padding:0 12px; margin:4px 0 8px; }
+  summary { list-style:none; cursor:pointer; display:block; min-height:44px; padding:8px 0; }
+  summary::-webkit-details-marker { display:none; }
+  summary .nome { font-weight:700; font-size:.875rem; line-height:1.3; display:flex; gap:6px; align-items:baseline; }
+  summary .nome > span:last-child::after { content:"\00a0▾"; color:var(--acao); font-weight:400; }
+  details[open] > summary .nome > span:last-child::after { content:"\00a0▴"; }
+  summary .km { display:block; font-size:.75rem; color:var(--suave); margin:2px 0 0 16px; }
+  .ponto { width:10px; height:10px; border-radius:50%; flex:none; display:inline-block; position:relative; top:1px; }
+  .p3 { background:var(--n3); } .p2 { background:var(--n2); } .p1 { background:var(--n1); } .p0 { background:var(--n0); } .px, .ponto.vazio { background:none; border:1.5px solid var(--suave); }
+  .faixa { margin:16px 0 0; font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .sec + .faixa { margin-top:8px; }
+  .f3 { color:var(--n3); } .f2 { color:var(--n2); } .f1 { color:var(--n1); } .f0 { color:var(--n0); } .fx { color:var(--suave); }
+  .corpo { padding:0 0 12px; }
+  .corpo ul { padding-left:20px; margin:8px 0 0; } .corpo li { margin:4px 0; }
+  .corpo .mapa { display:inline-flex; align-items:center; min-height:44px; color:var(--acao); font-weight:700; }
+  .ext::after { content:"\00a0↗"; font-weight:400; }
+  .det { font-size:.875rem; color:var(--suave); margin-top:8px; }
+  .rota { font-size:.875rem; color:var(--suave); margin-bottom:4px; }
 
-  /* selo de vento: símbolo + palavra, sem depender da cor */
-  .selo { display:inline-flex; align-items:center; gap:4px; border-radius:999px; padding:2px 10px 2px 6px; font-size:var(--t14); font-weight:700; max-width:100%; }
-  .selo svg, .q svg { width:16px; height:16px; flex:none; }
-  .n3 { background:var(--otimo-f); color:var(--otimo-t); } .n2 { background:var(--bom-f); color:var(--bom-t); }
-  .n1 { background:var(--regular-f); color:var(--regular-t); } .n0 { background:var(--ruim-f); color:var(--ruim-t); }
-  .neutro { background:var(--tom); color:var(--acao); }
+  /* 5. antes de sair e alertas */
+  .antes { margin:8px 0 0; padding-left:20px; } .antes li { margin:4px 0; }
+  .alerta b { display:block; }
+  .card.topo { padding:0 16px; }
+  .card.topo > summary { display:flex; align-items:center; gap:8px; }
+  .card.topo .al-t { font-weight:700; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .card.topo > summary::after { content:"▾"; color:var(--acao); } .card.topo[open] > summary::after { content:"▴"; }
+  .card.topo .alerta { margin:0 0 16px; }
+  .semalerta { margin-top:8px; }
+  .nota.fora { margin:16px 4px 0; }
 
-  /* hoje */
-  .quando { margin:0; font-size:var(--t16); }
-  .quando b { color:var(--texto); }
-  .chamada { margin:var(--e2) 0 var(--e1); font-weight:700; }
-  .destinos { display:flex; flex-direction:column; gap:var(--e1); }
-  .destino { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px var(--e1); align-items:center; text-decoration:none;
-             border:1px solid var(--linha); border-left:6px solid; border-radius:var(--raio); padding:12px; background:var(--fundo); }
-  .destino.n3 { border-left-color:var(--otimo-t); } .destino.n2 { border-left-color:var(--bom-t); }
-  .destino.n1 { border-left-color:var(--regular-t); } .destino.n0 { border-left-color:var(--ruim-t); }
-  .destino.n3, .destino.n2, .destino.n1, .destino.n0 { background:var(--fundo); color:var(--texto); }
-  .destino h3 { font-size:var(--t18); }
-  .destino .meta, .destino p { grid-column:1/2; margin:0; font-size:var(--t14); }
-  .destino > i { grid-row:1/4; grid-column:2; font-style:normal; font-size:var(--t22); color:var(--marca); }
-  .chips { display:flex; flex-wrap:wrap; gap:var(--e1); }
-  .chip { display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border-radius:999px; border:1.5px solid var(--linha);
-          background:var(--cartao); color:var(--texto); font:600 var(--t14) system-ui,sans-serif; text-decoration:none; }
-  .chip[aria-pressed=true] { background:var(--acao); border-color:var(--acao); color:var(--sobre-acao); }
-  a.chip { border-color:var(--marca); color:var(--acao); }
-  .amanha { min-height:48px; display:flex; justify-content:space-between; align-items:center; gap:var(--e1); margin-top:var(--e2); padding-top:12px; border-top:1px solid var(--linha); text-decoration:none; }
-  details.clima { margin-top:var(--e2); padding-top:12px; border-top:1px solid var(--linha); color:var(--suave); font-size:var(--t14); }
-  details.clima > summary { list-style:none; cursor:pointer; display:block; min-height:44px; }
-  details.clima > summary > svg { vertical-align:-5px; margin-right:6px; }
-  details.clima > summary .ver { display:inline-block; margin-left:6px; }
-  details.clima > summary::-webkit-details-marker { display:none; }
-  details.clima summary svg { width:22px; height:22px; }
-  details.clima b { color:var(--texto); }
-  .ver { color:var(--acao); font-weight:700; white-space:nowrap; }
-  .turnos { list-style:none; margin:var(--e1) 0 0; padding:0; }
-  .turnos li { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:6px 0; border-top:1px solid var(--linha); }
-  .turnos li span:first-of-type { min-width:7.5em; }
-  .turnos li small { margin-left:auto; }
-  .turnos svg { width:20px; height:20px; }
-  .rotulo { margin:var(--e2) 0 0; font-size:var(--t12); font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--acao); }
-  .baleias { background:var(--azul-f); border-color:transparent; }
-  .baleias a { color:var(--azul); font-weight:700; }
-
-  /* quadro de vento */
-  .legenda { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 var(--e1); }
-  .q-cab, .q-linha { display:grid; grid-template-columns:minmax(5em,1fr) repeat(var(--n), minmax(2.6em,4.2em)); column-gap:4px; align-items:center; }
-  .q-cab { position:sticky; top:var(--hdr,57px); z-index:2; background:var(--cartao); border-bottom:2px solid var(--linha); padding:4px 0; }
-  .q-cab div { text-align:center; font-size:var(--t14); line-height:1.2; }
-  .q-cab b { display:block; color:var(--acao); }
-  .q-dia { border-bottom:1px solid var(--linha); margin:0 2px 2px; }
-  .q-cab small { display:block; color:var(--suave); font-size:var(--t12); }
-  .q-linha { text-decoration:none; padding:3px 0; border-bottom:1px solid var(--linha); }
-  .q-linha > span:first-child { font-size:var(--t14); font-weight:600; }
-  .q-linha > span:first-child::after { content:" ›"; color:var(--marca); }
-  .q { height:2.45em; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; }
-  .q-nota { font-size:var(--t12); color:var(--suave); margin:var(--e1) 0 0; }
-
-  /* listas */
-  .item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px var(--e1); align-items:center; padding:12px 4px; border-bottom:1px solid var(--linha); text-decoration:none; }
-  .item:last-child { border-bottom:0; }
-  .item h3 { font-size:var(--t18); display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
-  .item p { grid-column:1/2; margin:0; font-size:var(--t14); color:var(--suave); }
-  .item .dist { color:var(--texto); font-weight:600; }
-  .item > i { grid-row:1/4; grid-column:2; font-style:normal; color:var(--marca); font-size:var(--t22); }
-  .alterna { display:flex; border:1.5px solid var(--marca); border-radius:999px; overflow:hidden; margin:0 0 var(--e2); width:max-content; }
-  .alterna button { min-height:44px; min-width:88px; border:0; background:transparent; color:var(--texto); font:700 var(--t14) system-ui,sans-serif; }
-  .alterna button[aria-pressed=true] { background:var(--acao); color:var(--sobre-acao); }
-  .filtros { margin:0 0 var(--e2); }
-  .contagem { font-size:var(--t14); color:var(--suave); margin:0 4px var(--e1); }
-  .mapa-esq svg { width:100%; height:auto; display:block; }
-  .mapa-esq a text { fill:var(--texto); font:600 13px system-ui,sans-serif; }
-  .mapa-esq .reg { fill:var(--acao); font:700 11px system-ui,sans-serif; letter-spacing:.08em; }
-
-  /* fichas */
-  .voltar { background:none; border:0; color:var(--acao); font:700 var(--t16) system-ui,sans-serif; padding:8px 0; min-height:44px; cursor:pointer; }
-  .ficha h2 { font:600 var(--t28)/1.1 var(--serif); color:var(--acao); margin:4px 0 6px; }
-  .etiquetas { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 var(--e1); }
-  .etiquetas span { font-size:var(--t12); font-weight:700; color:var(--acao); background:var(--tom); border-radius:999px; padding:2px 10px; }
-  .lead { margin:0 0 var(--e2); font-size:var(--t18); }
-  .dados { list-style:none; margin:var(--e2) 0 0; padding:0; }
-  .dados li { padding:10px 0; border-top:1px solid var(--linha); }
-  .dados li > span:first-child { display:block; font-size:var(--t12); font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--suave); margin-bottom:2px; }
-  .ficha h3 { font-size:var(--t18); margin:var(--e3) 0 var(--e1); color:var(--acao); }
-  .ficha ul.fatos { margin:0; padding-left:20px; } .ficha ul.fatos li { margin:6px 0; }
-  .botoes { display:flex; flex-wrap:wrap; gap:var(--e1); margin:var(--e1) 0 0; }
-
-  /* comer */
-  .lugar { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; padding:12px 4px; border-bottom:1px solid var(--linha); align-items:start; }
-  .lugar:last-child { border-bottom:0; }
-  .lugar h3 { font-size:var(--t18); }
-  .lugar p { grid-column:1/-1; margin:0; font-size:var(--t14); }
-  .lugar .botao { grid-row:1/3; grid-column:2; align-self:start; min-height:44px; padding:8px 12px; font-size:var(--t14); }
-  .lugar .meta { grid-column:1/2; }
-
-  /* casa */
-  .tel { display:flex; flex-direction:column; gap:var(--e1); }
-  .tel a { justify-content:flex-start; }
-  .tel a b { min-width:3em; font-size:var(--t22); }
-
-  /* abas */
-  nav.abas { position:fixed; left:0; right:0; bottom:0; z-index:5; background:var(--fundo); border-top:1px solid var(--linha); padding-bottom:env(safe-area-inset-bottom,0px); }
-  nav.abas div { max-width:640px; margin:0 auto; display:flex; }
-  nav.abas a { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 2px; min-height:60px;
-               font-size:min(var(--t12), 3.4vw); font-weight:700; color:var(--suave); text-decoration:none; text-align:center; line-height:1.15; }
-  nav.abas a svg { width:24px; height:24px; padding:2px 12px; box-sizing:content-box; border-radius:999px; }
-  nav.abas a[aria-current=page] { color:var(--acao); }
-  nav.abas a[aria-current=page] svg { background:var(--tom); color:var(--acao); }
-
-  footer { max-width:640px; margin:0 auto; padding:0 var(--e2) var(--e4); font-size:var(--t12); color:var(--suave); text-align:center; }
-  footer svg { display:block; width:40px; margin:0 auto 4px; color:var(--marca); opacity:.7; }
-
-  /* telas maiores: Hoje em duas colunas */
-  @media (min-width: 900px) {
-    header > div, main, footer, nav.abas div { max-width:1040px; }
-    #v-hoje { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 var(--e2); align-items:start; }
-    #v-hoje > .col-b { grid-column:2; grid-row:1 / span 9; }
-    #lista, #lista-comer, #lista-trilhas { columns:2; column-gap:var(--e3); }
-    #lista .item, .lugar, #lista-trilhas .item { break-inside:avoid; }
-  }
+  footer { max-width:600px; margin:32px auto 0; padding:0 16px 24px; font-size:.75rem; color:var(--suave); }
+  footer a { color:var(--texto); font-weight:700; }
 </style>
 </head>
 <body>
-<header><div>
-  <img class="logo" src="logo.webp" width="640" height="323" alt="Chalés Caramelo do Rosa">
-  <h1><span data-l="pt">Guia do Rosa</span><span data-l="es">Guía del Rosa</span></h1>
-  <div class="idioma" role="group" aria-label="Idioma / Idioma">
-    <button type="button" data-idioma="pt" lang="pt-BR" aria-label="Português">PT</button>
-    <button type="button" data-idioma="es" lang="es" aria-label="Español">ES</button>
-  </div>
-</div></header>
+<header><b><span data-l="pt">Vento, praias e trilhas do Rosa</span><span data-l="es">Viento, playas y senderos del Rosa</span></b>
+  <button type="button" class="idioma" id="idioma"><span data-l="pt" lang="es">Español</span><span data-l="es" lang="pt-BR">Português</span></button></header>
 <main>
-  <p class="aviso" id="offline" hidden><span data-l="pt">Sem internet: você está vendo a versão guardada no celular. Os mapas precisam de sinal.</span><span data-l="es">Sin internet: estás viendo la versión guardada en el celular. Los mapas necesitan señal.</span></p>
-  <div id="v-hoje"></div>
-  <div id="v-praias" hidden>
-    <h2 class="tit"><span data-l="pt">Praias</span><span data-l="es">Playas</span></h2>
-    <div class="alterna" role="group" aria-label="Lista ou mapa">
-      <button type="button" data-modo="lista"><span data-l="pt">Lista</span><span data-l="es">Lista</span></button>
-      <button type="button" data-modo="mapa"><span data-l="pt">Mapa</span><span data-l="es">Mapa</span></button>
-    </div>
-    <div class="filtros chips" id="filtros"></div>
-    <section class="cartao"><p class="contagem" id="contagem"></p><div id="lista"></div><div id="mapa" class="mapa-esq" hidden></div></section>
-  </div>
-  <div id="v-trilhas" hidden></div>
-  <div id="v-comer" hidden></div>
-  <div id="v-casa" hidden></div>
-  <div id="v-ficha" hidden><section class="cartao ficha" id="ficha"></section></div>
-  <noscript><p class="aviso">Este guia precisa de JavaScript ligado. / Esta guía necesita JavaScript activado.</p></noscript>
+  <div id="v"></div>
+  <noscript><p class="aviso">Este guia precisa de JavaScript. / Esta guía necesita JavaScript.</p></noscript>
 </main>
 <footer>
-  <svg viewBox="0 0 48 28" aria-hidden="true"><path d="M24 21C24 17 23.4 14.5 22 12.6 16.5 12 9.5 9.5 4.5 3.5 10.5 5.5 17.5 6.3 24 9.2 30.5 6.3 37.5 5.5 43.5 3.5 38.5 9.5 31.5 12 26 12.6 24.6 14.5 24 17 24 21z" fill="currentColor"/><path d="M6 23.5c3-2 6-2 9 0s6 2 9 0 6-2 9 0 6 2 9 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-  <span data-l="pt">Previsão</span><span data-l="es">Pronóstico</span> <a class="ext" href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0) ·
-  <span data-l="pt">atualizada</span><span data-l="es">actualizado</span> {{ATUALIZADO}}
+  <p><b><span data-l="pt">Emergência</span><span data-l="es">Emergencia</span>:</b> <a href="tel:193">193</a> <span data-l="pt">bombeiros e guarda-vidas</span><span data-l="es">bomberos y guardavidas</span> · <a href="tel:192">192</a> SAMU · <a href="tel:190">190</a> <span data-l="pt">polícia</span><span data-l="es">policía</span></p>
+  <p style="margin-top:6px"><span data-l="pt">Previsão MET Norway (rajadas: NOAA GFS), atualizada</span><span data-l="es">Pronóstico MET Norway (ráfagas: NOAA GFS), actualizado</span> {{ATUALIZADO}}. <span data-l="pt">Chalés Caramelo do Rosa.</span><span data-l="es">Chalés Caramelo do Rosa.</span></p>
 </footer>
-<nav class="abas" aria-label="Seções"><div>
-  <a href="#hoje" id="a-hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-l="pt">Hoje</span><span data-l="es">Hoy</span></a>
-  <a href="#praias" id="a-praias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 6 0 0 1 16 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 12v8M3 20c2-1.3 4-1.3 6 0s4 1.3 6 0 4-1.3 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-l="pt">Praias</span><span data-l="es">Playas</span></a>
-  <a href="#trilhas" id="a-trilhas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-l="pt">Trilhas</span><span data-l="es">Senderos</span></a>
-  <a href="#comer" id="a-comer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1-4 3.5-4 7v3h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-l="pt">Comer</span><span data-l="es">Comer</span></a>
-  <a href="#casa" id="a-casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-l="pt">Casa</span><span data-l="es">Casa</span></a>
-</div></nav>
 <script id="dados" type="application/json">{{DADOS}}</script>
 <script>
 (function () {
   "use strict";
-  var D = JSON.parse(document.getElementById("dados").textContent);
-  var H = document.documentElement;
+  var D = JSON.parse(document.getElementById("dados").textContent), H = document.documentElement;
   var $ = function (id) { return document.getElementById(id); };
   var guarda = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-
-  // ---------- idioma ----------
-  var salvo = guarda.get("idioma");
-  var es = salvo ? salvo === "es" : /^es/i.test(navigator.language || "");
-  function aplicaIdioma() {
-    H.classList.toggle("es", es); H.lang = es ? "es" : "pt-BR";
-    document.querySelectorAll("[data-idioma]").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.idioma === "es") === es)); });
-  }
-  document.querySelectorAll("[data-idioma]").forEach(function (b) {
-    b.onclick = function () { es = b.dataset.idioma === "es"; guarda.set("idioma", es ? "es" : "pt"); aplicaIdioma(); };
-  });
-  aplicaIdioma();
+  var salvo = guarda.get("idioma"), es = salvo ? salvo === "es" : /^es/i.test(navigator.language || "");
+  function idioma() { H.classList.toggle("es", es); H.lang = es ? "es" : "pt-BR"; }
+  function centrar() { Array.prototype.forEach.call(document.querySelectorAll(".graf"), function (g) { if (g.clientWidth) g.scrollLeft = +g.getAttribute("data-agora") - g.clientWidth / 2 + 16; }); }
+  $("idioma").onclick = function () { es = !es; guarda.set("idioma", es ? "es" : "pt"); idioma(); centrar(); };
+  idioma();
 
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
-  var t = function (pt, es_) { return '<span data-l="pt">' + pt + '</span><span data-l="es">' + es_ + '</span>'; };
+  var t = function (a, b) { return '<span data-l="pt">' + a + '</span><span data-l="es">' + b + '</span>'; };
   var tt = function (o) { return o ? t(esc(o.pt), esc(o.es)) : ""; };
-  var nn = function (v, d) { return (v === null || v === undefined) ? d : v; };
   var mapa = function (q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); };
-  var ext = function (href, rot, cls) { return '<a class="' + (cls || "botao leve") + ' ext" href="' + esc(href) + '" target="_blank" rel="noopener">' + rot + '</a>'; };
+  var ext = function (href, rot) { return '<a class="mapa ext" href="' + esc(href) + '" target="_blank" rel="noopener">' + rot + '</a>'; };
+  var virgula = function (x) { return String(x).replace(".", ","); };
 
-  // ---------- hora de Brasília, pelo relógio do celular ----------
-  var HORA = 3600 * 1000;
-  var agora = Date.now();
-  var diaBR = function (ms) { return new Date(ms - 3 * HORA).toISOString().slice(0, 10); };
-  var hojeBR = diaBR(agora), amanhaBR = diaBR(agora + 24 * HORA);
-  var SEMANA = [["domingo","domingo"],["segunda","lunes"],["terça","martes"],["quarta","miércoles"],["quinta","jueves"],["sexta","viernes"],["sábado","sábado"]];
-  function nomeDia(iso, maiusc) {
-    var r;
-    if (iso === hojeBR) r = ["hoje", "hoy"];
-    else if (iso === amanhaBR) r = ["amanhã", "mañana"];
-    else { var s = SEMANA[new Date(iso + "T12:00:00-03:00").getUTCDay()]; r = [s[0], "el " + s[1]]; }
-    return maiusc ? [r[0][0].toUpperCase() + r[0].slice(1), r[1][0].toUpperCase() + r[1].slice(1)] : r;
-  }
-  function quandoBloco(b, maiusc) {  // "Hoje de manhã" / "Mañana por la mañana"
-    var d = nomeDia(b.dia, maiusc);
-    return b.per === "manha" ? t(d[0] + " de manhã", d[1] + " por la mañana") : t(d[0] + " à tarde", d[1] + " por la tarde");
-  }
+  // hora de Brasília pelo relógio do celular: a página continua certa mesmo se a atualização atrasar
+  var HORA = 36e5, agora = Date.now();
+  var br = function (ms) { return new Date(ms - 3 * HORA).toISOString(); };   // "AAAA-MM-DDTHH:MM" em Brasília
+  var hoje = br(agora).slice(0, 10), amanha = br(agora + 24 * HORA).slice(0, 10);
+  var msBR = function (iso) { return new Date(iso.length <= 16 ? iso + ":00-03:00" : iso).getTime(); };
   var idade = agora - new Date(D.atualizado).getTime();
-  var hm = function (iso) { return iso.slice(11, 16); };
-
-  // ---------- previsão: só turnos que ainda não acabaram ----------
   var futuros = (D.blocos || []).filter(function (b) { return new Date(b.fim).getTime() > agora; });
-  var estado = idade > 24 * HORA || !futuros.length ? "sem" : "ok";
-  var B0 = estado === "ok" ? futuros[0] : null;
-  var b0agora = B0 && new Date(B0.ini).getTime() <= agora;
+  var B = idade <= 24 * HORA ? futuros[0] : null;
   var idx = {}; D.praias.forEach(function (p, i) { idx[p.id] = i; });
-  var notaEm = function (b, p) { return b ? b.notas[idx[p.id]] : null; };
+  var nota = function (p, b) { b = b || B; return b ? b.notas[idx[p.id]] : null; };
+  var DIA = function (d) { return d === hoje ? ["Hoje", "Hoy"] : d === amanha ? ["Amanhã", "Mañana"] : null; };
+  var SEM = [["dom", "dom"], ["seg", "lun"], ["ter", "mar"], ["qua", "mié"], ["qui", "jue"], ["sex", "vie"], ["sáb", "sáb"]];
+  function nomeDia(d) { var x = DIA(d); if (x) return x; var w = SEM[new Date(d + "T12:00:00-03:00").getDay()]; return [w[0] + " " + d.slice(8, 10), w[1] + " " + d.slice(8, 10)]; }
+  function quando(b, low) { var d = nomeDia(b.dia); if (low && DIA(b.dia)) d = [d[0].toLowerCase(), d[1].toLowerCase()]; return b.per === "manha" ? t(d[0] + " de manhã", d[1] + " por la mañana") : t(d[0] + " à tarde", d[1] + " por la tarde"); }
+  var R16 = [["N","N"],["NNE","NNE"],["NE","NE"],["ENE","ENE"],["L","E"],["ESE","ESE"],["SE","SE"],["SSE","SSE"],["S","S"],["SSO","SSO"],["SO","SO"],["OSO","OSO"],["O","O"],["ONO","ONO"],["NO","NO"],["NNO","NNO"]];
+  var DIRX = [["norte","norte"],["norte","norte"],["nordeste","noreste"],["leste","este"],["leste","este"],["leste","este"],["sudeste","sureste"],["sul","sur"],
+              ["sul","sur"],["sul","sur"],["sudoeste","suroeste"],["oeste","oeste"],["oeste","oeste"],["oeste","oeste"],["noroeste","noroeste"],["norte","norte"]];
+  var setor = function (g) { return Math.round(g / 22.5) % 16; };
+  var NIVEL = { 3: ["Vento não atrapalha", "El viento no molesta"], 2: ["Vento atrapalha pouco", "El viento molesta poco"], 1: ["Vento atrapalha", "El viento molesta"], 0: ["Melhor evitar", "Mejor evitar"] };
+  var ACESSO = { 1: ["De carro até perto da areia", "En auto hasta cerca de la arena"], 2: ["Trecho a pé, ladeira ou terra", "Tramo a pie, bajada o tierra"], 3: ["Só a pé, por trilha", "Solo a pie, por sendero"] };
+  var DIFT = { 1: ["Fácil", "Fácil"], 2: ["Média", "Media"], 3: ["Difícil", "Difícil"] };
+  var chove = !!(B && B.chuva >= 1);
+  var trilhaOuDificil = function (p) { return p.so_trilha || p.dif === 3; };
 
-  var ROT = { 3: ["Ótimo", "Excelente"], 2: ["Bom", "Bueno"], 1: ["Regular", "Regular"], 0: ["Ruim", "Malo"] };
-  var SIMB = {  // formas diferentes: dois tiques, um tique, til, xis
-    3: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8.5l3 3 5-6M7 11.5l1.2 1.2 6.3-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    2: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    1: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9.5c1.6-2.4 3.4-2.4 5 0s3.4 2.4 5 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-    0: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' };
-  var selo = function (n) { return n == null ? "" : '<span class="selo n' + n + '">' + SIMB[n] + t(ROT[n][0], ROT[n][1]) + '</span>'; };
-  var DIR = [["norte","norte"],["norte","norte"],["nordeste","noreste"],["leste","este"],["leste","este"],["leste","este"],["sudeste","sureste"],["sul","sur"],
-             ["sul","sur"],["sul","sur"],["sudoeste","suroeste"],["oeste","oeste"],["oeste","oeste"],["oeste","oeste"],["noroeste","noroeste"],["norte","norte"]];
-  var FORCA = { fraco: ["fraco", "suave"], moderado: ["moderado", "moderado"], forte: ["forte", "fuerte"] };
-  function ventoTxt(b) {
-    var d = DIR[b.setor], f = FORCA[b.forca];
-    var r = t("vento " + d[0] + ", " + f[0] + ", " + b.kmh + " km/h", "viento " + d[1] + ", " + f[1] + ", " + b.kmh + " km/h");
-    if (b.raj != null && b.raj >= b.kmh + 15) r += t(" (rajadas de " + b.raj + ")", " (ráfagas de " + b.raj + ")");
-    return r;
-  }
-
-  // ---------- distância e acesso num formato só ----------
-  var kmTxt = function (km) { return String(km).replace(".", ","); };
-  function distancia(p) {
-    if (p.km == null) return "";
-    return p.so_trilha ? t(kmTxt(p.km) + " km de carro + trilha", kmTxt(p.km) + " km en auto + sendero")
-                       : t(kmTxt(p.km) + " km de carro", kmTxt(p.km) + " km en auto");
-  }
-  var ACESSO = { 1: ["Fácil", "Fácil", "de carro até perto da areia", "en auto hasta cerca de la arena"],
-                 2: ["Média", "Media", "trecho a pé, ladeira ou estrada de terra", "tramo a pie, bajada o camino de tierra"],
-                 3: ["Difícil", "Difícil", "só a pé, por trilha", "solo a pie, por sendero"] };
-  var CURTO = { 1: ["acesso fácil", "acceso fácil"], 2: ["acesso médio", "acceso medio"], 3: ["acesso só a pé", "acceso solo a pie"] };
-  var acessoCurto = function (n) { return n ? t(CURTO[n][0], CURTO[n][1]) : ""; };
-  var NIVEL = { 1: ["Fácil", "Fácil"], 2: ["Média", "Media"], 3: ["Difícil", "Difícil"] };
-  function partes(arr) { return arr.filter(Boolean).join(" · "); }
-
-  // ---------- tempo ----------
-  var IC = {
-    sol: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#e09a00"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#e09a00" stroke-width="2" stroke-linecap="round"/></svg>',
-    parcial: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="4" fill="#e09a00"/><path d="M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 8 20z" fill="#8f9caa"/></svg>',
-    nublado: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19h10a4.5 4.5 0 0 0 .3-9A6 6 0 0 0 5.8 12 3.5 3.5 0 0 0 7 19z" fill="#8a97a5"/></svg>',
-    chuva: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14h10a4 4 0 0 0 .3-8A5.5 5.5 0 0 0 6 8 3 3 0 0 0 7 14z" fill="#7d8a98"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3" stroke="#2f7fd1" stroke-width="2" stroke-linecap="round"/></svg>' };
-  // um corte só para chuva, no ícone e no texto: menos de 1 mm = sem chuva; até 5 mm = fraca
-  function chuvaTxt(mm, curto) {
-    if (mm < 1) return t("sem chuva", "sin lluvia");
-    var r = mm < 5 ? t("chuva fraca", "lluvia débil") : t("chuva", "lluvia");
-    return curto ? r : r + " (" + Math.round(mm) + " mm)";
-  }
-  function iconeTempo(x) {
-    if (x.chuva >= 1) return IC.chuva;
-    var nv = nn(x.nuvem, 50);
-    return nv < 30 ? IC.sol : nv < 75 ? IC.parcial : IC.nublado;
-  }
-  var HORAS = (D.horas || []).map(function (h) { return { d: h[0].slice(0, 10), h: +h[0].slice(11, 13), ms: new Date(h[0] + ":00:00-03:00").getTime(), temp: h[1], nuvem: h[2], chuva: h[3], passo: h[4] }; });
-  function juntar(sel) {
-    var tmin = Infinity, tmax = -Infinity, nv = [], chuva = 0, fim = -Infinity;
-    sel.forEach(function (h) {
-      tmin = Math.min(tmin, h.temp); tmax = Math.max(tmax, h.temp); if (h.nuvem != null) nv.push(h.nuvem);
-      if (h.ms >= fim) { chuva += h.chuva; fim = h.ms + h.passo * HORA; }
-    });
-    return { min: tmin, max: tmax, chuva: chuva, nuvem: nv.length ? nv.reduce(function (a, b) { return a + b; }, 0) / nv.length : null };
-  }
-  var TURNOS = [["Manhã (6–12 h)", "Mañana (6–12 h)", 6, 12], ["Tarde (12–18 h)", "Tarde (12–18 h)", 12, 18], ["Noite (18–24 h)", "Noche (18–24 h)", 18, 24]];
-  function blocoTempo(dia) {
-    var doDia = HORAS.filter(function (h) { return h.d === dia && h.ms >= agora - HORA; });
-    if (!doDia.length) return "";
-    var r = juntar(doDia), abre;
-    if (dia === hojeBR) {
-      var at = doDia.reduce(function (a, h) { return Math.abs(h.ms - agora) < Math.abs(a.ms - agora) ? h : a; });
-      abre = '<b>' + Math.round(at.temp) + '°</b> · ' + t("máx", "máx") + ' ' + Math.round(r.max) + '°';
-    } else {
-      var nd = nomeDia(dia, true);
-      abre = t(nd[0], nd[1]) + ' <b>' + Math.round(r.min) + '°–' + Math.round(r.max) + '°</b>';
-    }
-    var turnos = TURNOS.map(function (x) {
-      var sel = doDia.filter(function (h) { return h.h >= x[2] && h.h < x[3]; });
-      if (!sel.length) return "";
-      var j = juntar(sel);
-      return '<li>' + iconeTempo(j) + '<span>' + t(x[0], x[1]) + '</span><b>' + Math.round(j.max) + '°</b><small>' + chuvaTxt(j.chuva) + '</small></li>';
-    }).join("");
-    var dias = "";
-    for (var k = 1; k <= 3; k++) {
-      var di = diaBR(new Date(dia + "T12:00:00-03:00").getTime() + k * 24 * HORA);
-      var sel = HORAS.filter(function (h) { return h.d === di; });
-      if (sel.length < 3) continue;
-      var j = juntar(sel), nd2 = nomeDia(di, true);
-      dias += '<li>' + iconeTempo(j) + '<span>' + t(nd2[0], nd2[1]) + ' ' + di.slice(8, 10) + '/' + di.slice(5, 7) + '</span><b>' + Math.round(j.min) + '°–' + Math.round(j.max) + '°</b><small>' + chuvaTxt(j.chuva) + '</small></li>';
-    }
-    var sol = D.sol && D.sol[dia];
-    return '<details class="clima"><summary>' + iconeTempo(r) + '<span>' + abre + ' · ' + chuvaTxt(r.chuva, true) +
-      (sol ? ' · ' + t("pôr do sol", "puesta de sol") + ' <b>' + sol + '</b>' : '') + '</span><span class="ver">' + t("Ver previsão ›", "Ver pronóstico ›") + '</span></summary>' +
-      (turnos ? '<ul class="turnos">' + turnos + '</ul>' : '') + (dias ? '<p class="rotulo">' + t("Próximos dias", "Próximos días") + '</p><ul class="turnos">' + dias + '</ul>' : '') + '</details>';
-  }
-
-  // ---------- recomendação ----------
-  var facilidade = function (p) { return nn(p.dif, 2); };
-  function ordenaRec(b, lista) {  // melhor vento; empate: acesso mais fácil, depois mais perto
-    return lista.slice().sort(function (a, c) {
-      return (nn(notaEm(b, c), -1) - nn(notaEm(b, a), -1)) || (facilidade(a) - facilidade(c)) || (nn(a.km, 99) - nn(c.km, 99));
-    });
-  }
-  function candidatas(b) {
-    var chove = b.chuva >= 1;
-    var cs = D.praias.filter(function (p) { return notaEm(b, p) != null && !(chove && p.so_trilha) && p.tipo !== "lagoa"; });
-    return cs.length ? cs : D.praias.filter(function (p) { return notaEm(b, p) != null; });
-  }
-  function melhores(b, max) {
-    var cs = ordenaRec(b, candidatas(b));
-    var top = notaEm(b, cs[0]);
-    return cs.filter(function (p) { return notaEm(b, p) === top; }).slice(0, max);
-  }
-  function metaPraia(p) {
-    var bits = [distancia(p), acessoCurto(p.dif)];
-    return partes(bits);
-  }
-  function trilhasFaceis() {
-    var km = function (tr) { var ps = (tr.praias || []).map(function (id) { return D.praias[idx[id]]; }).filter(Boolean); return Math.min.apply(null, ps.map(function (p) { return nn(p.km, 99); }).concat([99])); };
-    return D.trilhas.slice().sort(function (a, b) { return (nn(a.nivel, 2) - nn(b.nivel, 2)) || (km(a) - km(b)); }).slice(0, 3);
-  }
-
-  function telaHoje() {
-    var h = "";
-    if (estado === "sem") {
-      h += '<section class="cartao"><h2 class="tit">' + t("Sem previsão agora", "Sin pronóstico ahora") + '</h2>' +
-        '<p>' + (idade > 24 * HORA ? t("A última previsão tem mais de um dia e não serve para escolher a praia. Olhe o céu e o mar antes de sair.", "El último pronóstico tiene más de un día y no sirve para elegir la playa. Mirá el cielo y el mar antes de salir.")
-                                   : t("A previsão não chegou desta vez. Olhe o céu e o mar antes de sair.", "El pronóstico no llegó esta vez. Mirá el cielo y el mar antes de salir.")) + '</p>' +
-        '<p><a class="botao" href="#praias">' + t("Ver as praias pela lista ›", "Ver las playas en la lista ›") + '</a></p></section>';
-      $("v-hoje").innerHTML = h + epoca();
-      return;
-    }
-    var b = B0, top = melhores(b, 3), n = notaEm(b, top[0]);
-    var quando = b0agora ? t("Agora", "Ahora") + ' · ' + quandoBloco(b) : quandoBloco(b, true);
-    h += '<section class="cartao destaque">';
-    if (idade > 12 * HORA) h += '<p class="aviso">' + t("Previsão das " + hm(D.atualizado) + " de " + D.atualizado.slice(8, 10) + "/" + D.atualizado.slice(5, 7) + ". A próxima atualização ainda não chegou.", "Pronóstico de las " + hm(D.atualizado) + " del " + D.atualizado.slice(8, 10) + "/" + D.atualizado.slice(5, 7) + ". La próxima actualización todavía no llegó.") + '</p>';
-    h += '<h2 class="tit">' + t("Melhores praias para o vento", "Mejores playas para el viento") + '</h2>' +
-      '<p class="quando"><b>' + quando + '</b> · ' + ventoTxt(b) + '</p>' +
-      '<p class="linha-info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>' +
-      t("A cor indica só o vento, não a segurança no mar. Nade perto de guarda-vidas.", "El color indica solo el viento, no la seguridad en el mar. Nadá cerca de guardavidas.") + '</span></p>';
-    h += '<p class="chamada">' + (n >= 2 ? t("Nossa escolha:", "Nuestra elección:") : t("Dia difícil com esse vento. As menos ruins:", "Día difícil con este viento. Las menos malas:")) + '</p><div class="destinos">' +
-      top.map(function (p) {
-        return '<a class="destino n' + n + '" href="#' + esc(p.id) + '"><h3>' + esc(p.nome) + ' ' + selo(n) + '</h3><p class="meta">' + metaPraia(p) + '</p>' +
-          (p.resumo ? '<p>' + tt(p.resumo) + '</p>' : '') + '<i aria-hidden="true">›</i></a>';
-      }).join("") + '</div>';
-    if (n < 2 && b.chuva < 1) {
-      h += '<p class="chamada">' + t("Ou troque a praia por uma trilha fácil:", "O cambiá la playa por un sendero fácil:") + '</p><div class="chips">' +
-        trilhasFaceis().map(function (tr) { return '<a class="chip" href="#trilha-' + esc(tr.id) + '">' + esc(tr.nome) + '</a>'; }).join("") + '</div>';
-    }
-    // avisos só quando mudam a decisão
-    var av = [];
-    if (b.calmo) av.push(t("Vento fraco: quase todas as praias ficam boas.", "Viento suave: casi todas las playas están bien."));
-    else if (b.forte) av.push(t("Vento forte: só valem as praias ótimas.", "Viento fuerte: solo valen las playas excelentes."));
-    if (b.chuva >= 1) av.push(t("Previsão de chuva: evite as trilhas.", "Pronóstico de lluvia: evitá los senderos."));
-    var aPe = top.filter(function (p) { return p.so_trilha; }).map(function (p) { return esc(p.nome); });
-    if (b.per === "tarde" && aPe.length && D.sol[b.dia]) av.push(t(aPe.join(" / ") + ": só se chega a pé. Volte da trilha antes do pôr do sol (" + D.sol[b.dia] + ").", aPe.join(" / ") + ": solo se llega a pie. Volvé del sendero antes de la puesta de sol (" + D.sol[b.dia] + ")."));
-    h += av.map(function (a) { return '<p class="aviso">' + a + '</p>'; }).join("");
-    // amanhã cedo: só quando o turno mostrado ainda é de hoje
-    var manha = futuros.filter(function (x) { return x.dia === amanhaBR && x.per === "manha"; })[0];
-    if (b.dia === hojeBR && manha) {
-      var m = melhores(manha, 1)[0];
-      if (m) h += '<a class="amanha" href="#' + esc(m.id) + '"><span><b>' + t("Amanhã cedo:", "Mañana temprano:") + '</b> ' + esc(m.nome) + '</span>' + selo(notaEm(manha, m)) + '</a>';
-    }
-    h += blocoTempo(b.dia) + '</section>';
-    h += epoca() + baleias();
-    h += '<div class="col-b">' + quadro() + '</div>';
-    $("v-hoje").innerHTML = h;
-  }
-  function epoca() {
-    var mes = +hojeBR.slice(5, 7);
-    var e = (D.epocas || []).filter(function (x) { return (x.meses || []).indexOf(mes) >= 0; })[0];
-    return e ? '<section class="cartao"><p class="rotulo" style="margin-top:0">' + t("Nesta época", "En esta época") + '</p><h3>' + tt(e.nome) + '</h3><p class="meta">' + tt(e.desc) + '</p></section>' : "";
-  }
-  function baleias() {
-    var mes = +hojeBR.slice(5, 7);
-    if (mes < 7 || mes > 11) return "";
-    return '<section class="cartao baleias"><b>' + t("Baleias-francas (jul–nov):", "Ballenas francas (jul–nov):") + '</b> ' +
-      t("veja do alto da trilha da Vermelha e dos costões. Observação de barco é proibida.", "miralas desde lo alto del sendero a la Vermelha y de las costas. Está prohibido verlas en barco.") +
-      ' <a href="#trilha-vermelha">' + t("Ver a trilha ›", "Ver el sendero ›") + '</a></section>';
-  }
-
-  // ---------- quadro: mesma ordem de norte a sul da aba Praias ----------
-  function nColunas() {
-    var rem = parseFloat(getComputedStyle(H).fontSize) || 16;
-    var livre = (Math.min(innerWidth, 640) - 60) / rem;  // espaço útil em rem: com letra grande, menos colunas
-    return Math.min(futuros.length, livre >= 17.5 ? 4 : livre >= 12 ? 2 : 1);
-  }
-  function quadro() {
-    var cols = futuros.slice(0, nColunas());
-    if (!cols.length) return "";
-    var dias = [], ab = { norte: "N", nordeste: "NE", leste: "L", sudeste: "SE", sul: "S", sudoeste: "SO", oeste: "O", noroeste: "NO" };
-    cols.forEach(function (b) { var u = dias[dias.length - 1]; if (u && u.dia === b.dia) u.k++; else dias.push({ dia: b.dia, k: 1 }); });
-    var cab = '<div class="q-cab" style="--n:' + cols.length + '"><div class="q-canto"></div>' + dias.map(function (d) {
-      var nd = nomeDia(d.dia, true); return '<div class="q-dia" style="grid-column:span ' + d.k + '"><b>' + t(nd[0], nd[1]) + '</b></div>';
-    }).join("") + '<div class="q-canto"></div>' + cols.map(function (b) {
-      var a = ab[DIR[b.setor][0]], ae = a.replace("L", "E");
-      return '<div>' + (b.per === "manha" ? t("manhã", "mañana") : t("tarde", "tarde")) + '<small>' + t(a, ae) + ' ' + b.kmh + '</small></div>';
-    }).join("") + '</div>';
-    var linhas = D.praias.filter(function (p) { return p.notas; }).map(function (p) {
-      return '<a class="q-linha" style="--n:' + cols.length + '" href="#' + esc(p.id) + '"><span>' + esc(p.nome) + '</span>' +
-        cols.map(function (b) { var n = notaEm(b, p); return '<span class="q n' + n + '" title="' + ROT[n][0] + '">' + SIMB[n] + '<span class="sr">' + t(ROT[n][0], ROT[n][1]) + '</span></span>'; }).join("") + '</a>';
-    }).join("");
-    var leg = [3, 2, 1, 0].map(selo).join("");
-    var sem = D.praias.filter(function (p) { return !p.notas; }).map(function (p) { return esc(p.nome); });
-    return '<section class="cartao quadro"><h2 class="sub">' + t("Vento em todas as praias", "Viento en todas las playas") + '</h2>' +
-      '<div class="legenda">' + leg + '</div>' + cab + linhas +
-      '<p class="q-nota">' + t("Ordem de norte a sul. Embaixo do turno: direção do vento (N, NE, L…) e km/h.", "Orden de norte a sur. Debajo del turno: dirección del viento (N, NE, E…) y km/h.") +
-      (sem.length ? ' ' + t("Ainda sem avaliação de vento: ", "Todavía sin evaluación de viento: ") + sem.join(", ") + '.' : '') + '</p></section>';
-  }
-
-  // ---------- praias ----------
-  var FILTROS = [["", "Todas", "Todas"], ["S", "Sossegada", "Tranquila"], ["T", "Com trilha", "Con sendero"], ["F", "Vista para fotos", "Vista para fotos"], ["A", "Com agito", "Con movida"]];
-  var filtro = guarda.get("guia-filtro") || "";
-  if (!FILTROS.some(function (f) { return f[0] === filtro; })) filtro = "";
-  var modo = guarda.get("guia-modo") === "mapa" ? "mapa" : "lista";
-  var seloLagoa = function (p) { return p.tipo === "lagoa" ? '<span class="selo neutro">' + t("Lagoa", "Laguna") + '</span>' : ""; };
-  function telaPraias() {
-    $("filtros").innerHTML = FILTROS.map(function (f) { return '<button type="button" class="chip" data-k="' + f[0] + '" aria-pressed="' + (filtro === f[0]) + '">' + t(f[1], f[2]) + '</button>'; }).join("");
-    document.querySelectorAll("[data-modo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.modo === modo)); });
-    $("filtros").hidden = modo === "mapa";
-    var xs = D.praias.filter(function (p) { return !filtro || (p.perfis || "").indexOf(filtro) >= 0; });
-    var q = B0 ? (b0agora ? t("agora", "ahora") : quandoBloco(B0)) : "";
-    $("contagem").innerHTML = (modo === "mapa" ? t("Esquema, fora de escala, de norte a sul.", "Esquema, fuera de escala, de norte a sur.") :
-      t(xs.length + " praias, de norte a sul", xs.length + " playas, de norte a sur")) + (q ? ' · ' + t("vento de ", "viento de ") + q : "");
-    $("lista").hidden = modo === "mapa"; $("mapa").hidden = modo !== "mapa";
-    if (modo === "mapa") { $("mapa").innerHTML = mapaEsq(); return; }
-    $("lista").innerHTML = xs.map(function (p) {
-      return '<a class="item" href="#' + esc(p.id) + '"><h3>' + esc(p.nome) + ' ' + selo(notaEm(B0, p)) + seloLagoa(p) + '</h3>' +
-        (p.km != null ? '<p class="dist">' + distancia(p) + '</p>' : '') +
-        '<p>' + (p.resumo ? tt(p.resumo) : t("Ficha em conferência.", "Ficha en revisión.")) + '</p><i aria-hidden="true">›</i></a>';
-    }).join("");
-  }
-  function mapaEsq() {  // litoral de norte (alto) a sul (baixo); a casa fica no Grama, entre o Ouvidor e a Vermelha
-    var ps = D.praias, dy = 42, y0 = 34, x = 92, alt = y0 + (ps.length + 1) * dy + 20;
-    var REG = { siriu: "GAROPABA", ouvidor: "ROSA", amores: "IMBITUBA" };
-    var cor = { 3: "var(--otimo-t)", 2: "var(--bom-t)", 1: "var(--regular-t)", 0: "var(--ruim-t)" };
-    var s = '<svg viewBox="0 0 320 ' + alt + '" role="img" aria-label="Mapa esquemático das praias">' +
-      '<path d="M' + (x + 22) + ' 10 C ' + (x + 40) + ' ' + alt * 0.3 + ', ' + (x + 4) + ' ' + alt * 0.6 + ', ' + (x + 26) + ' ' + (alt - 10) + '" fill="none" stroke="var(--azul)" stroke-width="10" stroke-opacity=".18" stroke-linecap="round"/>' +
-      '<text x="' + (x + 44) + '" y="20" class="reg" style="fill:var(--azul)">↑ N</text>';
-    var extra = 0;
-    ps.forEach(function (p, i) {
-      var y = y0 + (i + extra) * dy, n = notaEm(B0, p);
-      if (REG[p.id]) s += '<text x="0" y="' + (y + 4) + '" class="reg">' + REG[p.id] + '</text>';
-      s += '<a href="#' + esc(p.id) + '"><rect x="' + (x - 6) + '" y="' + (y - 18) + '" width="250" height="36" fill="transparent"/>' +
-        '<circle cx="' + x + '" cy="' + y + '" r="9" fill="' + (n == null ? "var(--suave)" : cor[n]) + '"/>' +
-        '<text x="' + (x + 18) + '" y="' + (y + 5) + '">' + esc(p.nome) + (n == null ? "" : " · " + ROT[n][es ? 1 : 0]) + '</text></a>';
-      if (p.id === "ouvidor") {
-        extra = 1; var yc = y + dy;
-        s += '<g transform="translate(' + (x - 9) + ' ' + (yc - 9) + ')"><path d="M1 8l8-7 8 7v9H1z" fill="var(--acao)"/></g>' +
-          '<text x="' + (x + 18) + '" y="' + (yc + 4) + '" style="fill:var(--acao);font-weight:700">' + (es ? "Casa (Grama)" : "Casa (Grama)") + '</text>';
+  // ---------- maré: tábua da Marinha (Porto de Imbituba), entre preamar e baixa-mar ----------
+  var M = (D.mare || []).map(function (m) { return { ms: msBR(m[0]), alt: m[1], tipo: m[2], hm: m[0].slice(11, 16) }; });
+  function mareEm(ms) {
+    for (var i = 0; i < M.length - 1; i++) {
+      if (M[i].ms <= ms && ms < M[i + 1].ms) {
+        var a = M[i], b = M[i + 1], f = (ms - a.ms) / (b.ms - a.ms);
+        return { alt: a.alt + (b.alt - a.alt) * (1 - Math.cos(Math.PI * f)) / 2, sobe: b.alt > a.alt, prox: b };
       }
+    }
+    return null;
+  }
+
+  // ---------- ícones do tempo: um só conjunto, traço fino, 16 × 16 ----------
+  var NUV = "M4.5 12.5h7a2.5 2.5 0 0 0 .3-5 3.5 3.5 0 0 0-6.8-.8A2.9 2.9 0 0 0 4.5 12.5z";
+  var ICONE = {
+    sol: '<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>',
+    lua: '<path d="M10.5 2.5a5.5 5.5 0 1 0 3 9.6 4.6 4.6 0 0 1-3-9.6z"/>',
+    nuvem: '<path d="' + NUV + '"/>',
+    parcial: '<path d="M5 2.2v1M1.8 5.4h1M2.7 3.1l.7.7M7.3 3.1l-.7.7"/><path d="M3.3 7.2A2.4 2.4 0 0 1 7.6 5"/><path d="M5.5 13.5h6.2a2.3 2.3 0 0 0 .3-4.6 3.2 3.2 0 0 0-6.2-.7 2.7 2.7 0 0 0-.3 5.3z"/>',
+    chuva: '<path d="M4.5 10h7a2.5 2.5 0 0 0 .3-5 3.5 3.5 0 0 0-6.8-.8A2.9 2.9 0 0 0 4.5 10z"/><path d="M5.5 12l-.5 2M8.5 12l-.5 2M11.5 12l-.5 2"/>'
+  };
+  var ic = function (n) { return n ? '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">' + ICONE[n] + '</svg>' : ""; };
+
+  // ---------- céu e cor do cartão pela hora do dia e pelo tempo ----------
+  function tema(iso, h) {
+    var d = iso.slice(0, 10), s = D.sol[d] || ["05:30", "19:00"], hm = iso.slice(11, 13) + ":30";
+    var noite = hm < s[0] || hm > s[1];
+    var molhado = h[3] / h[4] >= 0.3;
+    var ceu = molhado ? "chuva" : h[2] == null ? "" : h[2] < 25 ? (noite ? "lua" : "sol") : h[2] < 70 ? (noite ? "nuvem" : "parcial") : "nuvem";
+    return { ceu: ceu, noite: noite };
+  }
+  function min(hm) { return +hm.slice(0, 2) * 60 + +hm.slice(3, 5); }
+  var forca = function (kmh) { var nos = kmh / 1.852; return nos < D.fraco ? ["fraco", "débil"] : nos > D.forte ? ["forte", "fuerte"] : ["moderado", "moderado"]; };
+
+  // média de um turno a partir das horas com previsão (o resumo e o gráfico usam a mesma conta)
+  function media(lista) {
+    var u = 0, v = 0, kmh = 0, raj = 0, mm = 0, tp = -99, nuv = 0, kn = 0, tn = 0;
+    lista.forEach(function (h) { if (h[5] != null && h[6] != null) { u += h[5] * Math.sin(h[6] * Math.PI / 180); v += h[5] * Math.cos(h[6] * Math.PI / 180); kmh += h[5]; kn++; }
+      raj = Math.max(raj, h[7] || 0); mm += h[3] || 0; if (h[1] != null) { tp = Math.max(tp, h[1]); tn++; } nuv += h[2] || 0; });
+    return { g: (Math.atan2(u, v) * 180 / Math.PI + 360) % 360, km: kn ? Math.round(kmh / kn) : null, raj: Math.round(raj), mm: mm, tp: tn ? tp : null, nuv: lista.length ? nuv / lista.length : null };
+  }
+  function turnoAgora() {   // horas do turno de 6 h em curso, de agora até o fim dele
+    var a = br(agora), fim = msBR(a.slice(0, 11) + ("0" + (Math.floor(+a.slice(11, 13) / 6) * 6)).slice(-2) + ":00") + 6 * HORA;
+    return (D.horas || []).filter(function (h) { var m = msBR(h[0] + ":00"); return h[4] === 1 && m + HORA > agora && m < fim; });
+  }
+
+  // ---------- 1. resumo do vento ----------
+  function resumo() {
+    var hs = idade <= 24 * HORA ? turnoAgora() : [], m = media(hs);
+    if (m.km == null) return '<div class="card resumo"><div><h1>' + t("Sem previsão agora", "Sin pronóstico ahora") + '</h1></div><div class="dir"><p>' + t("Olhe o céu e o mar antes de sair.", "Mirá el cielo y el mar antes de salir.") + '</p></div></div>';
+    var nos = m.km / 1.852, nv = nos < D.fraco ? 1 : nos > D.forte || m.raj / 1.852 > D.rajada ? 3 : 2;
+    var tit = [null, t("Vento fraco", "Viento débil"), t("Vento moderado", "Viento moderado"), t("Vento forte", "Viento fuerte")][nv];
+    var med = '<span class="medidor" aria-hidden="true">' + [1, 2, 3].map(function (i) { return '<i' + (i <= nv ? ' class="on"' : '') + '></i>'; }).join("") + '</span>';
+    var tm = tema(hs[0][0], [hs[0][0], m.tp, m.nuv, m.mm, hs.length]), st = setor(m.g);
+    var h = '<div class="card resumo"><div><p class="quando">' + med + t("Agora", "Ahora") + '</p><h1>' + tit + '</h1></div><div class="dir">' +
+      '<p>' + t("De " + DIRX[st][0], "Del " + DIRX[st][1]) + '</p><p>' + m.km + ' km/h' + (m.raj / 1.852 > D.rajada ? t(", rajadas " + m.raj, ", ráfagas " + m.raj) : '') + '</p>' +
+      (m.tp != null ? '<p>' + ic(tm.ceu) + ' ' + Math.round(m.tp) + '°' + (m.mm >= 0.5 ? ' · ' + virgula(Math.round(m.mm * 10) / 10) + ' mm' : '') + '</p>' : '') + '</div></div>';
+    if (idade > 12 * HORA) h += '<p class="aviso">' + t("Previsão de " + D.atualizado.slice(8, 10) + "/" + D.atualizado.slice(5, 7) + " às " + D.atualizado.slice(11, 16) + ".", "Pronóstico del " + D.atualizado.slice(8, 10) + "/" + D.atualizado.slice(5, 7) + " a las " + D.atualizado.slice(11, 16) + ".") + '</p>';
+    if (chove) h += '<p class="aviso">' + t("Previsão de chuva: evite as trilhas.", "Pronóstico de lluvia: evitá los senderos.") + '</p>';
+    var mes = +hoje.slice(5, 7);
+    if (mes >= 7 && mes <= 11) h += '<p class="aviso">' + t("Baleias-francas: veja do alto da trilha da Vermelha (de barco é proibido).", "Ballenas francas: miralas desde el sendero a la Vermelha (en barco está prohibido).") + '</p>';
+    return h;
+  }
+
+  // ---------- 2. gráfico por turno: vento, maré, sol e lua, tempo ----------
+  var TURNO = [["madrugada", "madrugada"], ["manhã", "mañana"], ["tarde", "tarde"], ["noite", "noche"]];
+  // fase da lua por data (mês sinódico médio, a partir da lua nova de 06/01/2000 18:14 UTC)
+  var SIN = 29.530588853;
+  function fase(ms) {
+    var d = ((ms - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % SIN; if (d < 0) d += SIN;
+    return { idade: d };
+  }
+  var nLua = 0;
+  function lua(x, y, fz) {   // no hemisfério sul a parte iluminada da crescente fica à esquerda
+    var r = 8, ph = 2 * Math.PI * fz.idade / SIN, c = Math.cos(ph), lado = fz.idade < SIN / 2 ? -1 : 1, rx = Math.abs(c) * r;
+    var ext = lado > 0 ? 1 : 0, term = c > 0 ? (lado > 0 ? 0 : 1) : (lado > 0 ? 1 : 0), id = "lu" + (++nLua);
+    var luz = 'M0 ' + (-r) + 'A' + r + ' ' + r + ' 0 0 ' + ext + ' 0 ' + r + 'A' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + term + ' 0 ' + (-r) + 'Z';
+    var crat = [[-3, -3, 2.2], [2.6, 1.2, 1.6], [-1.2, 3.6, 1.3], [3, -3.8, 1], [-4.6, 1, .9]].map(function (k) { return '<circle cx="' + k[0] + '" cy="' + k[1] + '" r="' + k[2] + '" fill="#c9bf9f"/>'; }).join("");
+    return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"><circle r="' + (r + 2.5) + '" fill="#f4ecd2" fill-opacity=".25"/>' +
+      '<circle r="' + r + '" fill="#2e3850"/><clipPath id="' + id + '"><path d="' + luz + '"/></clipPath>' +
+      '<g clip-path="url(#' + id + ')"><circle r="' + r + '" fill="#f1e8cc"/>' + crat + '</g><circle r="' + r + '" fill="none" stroke="#8d97ab" stroke-width=".8"/></g>';
+  }
+  function grafL(L) {
+    var T = function (a, b) { return L ? b : a; };
+    // do início do turno anterior (passado, como referência) até o fim da previsão hora a hora
+    var por = {}, fimH = 0;
+    (D.horas || []).some(function (h) { if (h[4] > 1) return true; por[h[0]] = h; fimH = Math.max(fimH, msBR(h[0] + ":00")); return false; });
+    var hAgora = br(agora), ini = msBR(hAgora.slice(0, 11) + ("0" + (Math.floor(+hAgora.slice(11, 13) / 6) * 6)).slice(-2) + ":00") - 6 * HORA;
+    var hs = [];
+    for (var ms0 = ini; ms0 <= Math.min(fimH, agora + 48 * HORA); ms0 += HORA) { var k = br(ms0).slice(0, 13); hs.push(por[k] || [k, null, null, 0, 1, null, null, null]); }
+    if (hs.length < 9) return "";
+    // agrupa em turnos de 6 h; turno do fim com menos de 3 h sai
+    var ps = [];
+    hs.forEach(function (h) { var k = h[0].slice(0, 10) + Math.floor(+h[0].slice(11, 13) / 6); if (!ps.length || ps[ps.length - 1].k !== k) ps.push({ k: k, hs: [] }); ps[ps.length - 1].hs.push(h); });
+    if (ps.length > 1 && ps[ps.length - 1].hs.length < 3) ps.pop();
+    var PX = 24, T0 = msBR(ps[0].hs[0][0] + ":00"), n = ps.reduce(function (a, p) { return a + p.hs.length; }, 0), W = n * PX;
+    var X = function (ms) { return (ms - T0) / HORA * PX; };
+    var Y0 = 40, Y1 = 224, f = function (v) { return v.toFixed(1); };
+    var o = [], sr = [];
+    // fundo: noite, e dia exatamente do nascer ao pôr do sol; chuva por hora por cima
+    o.push('<rect x="0" y="' + Y0 + '" width="' + W + '" height="' + (Y1 - Y0) + '" class="b-noite"/>');
+    var SOL = Object.keys(D.sol).sort().map(function (dia) { return [msBR(dia + "T" + D.sol[dia][0]), msBR(dia + "T" + D.sol[dia][1]), D.sol[dia]]; });
+    SOL.forEach(function (s) { var a = Math.max(0, X(s[0])), b = Math.min(W, X(s[1])); if (b > a) o.push('<rect x="' + f(a) + '" y="' + Y0 + '" width="' + f(b - a) + '" height="' + (Y1 - Y0) + '" class="b-dia"/>'); });
+    hs.slice(0, n).forEach(function (h, i) { if (h[3] / h[4] >= 0.3) o.push('<rect x="' + i * PX + '" y="' + Y0 + '" width="' + PX + '" height="' + (Y1 - Y0) + '" class="b-chuva"/>'); });
+    SOL.forEach(function (s) { [[s[0], s[2][0]], [s[1], s[2][1]]].forEach(function (e) { var x = X(e[0]); if (x > 2 && x < W - 2) o.push('<line x1="' + f(x) + '" y1="' + Y0 + '" x2="' + f(x) + '" y2="' + Y1 + '" class="solh"/><text class="te" x="' + f(e[0] === s[0] ? x - 4 : x + 4) + '" y="' + (Y1 - 6) + '" text-anchor="' + (e[0] === s[0] ? "end" : "start") + '">' + e[1] + '</text>'); }); });
+    var posFundo = o.length;
+    // maré: curva contínua
+    var pts = [], lo = 9, hi = -9;
+    for (var ms = T0; ms <= T0 + n * HORA; ms += 15 * 6e4) { var m = mareEm(ms); if (m) { pts.push([X(ms), m.alt]); lo = Math.min(lo, m.alt); hi = Math.max(hi, m.alt); } }
+    var MY = function (a) { return Y1 - 14 - (a - lo) / Math.max(hi - lo, 0.3) * 80; };
+    if (pts.length > 1) {
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + f(p[0]) + " " + f(MY(p[1])); }).join("");
+      o.push('<path class="marf" d="' + d + 'L' + f(pts[pts.length - 1][0]) + ' ' + Y1 + 'L' + f(pts[0][0]) + ' ' + Y1 + 'Z"/><path class="mar" d="' + d + '"/>');
+      M.forEach(function (m) {
+        var x = X(m.ms); if (x < 4 || x > W - 4) return;
+        var hh = hs[Math.min(n - 1, Math.floor(x / PX))], cl = tema(hh[0], hh).noite ? "te" : "tc", y = MY(m.alt);
+        o.push('<circle cx="' + f(x) + '" cy="' + f(y) + '" r="3" fill="#2f8fd8"/><text class="' + cl + '" x="' + f(x) + '" y="' + f(m.tipo === "alta" || y + 15 > Y1 - 22 ? y - 8 : y + 16) + '" text-anchor="middle">' +
+          (m.tipo === "alta" ? T("alta ", "alta ") : T("baixa ", "baja ")) + m.hm + '</text>');
+      });
+    }
+    // sol: arco do nascer ao pôr; lua: arco do pôr ao nascer seguinte, com a fase daquela noite
+    var na = X(agora);
+    function arco(a, b, cls, desenho) {
+      if (b < 0 || a > W) return;
+      var rx = (b - a) / 2, cx = a + rx, fr = (na - a) / (b - a), th = fr >= 0 && fr <= 1 ? Math.PI * (1 - fr) : Math.PI / 2;
+      o.push('<path class="' + cls + '" d="M' + f(a) + ' ' + Y0 + 'A' + f(rx) + ' 26 0 0 1 ' + f(b) + ' ' + Y0 + '"/>');
+      var sx = cx + rx * Math.cos(th), sy = Y0 - 26 * Math.sin(th);
+      if (sx > 6 && sx < W - 6) o.push(desenho(sx, sy));
+    }
+    SOL.forEach(function (s, i) {
+      arco(X(s[0]), X(s[1]), "arco", function (x, y) { return '<circle class="sol" cx="' + f(x) + '" cy="' + f(y) + '" r="6.5"/>'; });
+      var prox = SOL[i + 1] ? SOL[i + 1][0] : s[0] + 24 * HORA;
+      arco(X(s[1]), X(prox), "arcol", function (x, y) { var fz = fase((s[1] + prox) / 2); return lua(x, y, fz); });
     });
-    return s + '</svg>';
+    // por turno: separador, vento (seta para onde sopra), tempo, nome embaixo
+    var x0 = 0, atual = null;
+    ps.forEach(function (p, i) {
+      var w = p.hs.length * PX, p0 = msBR(p.hs[0][0] + ":00"), agoraAqui = p0 <= agora && agora < p0 + p.hs.length * HORA;
+      var mm0 = media(agoraAqui ? turnoAgora() : p.hs), g = mm0.g, km = mm0.km, raj = mm0.raj, mm = mm0.mm, tp = mm0.tp == null ? -99 : mm0.tp, mid = p.hs[Math.floor(p.hs.length / 2)];
+      var tmm = tema(mid[0], [mid[0], tp, mm0.nuv, mm, p.hs.length]);
+      var cl = p.hs.slice(0, 3).filter(function (h) { return tema(h[0], h).noite; }).length >= 2 ? "te" : "tc";
+      if (i) o.push('<line class="sep" x1="' + x0 + '" y1="' + Y0 + '" x2="' + x0 + '" y2="' + Y1 + '"/>');
+      if (agoraAqui) atual = [x0, w];
+      var cx = x0 + w / 2, yy = Y0 + 50;
+      if (km != null) o.push('<g transform="translate(' + cx + ' ' + (Y0 + 16) + ') rotate(' + f(g + 180) + ')"><path d="M0 -10L6 2L1.5 1L1.5 10L-1.5 10L-1.5 1L-6 2Z" class="' + cl + '"/></g>' +
+        '<text class="' + cl + '" x="' + cx + '" y="' + (Y0 + 40) + '" text-anchor="middle" font-weight="700">' + T("de ", "del ") + R16[setor(g)][L] + '</text>' +
+        '<text class="' + cl + '" x="' + cx + '" y="' + (Y0 + 53) + '" text-anchor="middle">' + km + ' km/h</text>');
+      yy = Y0 + 66;
+      if (raj / 1.852 > D.rajada) { o.push('<text class="' + cl + '" x="' + cx + '" y="' + yy + '" text-anchor="middle">' + T("rajadas ", "ráfagas ") + Math.round(raj) + '</text>'); yy += 14; }
+      if (km == null && tp === -99) o.push('<text class="' + cl + '" x="' + cx + '" y="' + (Y0 + 40) + '" text-anchor="middle">' + T("sem previsão guardada", "sin pronóstico guardado") + '</text>');
+      else if (tp > -99) { var ttx = Math.round(tp) + '°' + (mm >= 0.5 ? ' · ' + virgula(Math.round(mm * 10) / 10) + ' mm' : ''), lw = ttx.length * 6.6 + 20;
+        o.push((tmm.ceu ? '<g class="ic ic-' + cl.slice(1) + '" transform="translate(' + f(cx - lw / 2) + ' ' + (yy - 12) + ')">' + ICONE[tmm.ceu] + '</g>' : '') +
+          '<text class="' + cl + '" x="' + f(cx - lw / 2 + 20) + '" y="' + yy + '">' + ttx + '</text>'); }
+      var dd = p.hs[0][0].slice(0, 10), nd = nomeDia(dd), tu = TURNO[Math.floor(+p.hs[p.hs.length - 1][0].slice(11, 13) / 6)];
+      o.push('<text class="tx" x="' + (x0 + w / 2) + '" y="' + (Y1 + 34) + '" text-anchor="middle" font-weight="700">' + T(nd[0] + " · " + tu[0], nd[1] + " · " + tu[1]) + '</text>');
+      if (tp > -99 || km != null) sr.push(T(nd[0] + ", " + tu[0], nd[1] + ", " + tu[1]) + ': ' + T("vento ", "viento ") + (km != null ? R16[setor(g)][L] + ' ' + km + ' km/h' : '') + ', ' + Math.round(tp) + '°. ');
+      x0 += w;
+    });
+    // turno atual: bordas laterais para marcar o presente
+    if (atual) o.push('<rect x="' + (atual[0] + 1.5) + '" y="' + (Y0 + 1.5) + '" width="' + (atual[1] - 3) + '" height="' + (Y1 - Y0 - 3) + '" fill="none" stroke="var(--acao)" stroke-width="3" rx="4"/>');
+    // eixo das horas
+    o.push('<line class="eixo" x1="0" y1="' + Y1 + '" x2="' + W + '" y2="' + Y1 + '"/>');
+    hs.slice(0, n).forEach(function (h, i) { var hh = +h[0].slice(11, 13); o.push('<line class="eixo" x1="' + i * PX + '" y1="' + Y1 + '" x2="' + i * PX + '" y2="' + (Y1 + (hh % 2 ? 3 : 6)) + '"/>' + (hh % 2 ? '' : '<text class="ts" x="' + i * PX + '" y="' + (Y1 + 17) + '" text-anchor="' + (i ? "middle" : "start") + '">' + hh + 'h</text>')); });
+    var xa = X(agora); if (xa > 0 && xa < W) o.splice(posFundo, 0, '<rect x="0" y="' + Y0 + '" width="' + f(xa) + '" height="' + (Y1 - Y0) + '" class="passou"/>');
+    if (xa > 0 && xa < W) o.push('' + (hs.some(function (h) { return h[1] != null && msBR(h[0] + ":00") + HORA <= agora; }) ? '<text class="ts" x="6" y="' + (Y1 - 6) + '" font-style="italic">' + T("previsto", "previsto") + '</text>' : '') +
+      '<text x="' + f(atual ? atual[0] + atual[1] / 2 : xa) + '" y="' + (Y0 - 4) + '" text-anchor="middle" font-weight="700" fill="var(--acao)">' + T("agora", "ahora") + '</text>');
+    return '<div data-l="' + (L ? 'es' : 'pt') + '">' +
+      '<div class="graf" tabindex="0" data-agora="' + f(X(agora)) + '"><svg width="' + W + '" height="' + (Y1 + 42) + '" viewBox="0 0 ' + W + ' ' + (Y1 + 42) + '" aria-hidden="true">' + o.join("") + '</svg></div>' +
+      '<p class="sr">' + sr.join("") + '</p>' +
+      '<p class="legenda">' + T("Maré: Marinha do Brasil, Porto de Imbituba", "Marea: Marina de Brasil, Puerto de Imbituba") + '.</p></div>';
   }
-  $("filtros").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    filtro = b.dataset.k; guarda.set("guia-filtro", filtro); telaPraias();
-  });
-  document.querySelectorAll("[data-modo]").forEach(function (b) { b.onclick = function () { modo = b.dataset.modo; guarda.set("guia-modo", modo); telaPraias(); }; });
 
-  // ---------- fichas ----------
-  var voltar = function (h, pt, es_) { return '<button type="button" class="voltar" data-h="' + h + '">← ' + t(pt, es_) + '</button>'; };
-  function ficaBoa(p) {  // direções em que a praia é ótima (ou boa), em palavras
-    if (!p.notas) return "";
-    var max = Math.max.apply(null, p.notas), alvo = max >= 3 ? 3 : 2, sim = [], nao = [];
-    if (max < 2) return "";
-    p.notas.forEach(function (n, i) { var d = DIR[i]; var l = n >= alvo ? sim : nao; if (!l.some(function (x) { return x[0] === d[0]; })) l.push(d); });
-    var adj = alvo === 3 ? ["ótima", "excelente"] : ["boa", "buena"];
-    var lista = function (l, k) { return l.map(function (d) { return d[k]; }).join(", "); };
-    if (sim.length > 4 && nao.length) {
-      var so = nao.filter(function (d) { return !sim.some(function (x) { return x[0] === d[0]; }); });
-      if (so.length) return t("Fica " + adj[0] + " com quase todo vento; menos com vento " + lista(so, 0), "Queda " + adj[1] + " con casi todo viento; menos con viento " + lista(so, 1));
-    }
-    return t("Fica " + adj[0] + " com vento " + lista(sim, 0), "Queda " + adj[1] + " con viento " + lista(sim, 1));
-  }
-  var PERFIL = { S: ["Sossegada", "Tranquila"], T: ["Com trilha", "Con sendero"], F: ["Vista para fotos", "Vista para fotos"], A: ["Com agito", "Con movida"] };
-  function fichaPraia(p) {
-    var n = notaEm(B0, p), lig = (p.trilhas || []).map(function (id) { return D.trilhas.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
-    var etq = (p.perfis || "").split("").filter(function (k) { return PERFIL[k]; }).map(function (k) { return '<span>' + t(PERFIL[k][0], PERFIL[k][1]) + '</span>'; });
-    if (p.tipo === "lagoa") etq.unshift('<span>' + t("Lagoa", "Laguna") + '</span>');
-    var vento = !p.notas ? t("Sem avaliação de vento ainda.", "Todavía sin evaluación de viento.")
-      : (n != null ? selo(n) + ' ' + (b0agora ? t("agora", "ahora") : quandoBloco(B0)) + '<br>' : '') + ficaBoa(p);
-    var agua = p.agua && !/^Sem ponto/.test(p.agua.pt) ? '<p class="linha-info">' + t("Água", "Agua") + ': ' + tt(p.agua) + ' ' + ext("https://balneabilidade.ima.sc.gov.br/", t("veja se está própria", "mirá si está apta"), "") + '</p>' : "";
-    $("ficha").innerHTML = voltar("praias", "Todas as praias", "Todas las playas") + '<h2>' + esc(p.nome) + '</h2>' +
-      (etq.length ? '<div class="etiquetas">' + etq.join("") + '</div>' : '') +
-      '<p class="lead">' + (p.resumo ? tt(p.resumo) : t("Ainda estamos conferindo as informações desta praia.", "Todavía estamos revisando la información de esta playa.")) + '</p>' +
-      '<div class="botoes">' + ext(mapa(p.mapa), t("Como chegar", "Cómo llegar"), "botao") + '</div>' +
-      '<ul class="dados"><li><span>' + t("Vento", "Viento") + '</span>' + vento + '</li>' +
-      (p.km != null || p.dist ? '<li><span>' + t("Distância de casa", "Distancia desde casa") + '</span>' + (distancia(p) || tt(p.dist)) + (p.dist && p.km != null && /·|ou /.test(p.dist.pt) ? '<br><span class="meta">' + tt(p.dist) + '</span>' : '') + '</li>' : '') +
-      (p.dif ? '<li><span>' + t("Acesso", "Acceso") + '</span><b>' + t(ACESSO[p.dif][0], ACESSO[p.dif][1]) + '</b>: ' + t(ACESSO[p.dif][2], ACESSO[p.dif][3]) + '</li>' : '') +
-      (p.melhor ? '<li><span>' + t("Melhor momento", "Mejor momento") + '</span>' + tt(p.melhor) + '</li>' : '') + '</ul>' +
-      (p.fatos && p.fatos.length ? '<h3>' + t("O que saber", "Qué saber") + '</h3><ul class="fatos">' + p.fatos.map(function (f) { return '<li>' + tt(f) + '</li>'; }).join("") + '</ul>' : '') +
-      (lig.length ? '<h3>' + t("Trilhas daqui", "Senderos desde acá") + '</h3><div class="chips">' + lig.map(function (tr) { return '<a class="chip" href="#trilha-' + esc(tr.id) + '">' + esc(tr.nome) + '</a>'; }).join("") + '</div>' : '') + agua;
-  }
-  var EMERG = '<p class="linha-info"><b>' + t("Emergência", "Emergencia") + ':</b> <span><a href="tel:193">193</a> ' + t("bombeiros", "bomberos") + ' · <a href="tel:192">192</a> SAMU</span></p>';
+  function grafico() { var a = grafL(0); return a ? '<h2 class="sec">' + t("Vento, maré e tempo", "Viento, marea y tiempo") + '</h2>' + a + grafL(1) : ""; }
+
+  // ---------- 3 e 4. praias em grade de três colunas: cor = qualidade pelo vento ----------
+  var km = function (p) { return p.km == null ? "" : virgula(p.km) + " km" + (p.so_trilha ? t(" + trilha", " + sendero") : ""); };
   function fichaTrilha(tr) {
-    var pr = (tr.praias || []).map(function (id) { return D.praias[idx[id]]; }).filter(Boolean);
-    $("ficha").innerHTML = voltar("trilhas", "Todas as trilhas", "Todos los senderos") + '<h2>' + esc(tr.nome) + '</h2>' +
-      '<p class="lead">' + partes([tr.nivel ? '<b>' + t(NIVEL[tr.nivel][0], NIVEL[tr.nivel][1]) + '</b>' : '', tt(tr.ext)]) + '</p>' +
-      '<div class="botoes">' + (tr.inicio ? ext(mapa(tr.inicio), t("Como chegar ao início", "Cómo llegar al inicio"), "botao") : '') +
-      (tr.links || []).map(function (l) { return ext(l[1], esc(l[0])); }).join("") + '</div>' +
-      '<ul class="dados"><li><span>' + t("Melhor momento", "Mejor momento") + '</span>' + tt(tr.melhor) + '</li></ul>' +
-      '<h3>' + t("O que saber", "Qué saber") + '</h3><ul class="fatos">' + (tr.fatos || []).map(function (f) { return '<li>' + tt(f) + '</li>'; }).join("") + '</ul>' +
-      (pr.length ? '<h3>' + t("Praias no caminho", "Playas en el camino") + '</h3><div class="chips">' + pr.map(function (p) { return '<a class="chip" href="#' + esc(p.id) + '">' + esc(p.nome) + '</a>'; }).join("") + '</div>' : '') + EMERG;
+    return '<p>' + (tr.nivel ? '<b>' + t(DIFT[tr.nivel][0], DIFT[tr.nivel][1]) + '</b> · ' : '') + tt(tr.ext) + '</p>' + (tr.fatos && tr.fatos.length ? '<ul>' + tr.fatos.map(function (x) { return '<li>' + tt(x) + '</li>'; }).join("") + '</ul>' : '') +
+      (tr.melhor ? '<p class="det">' + tt(tr.melhor) + '</p>' : '') + (tr.inicio ? ext(mapa(tr.inicio), t("Como chegar ao início", "Cómo llegar al inicio")) : '');
   }
-  $("ficha").addEventListener("click", function (e) { var b = e.target.closest(".voltar"); if (b) location.hash = b.dataset.h; });
-
-  // ---------- trilhas ----------
-  var DICA = function (svg, pt, es_) { return '<span class="selo neutro">' + svg + t(pt, es_) + '</span>'; };
-  function telaTrilhas() {
-    $("v-trilhas").innerHTML = '<h2 class="tit">' + t("Trilhas", "Senderos") + '</h2>' +
-      '<div class="chips" style="margin-bottom:var(--e2)">' +
-      DICA('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5C6 5 4 7.5 4 10a4 4 0 0 0 8 0c0-2.5-2-5-4-8.5z" fill="currentColor"/></svg>', "Leve água", "Llevá agua") +
-      DICA('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11V5l4 1 2 3 6 1v2.5H2z" fill="currentColor"/></svg>', "Calçado fechado", "Calzado cerrado") +
-      DICA('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 9h8a3 3 0 0 0 0-6 4 4 0 0 0-7.6 1A2.5 2.5 0 0 0 4 9z" fill="currentColor"/><path d="M5 11l-1 3M9 11l-1 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M2 2l12 12" stroke="currentColor" stroke-width="1.6"/></svg>', "Evite com chuva", "Evitá con lluvia") +
-      '</div><section class="cartao">' + D.trilhas.map(function (tr) {
-        var e1 = tr.ext ? { pt: tr.ext.pt.split(" · ")[0], es: tr.ext.es.split(" · ")[0] } : null;
-        return '<a class="item" href="#trilha-' + esc(tr.id) + '"><h3>' + esc(tr.nome) + '</h3><p class="dist">' +
-          partes([tr.nivel ? t(NIVEL[tr.nivel][0], NIVEL[tr.nivel][1]) : '', tt(e1)]) + '</p><p>' + tt(tr.melhor) + '</p><i aria-hidden="true">›</i></a>';
-      }).join("") + '</section>';
+  var nomeC = function (p) { return esc(p.curto || p.nome); };
+  var rota = function (p) { return p.curto ? '<p class="rota">' + esc(p.nome) + '</p>' : ''; };
+  function praia(p) {
+    var n = nota(p), tr = (p.trilhas || []).map(function (id) { return D.trilhas.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+    var topo = '<details><summary><span class="nome"><span class="ponto p' + (n == null ? "x" : n) + '" aria-hidden="true"></span><span>' + nomeC(p) + (n != null ? '<span class="sr"> (' + t(NIVEL[n][0], NIVEL[n][1]) + ')</span>' : '') + '</span></span><span class="km">' + km(p) + '</span></summary><div class="corpo">' + rota(p) + '<p>' + tt(p.resumo) + '</p>' +
+      (p.fatos && p.fatos.length ? '<ul>' + p.fatos.map(function (x) { return '<li>' + tt(x) + '</li>'; }).join("") + '</ul>' : '');
+    if (p.so_trilha && tr.length) return topo + tr.map(function (x) { return '<p class="det"><b>' + esc(x.nome) + '</b></p>' + fichaTrilha(x); }).join("") + '</div></details>';
+    return topo + '<p class="det">' + (p.dif ? t(ACESSO[p.dif][0], ACESSO[p.dif][1]) : '') + (p.melhor ? ' · ' + tt(p.melhor) : '') +
+      (tr.length ? ' · ' + t("Trilha daqui: ", "Sendero desde acá: ") + tr.map(function (x) { return esc(x.curto || x.nome); }).join(", ") : '') + '</p>' +
+      ext(mapa(p.mapa), t("Como chegar", "Cómo llegar")) + '</div></details>';
   }
-
-  // ---------- onde comer ----------
-  var grupo = guarda.get("guia-comer") || "";
-  if (!(D.grupos || []).some(function (g) { return g[0] === grupo; })) grupo = "";
-  var PRECO = { 1: ["até R$ 60", "hasta R$ 60"], 2: ["R$ 60 a 130", "R$ 60 a 130"], 3: ["acima de R$ 130", "más de R$ 130"] };
-  function telaComer() {
-    var gs = (D.grupos || []).filter(function (g) { return D.comer.some(function (c) { return g[3].indexOf(c.secao) >= 0; }); });
-    var g = gs.filter(function (x) { return x[0] === grupo; })[0];
-    var xs = D.comer.filter(function (c) { return !g || g[3].indexOf(c.secao) >= 0; });
-    var h = '<h2 class="tit">' + t("Onde comer", "Dónde comer") + '</h2>' +
-      '<p class="aviso" style="margin:0 0 var(--e2)">' + t("Horários mudam fora da temporada: confirme antes de ir. De dezembro a março, reserve.", "Los horarios cambian fuera de temporada: confirmá antes de ir. De diciembre a marzo, reservá.") + '</p>' +
-      '<div class="chips filtros" id="filtros-comer">' + [["", "Tudo", "Todo"]].concat(gs).map(function (x) {
-        return '<button type="button" class="chip" data-g="' + x[0] + '" aria-pressed="' + (grupo === x[0]) + '">' + t(x[1], x[2]) + '</button>'; }).join("") + '</div>';
-    if (g) h += '<p class="contagem">' + t(xs.length + " lugares em ", xs.length + " lugares en ") + t(g[1], g[2]) + ' · <button type="button" class="voltar" data-g="" style="min-height:0;padding:0">' + t("ver tudo", "ver todo") + '</button></p>';
-    h += (D.secoes || []).filter(function (s) { return xs.some(function (c) { return c.secao === s[0]; }); }).map(function (s) {
-      return '<section class="cartao"><h3 class="sub">' + t(s[1], s[2]) + '</h3>' + xs.filter(function (c) { return c.secao === s[0]; }).map(function (c) {
-        return '<div class="lugar"><h3>' + esc(c.nome) + '</h3>' + (c.mapa ? ext(mapa(c.mapa), t("Mapa", "Mapa")) : '') +
-          '<p class="meta">' + partes([tt(c.onde), c.preco ? t(PRECO[c.preco][0], PRECO[c.preco][1]) + t(" por pessoa", " por persona") : '']) + '</p><p>' + tt(c.desc) + '</p></div>';
-      }).join("") + '</section>';
-    }).join("");
-    if (!g && (D.epocas || []).length) {
-      h += '<section class="cartao"><h3 class="sub">' + t("Experiências e épocas do ano", "Experiencias y épocas del año") + '</h3>' + D.epocas.map(function (e) {
-        return '<div class="lugar"><h3>' + tt(e.nome) + '</h3>' + (e.mapa ? ext(mapa(e.mapa), t("Mapa", "Mapa")) : '') + '<p>' + tt(e.desc) + '</p></div>';
-      }).join("") + '</section>';
-    }
-    if (D.revisado) h += '<p class="contagem">' + t("Lista revisada em " + esc(D.revisado.pt) + ".", "Lista revisada en " + esc(D.revisado.es) + ".") + '</p>';
-    $("v-comer").innerHTML = h;
-  }
-  $("v-comer").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-g]"); if (!b) return;
-    grupo = b.dataset.g; guarda.set("guia-comer", grupo); telaComer();
-    var ativo = document.querySelector('#filtros-comer [aria-pressed="true"]'); if (ativo) ativo.focus();
-  });
-
-  // ---------- casa (só informação pública) ----------
-  function telaCasa() {
-    $("v-casa").innerHTML = '<h2 class="tit">' + t("Casa", "Casa") + '</h2>' +
-      '<section class="cartao"><h3 class="sub">' + t("Emergência", "Emergencia") + '</h3><div class="tel">' +
-      '<a class="botao" href="tel:193"><b>193</b>' + t("Bombeiros e guarda-vidas", "Bomberos y guardavidas") + '</a>' +
-      '<a class="botao" href="tel:192"><b>192</b>' + t("SAMU (ambulância)", "SAMU (ambulancia)") + '</a>' +
-      '<a class="botao" href="tel:190"><b>190</b>' + t("Polícia", "Policía") + '</a></div></section>' +
-      '<section class="cartao"><h3 class="sub">' + t("Sobre este guia", "Sobre esta guía") + '</h3><p class="meta">' +
-      t("Informações conferidas pela casa. A escolha das praias usa a previsão de vento da MET Norway, atualizada várias vezes ao dia; confira o mar e o céu antes de sair.",
-        "Información revisada por la casa. La elección de playas usa el pronóstico de viento de MET Norway, actualizado varias veces al día; mirá el mar y el cielo antes de salir.") +
-      '</p><p class="meta">' + t("Dica: adicione o guia à tela inicial do celular para abrir mesmo sem internet.", "Consejo: agregá la guía a la pantalla de inicio del celular para abrirla incluso sin internet.") + '</p></section>';
+  var alfa = function (a, b) { return (a.curto || a.nome).localeCompare(b.curto || b.nome, "pt"); };
+  var ordem = function (a, b) { var x = nota(a), y = nota(b); x = x == null ? -1 : x; y = y == null ? -1 : y; return y - x || alfa(a, b); };
+  function praias() {
+    var normais = D.praias.filter(function (p) { return !trilhaOuDificil(p); }).sort(ordem), h = "";
+    [3, 2, 1, 0, null].forEach(function (n) {
+      var xs = normais.filter(function (p) { return nota(p) === n || (n === null && nota(p) == null); });
+      if (!xs.length) return;
+      var nome = n === null ? ["Sem avaliação", "Sin evaluación"] : NIVEL[n];
+      h += '<p class="faixa f' + (n === null ? "x" : n) + '">' + t(nome[0], nome[1]) + '</p>' +
+        '<div class="grade">' + xs.map(praia).join("") + '</div>';
+    });
+    return '<h2 class="sec">' + t("Praias conforme o vento", "Playas según el viento") + '</h2>' + h;
   }
 
-  // ---------- navegação: guarda a posição de cada lista ----------
-  var VIEWS = ["hoje", "praias", "trilhas", "comer", "casa"], pos = {}, atual = null;
-  addEventListener("scroll", function () { if (atual && VIEWS.indexOf(atual) >= 0) pos[atual] = scrollY; }, { passive: true });
-  function rota() {
-    var h = location.hash.slice(1) || "hoje";
-    var p = idx[h] != null ? D.praias[idx[h]] : null;
-    var tr = h.indexOf("trilha-") === 0 ? D.trilhas.filter(function (x) { return "trilha-" + x.id === h; })[0] : null;
-    var view = p || tr ? "ficha" : (VIEWS.indexOf(h) >= 0 ? h : "hoje");
-    var aba = p ? "praias" : tr ? "trilhas" : view;
-    atual = null;  // não grava a rolagem durante a troca
-    VIEWS.concat(["ficha"]).forEach(function (v) { $("v-" + v).hidden = v !== view; });
-    VIEWS.forEach(function (a) { if (a === aba) $("a-" + a).setAttribute("aria-current", "page"); else $("a-" + a).removeAttribute("aria-current"); });
-    if (p) fichaPraia(p); if (tr) fichaTrilha(tr);
-    var y = view === "ficha" ? 0 : (pos[view] || 0);
-    requestAnimationFrame(function () { scrollTo(0, y); atual = view; });
+  // ---------- 4. praias só por trilha e trilhas ----------
+  function trilhas() {
+    var dificeis = D.praias.filter(trilhaOuDificil).sort(alfa);
+    var h = '<h2 class="sec">' + t("Trilhas", "Senderos") + '</h2>';
+    var juntas = {}; dificeis.forEach(function (p) { if (p.so_trilha) (p.trilhas || []).forEach(function (id) { juntas[id] = 1; }); });
+    return h + '<div class="grade">' + dificeis.map(praia).join("") + D.trilhas.filter(function (tr) { return !juntas[tr.id]; }).sort(alfa).map(function (tr) {
+      return '<details><summary><span class="nome"><span class="ponto vazio" aria-hidden="true"></span><span>' + nomeC(tr) + '</span></span></summary><div class="corpo">' + rota(tr) + fichaTrilha(tr) + '</div></details>';
+    }).join("") + '</div>';
   }
-  addEventListener("hashchange", rota);
-  var larg = innerWidth;
-  addEventListener("resize", function () { if (Math.abs(innerWidth - larg) > 40) { larg = innerWidth; telaHoje(); } });
-  function altCab() { H.style.setProperty("--hdr", document.querySelector("header").offsetHeight + "px"); }
-  addEventListener("resize", altCab); altCab();
-  function offline() { $("offline").hidden = navigator.onLine !== false; }
-  addEventListener("online", offline); addEventListener("offline", offline); offline();
-  telaHoje(); telaPraias(); telaTrilhas(); telaComer(); telaCasa(); rota();
+
+  // ---------- 5. alertas da Defesa Civil ----------
+  function alertas() {
+    var h = '<h2 class="sec">' + t("Alertas da Defesa Civil", "Alertas de Defensa Civil") + '</h2>';
+    if (D.alertas == null) return h + '<p class="semalerta">' + t("Não deu para consultar os alertas agora.", "No se pudieron consultar las alertas ahora.") + ' ' + sms() + '</p>';
+    var xs = D.alertas.filter(function (a) { return !a.fim || new Date(a.fim).getTime() > agora; });
+    var em = D.alertas_em ? br(new Date(D.alertas_em).getTime()) : "";
+    if (!xs.length) return h + '<p class="semalerta">' + t("Nenhum alerta para Garopaba e Imbituba", "Ninguna alerta para Garopaba y Imbituba") + (em ? t(" (consulta de " + em.slice(8, 10) + "/" + em.slice(5, 7) + " às " + em.slice(11, 16) + ").", " (consulta del " + em.slice(8, 10) + "/" + em.slice(5, 7) + " a las " + em.slice(11, 16) + ").") : ".") + ' ' + sms() + '</p>';
+    return null;
+  }
+  function itemAlerta(a) {
+    var fi = a.fim ? br(new Date(a.fim).getTime()) : "";
+    return '<div class="alerta"><b>⚠ ' + esc(a.evento) + '</b>' + esc(a.texto) + '<p class="det" style="color:inherit">' + esc(a.area) + (fi ? t(" · até " + fi.slice(8, 10) + "/" + fi.slice(5, 7) + " " + fi.slice(11, 16), " · hasta " + fi.slice(8, 10) + "/" + fi.slice(5, 7) + " " + fi.slice(11, 16)) : "") + ' · ' + esc(a.quem) + '</p>' +
+      '<span data-l="es" class="det">(texto oficial en portugués)</span></div>';
+  }
+  function sms() { return t("Para receber alertas no celular, mande o CEP por SMS para 40199.", "Para recibir alertas en el celular, mandá el CEP por SMS al 40199."); }
+
+  function antes() {
+    var L = [["A lista considera só o vento, não o mar.", "La lista considera solo el viento, no el mar."],
+             ["Com bandeira vermelha ou sem guarda-vidas, não entre na água.", "Con bandera roja o sin guardavidas, no entres al agua."],
+             ["Se trovejar, saia da praia e da trilha.", "Si truena, salí de la playa y del sendero."],
+             ["Na trilha, vá acompanhado, leve água e volte antes de escurecer.", "En el sendero, andá acompañado, llevá agua y volvé antes de que oscurezca."],
+             ["As previsões podem falhar: vale o que você vê no local.", "Los pronósticos pueden fallar: vale lo que ves en el lugar."]];
+    return '<h2 class="sec">' + t("Antes de sair", "Antes de salir") + '</h2><ul class="antes">' + L.map(function (x) { return '<li>' + t(x[0], x[1]) + '</li>'; }).join("") + '</ul>';
+  }
+  // alerta em vigor vai para o topo, logo abaixo do resumo
+  function alertasTopo() {
+    var xs = (D.alertas || []).filter(function (a) { return !a.fim || new Date(a.fim).getTime() > agora; });
+    if (!xs.length) return '';
+    var tit = xs.length > 1 ? t(xs.length + " avisos da Defesa Civil", xs.length + " avisos de Defensa Civil") : t("Aviso da Defesa Civil", "Aviso de Defensa Civil");
+    return '<details class="card topo"><summary><span class="al-t">⚠ ' + tit + '</span></summary>' + xs.map(itemAlerta).join("") + '</details>';
+  }
+  var card = function (h) { return h ? '<section class="card">' + h + '</section>' : ''; };
+  $("v").innerHTML = resumo() + alertasTopo() + card(grafico()) + card(praias()) + card(trilhas()) +
+    card(antes()) + (function (a) { return a ? card(a) : '<p class="nota fora">' + sms() + '</p>'; })(alertas());
+  centrar();
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
 </script>
