@@ -1,8 +1,9 @@
 {
- "_leia": "Conteúdo do app Vento, praias e trilhas do Rosa. 'notas': uma por direção de onde o vento vem, na ordem de 'direcoes' (3 = ótimo, 2 = bom, 1 = regular, 0 = ruim); null = praia ainda sem nota de vento. 'perfis' é interno e nunca aparece: S = sossegada, T = com trilha, F = vista para fotos, A = com agito. Só entram em 'fatos' informações confirmadas. Praias aparecem na ordem do arquivo (geográfica, de norte a sul). 'dif' da praia: 1 fácil (carro até perto), 2 média (trecho a pé, ladeira ou terra), 3 difícil (só a pé, por trilha). 'tipo': 'lagoa' mostra o selo Lagoa. Praias: 'so_trilha' = só se chega a pé (sai do 'Vá para' quando chove). Trilhas: 'nivel' 1 fácil, 2 média, 3 difícil; 'inicio' = texto buscado no mapa para chegar ao começo. 'epocas': experiências e épocas do ano. 'rajada_forte_nos': com rajadas acima disso, praias que não são ótimas perdem um nível. Nunca coloque telefone neste arquivo: o site é público e a página não é gerada se houver um. 'km': distância de carro da casa até o acesso da praia (rota OSRM com dados do OpenStreetMap, medida em 24/12/2026); nas praias 'so_trilha', até o início da trilha.",
+ "_leia": "Conteúdo do app Vento, praias e trilhas do Rosa. 'notas': uma por direção de onde o vento vem, na ordem de 'direcoes' (3 = ótimo, 2 = bom, 1 = regular, 0 = ruim); null = praia ainda sem nota de vento. 'perfis' é interno e nunca aparece: S = sossegada, T = com trilha, F = vista para fotos, A = com agito. Só entram em 'fatos' informações confirmadas. Praias aparecem na ordem do arquivo (geográfica, de norte a sul). 'dif' da praia: 1 fácil (carro até perto), 2 média (trecho a pé, ladeira ou terra), 3 difícil (só a pé, por trilha). 'tipo': 'lagoa' mostra o selo Lagoa. Praias: 'so_trilha' = só se chega a pé (sai do 'Vá para' quando chove). Trilhas: 'nivel' 1 fácil, 2 média, 3 difícil; 'inicio' = texto buscado no mapa para chegar ao começo. 'epocas': experiências e épocas do ano. Limites do vento, em nós: abaixo de 'vento_fraco_nos', todas as praias servem; até 'vento_brisa_nos', nenhuma passa de regular (nota 1); acima de 'vento_forte_nos', ou com rajada acima de 'rajada_forte_nos', só as de nota 3 ficam fora de 'Melhor evitar'; com média ou rajada acima de 'vendaval_nos', todas vão para 'Melhor evitar'. Nunca coloque telefone neste arquivo: o site é público e a página não é gerada se houver um. 'km': distância de carro da casa até o acesso da praia (rota OSRM com dados do OpenStreetMap, medida em 24/12/2026); nas praias 'so_trilha', até o início da trilha. Trilhas: 'elevacao' = altura (m) ao longo do caminho, em pontos igualmente espaçados do começo ('de') ao fim ('ate'); 'topo' = ponto mais alto, arredondado para a dezena. Traçado do OpenStreetMap e relevo SRTM da NASA (27/12/2026), com precisão de alguns metros. Distância de Vermelha e Caranha medida no mesmo traçado, só de ida. Guardião do Sol e Farol estão com '_elevacao' (não aparece) até o caminho ser confirmado no local. Campos que começam com '_' nunca vão para a página.",
  "ponto": {"lat": -28.11, "lon": -48.65},
  "vento_forte_nos": 20,
  "vento_fraco_nos": 5,
+ "vento_brisa_nos": 10.5,
  "direcoes": ["N", "NNE", "NE", "ENE", "L", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
  "praias": [
   {
@@ -140,10 +141,12 @@
    "resumo": {"pt": "Praia em área privada, sem comércio, que só se alcança a pé por trilha fácil.", "es": "Playa en área privada, sin comercios, a la que solo se llega a pie por un sendero fácil."},
    "fatos": [
     {"pt": "Só se chega a pé, por trilha, pelo Rosa Norte ou pelo Ouvidor.", "es": "Solo se llega a pie, por sendero, desde Rosa Norte o desde Ouvidor."},
+    {"pt": "Não há posto de guarda-vidas.", "es": "No hay puesto de guardavidas."},
     {"pt": "Fica em propriedade privada.", "es": "Está en propiedad privada."},
     {"pt": "Não há quiosques nem comércio: leve água e lanche.", "es": "No hay paradores ni comercios: llevá agua y algo para comer."}
    ],
    "trilhas": ["vermelha"],
+   "_fonte_guarda_vidas": "garopabatrip.com, trilha do Ouvidor até a Praia Vermelha (atualizado em 12/12/2026); confirmado pela pousada em 27/12/2026",
    "so_trilha": true
   },
   {
@@ -260,10 +263,11 @@
  ],
  "trilhas": [
   {
+   "elevacao": {"de": "Rosa Norte", "ate": "Vermelha", "caminhos": [{"alt": [13, 13, 14, 16, 11, 11, 19, 29, 32, 40, 54, 62, 67, 68, 64, 53, 33, 21, 10, 10, 18, 22, 13, 8, 4], "topo": 70}]},
    "id": "vermelha",
    "nome": "Rosa Norte → Praia Vermelha",
    "dif": {"pt": "Fácil", "es": "Fácil"},
-   "ext": {"pt": "1,5 a 3 km só de ida, conforme o caminho · subida de 50 a 130 m", "es": "1,5 a 3 km solo ida, según el camino · subida de 50 a 130 m"},
+   "ext": {"pt": "1,3 km só de ida, a partir do Rosa Norte", "es": "1,3 km solo ida, desde Rosa Norte"},
    "melhor": {"pt": "Manhã cedo, para pegar sombra e praia vazia.", "es": "Temprano, para tener sombra y playa vacía."},
    "fatos": [
     {"pt": "Começa no canto norte do Rosa Norte, com placa e passarela de madeira.", "es": "Empieza en el extremo norte de Rosa Norte, con cartel y pasarela de madera."},
@@ -280,6 +284,7 @@
    "curto": "Vermelha"
   },
   {
+   "elevacao": {"de": "Rosa Sul", "ate": "Luz", "caminhos": [{"alt": [24, 15, 12, 12, 17, 16, 17, 22, 35, 51, 53, 50, 56, 68, 67, 59, 48, 41, 36, 33, 26, 19, 15, 12, 5], "topo": 70}]},
    "id": "caminho-rei",
    "nome": "Caminho do Rei (Rosa Sul → Luz)",
    "dif": {"pt": "Fácil", "es": "Fácil"},
@@ -295,10 +300,11 @@
    "curto": "Caminho do Rei"
   },
   {
+   "elevacao": {"de": "Ouvidor", "ate": "Barra", "caminhos": [{"alt": [3, 5, 7, 10, 20, 28, 37, 40, 39, 37, 37, 36, 36, 34, 25, 18, 21, 25, 24, 24, 23, 20, 12, 6, 5], "topo": 40}]},
    "id": "caranha",
    "nome": "Trilha da Caranha (Ouvidor ↔ Barra)",
    "dif": {"pt": "Moderada a difícil", "es": "Moderada a difícil"},
-   "ext": {"pt": "1,8 a 2,5 km só de ida", "es": "1,8 a 2,5 km solo ida"},
+   "ext": {"pt": "1,5 km só de ida", "es": "1,5 km solo ida"},
    "melhor": {"pt": "Manhã cedo ou fim de tarde. Evite dias de chuva.", "es": "Temprano o al atardecer. Evitá los días de lluvia."},
    "fatos": [
     {"pt": "Liga o Ouvidor ao canto sul da Barra pelo costão, do lado da Ferrugem.", "es": "Une Ouvidor con el extremo sur de la Barra por la costa rocosa, del lado de Ferrugem."}
@@ -309,6 +315,7 @@
    "curto": "Caranha"
   },
   {
+   "_elevacao": {"de": "Vigia", "ate": "Silveira", "caminhos": [{"alt": [7, 3, 4, 9, 9, 9, 45, 63, 56, 16, 8, 7, 8, 9, 9, 6, 23, 51, 50, 19, 11, 10, 7, 6, 6], "topo": 70}]},
    "id": "guardiao",
    "nome": "Guardião do Sol (Vigia → Silveira)",
    "dif": {"pt": "Moderada a difícil", "es": "Moderada a difícil"},
@@ -326,6 +333,7 @@
    "curto": "Guardião do Sol"
   },
   {
+   "_elevacao": {"de": "Praia da Vila", "ate": "Farol", "caminhos": [{"alt": [19, 25, 33, 37, 44, 49, 52, 54, 54, 55, 58, 61, 67, 75, 79, 82, 83, 82, 86, 92, 93, 86, 76, 55, 45], "topo": 90, "pt": "pelo morro", "es": "por el morro"}, {"alt": [18, 19, 17, 16, 21, 26, 28, 27, 26, 26, 26, 27, 27, 31, 32, 32, 36, 49, 56, 58, 53, 45, 38, 39, 41], "topo": 60, "pt": "pelo costão", "es": "por la costa"}]},
    "id": "farol",
    "nome": "Trilha do Farol (Praia da Vila)",
    "dif": {"pt": "Moderada a difícil", "es": "Moderada a difícil"},
@@ -364,6 +372,7 @@
   }
  ],
  "rajada_forte_nos": 27,
+ "vendaval_nos": 34,
  "_fora_do_app": [
   {
    "id": "amores",

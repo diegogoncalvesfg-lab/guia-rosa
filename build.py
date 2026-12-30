@@ -54,6 +54,10 @@ def validar(tab):
         for tr in p.get("trilhas", []) or []:
             if tr not in {t_["id"] for t_ in tab.get("trilhas", [])}:
                 erros.append(f"{nome}: a trilha '{tr}' não existe na lista de trilhas.")
+    lim = [tab.get(c) for c in ("vento_fraco_nos", "vento_brisa_nos", "vento_forte_nos", "rajada_forte_nos", "vendaval_nos")]
+    if any(isinstance(x, bool) or not isinstance(x, (int, float)) for x in lim) or lim != sorted(lim):
+        erros.append("Os limites de vento precisam ser números em ordem crescente: vento_fraco_nos, vento_brisa_nos, "
+                     "vento_forte_nos, rajada_forte_nos e vendaval_nos.")
     if not any(p.get("notas") for p in tab.get("praias", [])):
         erros.append("Nenhuma praia tem 'notas' de vento.")
     # o site é público: telefone nunca entra
@@ -177,20 +181,62 @@ def _baixar(url, faixa=None):
         return r.read()
 
 
+def gfs_corrida(agora, ate_h=54):
+    """Corrida mais nova do GFS já publicada até o passo ate_h (None se o espelho não responder)."""
+    for atras in range(4, 30, 6):  # a corrida sai cerca de 4 h depois da hora nominal
+        c = (agora.astimezone(timezone.utc) - timedelta(hours=atras)).replace(minute=0, second=0, microsecond=0)
+        c = c.replace(hour=c.hour // 6 * 6)
+        try:
+            _baixar(GFS.format(d=c, f=ate_h) + ".idx")
+            return c
+        except Exception:
+            continue
+    return None
+
+
+def gfs_campo(corrida, f, campo, lat, lon):
+    """Valor de um campo do GFS (ex.: 'GUST:surface') no passo f, em horas, baixando só a mensagem dele."""
+    url = GFS.format(d=corrida, f=f)
+    idx = _baixar(url + ".idx").decode().splitlines()
+    i = next(k for k, l in enumerate(idx) if f":{campo}:" in l)
+    a, b = int(idx[i].split(":")[1]), int(idx[i + 1].split(":")[1]) - 1
+    return grib2_ponto(_baixar(url, (a, b)), lat, lon)
+
+
+# Limite escolhido com 167 dias de 2025 no aeroporto de Florianópolis, das 12h às 21h: pegou 22 dos 23
+# dias com trovoada; de cada 2 avisos, cerca de 1 teve trovoada. Com 1000, pegaria 17 dos 23.
+CAPE_RAIOS = 700  # J/kg
+
+
+def raios_gfs(agora, lat, lon):
+    """Dias (hoje e os 2 seguintes) com risco de raios: energia para tempestade (CAPE) do GFS de pelo menos
+    CAPE_RAIOS entre 12h e 21h. A MET Norway não prevê raios aqui. Lista vazia também se o GFS falhar:
+    a página avisa quando há risco, mas nunca diz que não há."""
+    corrida = gfs_corrida(agora)
+    if corrida is None:
+        return []
+    dias = []
+    for d in range(3):
+        dia = (agora + timedelta(days=d)).date()
+        for h in (12, 15, 18, 21):
+            t = datetime(dia.year, dia.month, dia.day, h, tzinfo=FUSO)
+            f = round((t - corrida).total_seconds() / 3600)
+            if t < agora - timedelta(hours=3) or f < 0:
+                continue
+            try:
+                if gfs_campo(corrida, f, "CAPE:surface", lat, lon) >= CAPE_RAIOS:
+                    dias.append(dia.isoformat())
+                    break
+            except Exception as e:
+                print(f"aviso: risco de raios do passo {f} h falhou ({e})", file=sys.stderr)
+    return dias
+
+
 def rajadas_gfs(horas, agora, lat, lon, ate_h=54):
     """Preenche 'raj' (m/s) nas horas da MET com a rajada do GFS no passo de 3 h mais próximo.
     Se o GFS falhar, a página segue só com o vento médio."""
     agora_utc = agora.astimezone(timezone.utc)
-    corrida = None
-    for atras in range(4, 30, 6):  # a corrida sai cerca de 4 h depois da hora nominal
-        c = (agora_utc - timedelta(hours=atras)).replace(minute=0, second=0, microsecond=0)
-        c = c.replace(hour=c.hour // 6 * 6)
-        try:
-            _baixar(GFS.format(d=c, f=ate_h) + ".idx")
-            corrida = c
-            break
-        except Exception:
-            continue
+    corrida = gfs_corrida(agora, ate_h)
     if corrida is None:
         print("aviso: sem rajadas (GFS indisponível)", file=sys.stderr)
         return 0
@@ -203,11 +249,7 @@ def rajadas_gfs(horas, agora, lat, lon, ate_h=54):
             continue
         if f not in cache:
             try:
-                url = GFS.format(d=corrida, f=f)
-                idx = _baixar(url + ".idx").decode().splitlines()
-                i = next(k for k, l in enumerate(idx) if ":GUST:surface:" in l)
-                a, b = int(idx[i].split(":")[1]), int(idx[i + 1].split(":")[1]) - 1
-                cache[f] = grib2_ponto(_baixar(url, (a, b)), lat, lon)
+                cache[f] = gfs_campo(corrida, f, "GUST:surface", lat, lon)
             except Exception as e:
                 print(f"aviso: rajada do passo {f} h falhou ({e})", file=sys.stderr)
                 cache[f] = None
@@ -244,24 +286,6 @@ def chuva_total(sel):
     return total
 
 
-def avaliar(nos, raj, setor, tab):
-    """Nota de cada praia (na ordem do arquivo), com as regras de vento fraco, forte e rajadas."""
-    notas = []
-    for p in tab["praias"]:
-        if not p.get("notas"):
-            notas.append(None)
-            continue
-        n = p["notas"][setor]
-        if nos < tab["vento_fraco_nos"]:
-            n = 3                       # vento fraco: direção não importa, todas ficam na melhor faixa pelo vento
-        elif nos > tab["vento_forte_nos"] and n < 3:
-            n = 0                       # vento forte: só as ótimas
-        if raj is not None and tab.get("rajada_forte_nos") and raj > tab["rajada_forte_nos"] and n < 3:
-            n = max(n - 1, 0)           # rajadas fortes: quem não é abrigada perde um nível
-        notas.append(n)
-    return notas
-
-
 def blocos_vento(horas, agora, tab, dias=3):
     """Manhã e tarde de hoje até depois de amanhã (o celular descarta os que já passaram)."""
     blocos = []
@@ -278,18 +302,14 @@ def blocos_vento(horas, agora, tab, dias=3):
             u = sum(h["v"] * math.sin(math.radians(h["g"])) for h in sel)
             w = sum(h["v"] * math.cos(math.radians(h["g"])) for h in sel)
             graus = (math.degrees(math.atan2(u, w)) + 360) % 360
-            setor = int((graus + 11.25) // 22.5) % 16
             nos = sum(h["v"] for h in sel) / len(sel) * KN
             rajs = [h["raj"] for h in sel if h["raj"] is not None]
             raj = max(rajs) * KN if rajs else None
             blocos.append({
                 "dia": dia.isoformat(), "per": nome,
                 "ini": datetime(dia.year, dia.month, dia.day, h0, tzinfo=FUSO).isoformat(), "fim": fim.isoformat(),
-                "setor": setor, "kmh": round(nos * 1.852), "raj": round(raj * 1.852) if raj is not None else None,
-                "forca": "fraco" if nos < tab["vento_fraco_nos"] + 5 else ("moderado" if nos <= tab["vento_forte_nos"] else "forte"),
-                "calmo": nos < tab["vento_fraco_nos"], "forte": nos > tab["vento_forte_nos"],
+                "g": round(graus), "kmh": round(nos * 1.852), "raj": round(raj * 1.852) if raj is not None else None,
                 "chuva": round(chuva_total(sel), 1),
-                "notas": avaliar(nos, raj, setor, tab),
             })
     return blocos
 
@@ -375,42 +395,69 @@ def alertas(agora, lat, lon, tentativas=2):
         return None
     vistos, out = set(), []
     for al in raiz.iter("{urn:oasis:names:tc:emergency:cap:1.2}alert"):
-        if al.findtext("c:msgType", namespaces=ns) == "Cancel" or al.findtext("c:status", namespaces=ns) != "Actual":
-            continue
-        for inf in al.findall("c:info", ns):
-            fim = inf.findtext("c:expires", namespaces=ns)
-            try:
-                if fim and datetime.fromisoformat(fim) < agora:
-                    continue
-            except ValueError:
-                continue
-            area = None
-            for ar in inf.findall("c:area", ns):
-                desc = ar.findtext("c:areaDesc", default="", namespaces=ns)
-                cods = [g.findtext("c:value", namespaces=ns) for g in ar.findall("c:geocode", ns)]
-                pol = [p.text for p in ar.findall("c:polygon", ns) if p.text]
-                if any(c in CIDADES for c in cods) or re.search(r"garopaba|imbituba", desc, re.I):
-                    area = desc
-                elif pol:  # área desenhada: só vale se cobre o Rosa
-                    if any(dentro(lat, lon, p) for p in pol):
-                        area = "Santa Catarina" if "SANTA CATARINA" in desc.upper() else desc
-                elif desc.strip().upper() in ("SANTA CATARINA/SC", "SANTA CATARINA"):
-                    area = "Santa Catarina"
-                if area:
-                    break
-            if not area:
-                continue
-            ident = al.findtext("c:identifier", namespaces=ns)
-            if ident in vistos:
-                continue
-            vistos.add(ident)
-            out.append({"evento": inf.findtext("c:event", default="", namespaces=ns).strip().capitalize(),
-                        "texto": (inf.findtext("c:headline", default="", namespaces=ns).replace("Defesa Civil:", "").strip()
-                                  or " ".join(inf.findtext("c:description", default="", namespaces=ns).split())[:280]),
-                        "nivel": inf.findtext("c:severity", default="", namespaces=ns),
-                        "inicio": inf.findtext("c:onset", namespaces=ns), "fim": fim, "area": area,
-                        "quem": inf.findtext("c:senderName", default="Defesa Civil", namespaces=ns)})
+        try:
+            _alerta(al, ns, agora, lat, lon, vistos, out)
+        except Exception as e:  # um alerta mal preenchido não derruba os outros nem a página
+            print(f"aviso: alerta da Defesa Civil ignorado ({type(e).__name__}: {e})", file=sys.stderr)
     return out
+
+
+def _hora(iso):
+    """Data do alerta em ISO com fuso; sem fuso, vale a hora de Brasília."""
+    if not (iso or "").strip():
+        return None
+    d = datetime.fromisoformat(iso.strip())
+    return d if d.tzinfo else d.replace(tzinfo=FUSO)
+
+
+def _cobre(lat, lon, poligono):
+    try:
+        return dentro(lat, lon, poligono)
+    except (ValueError, ZeroDivisionError):
+        return False
+
+
+def _alerta(al, ns, agora, lat, lon, vistos, out):
+    """Acrescenta a 'out' o alerta, se estiver em vigor e alcançar Garopaba, Imbituba ou o Rosa."""
+    if al.findtext("c:msgType", namespaces=ns) == "Cancel" or al.findtext("c:status", namespaces=ns) != "Actual":
+        return
+    for inf in al.findall("c:info", ns):
+        try:
+            fim = _hora(inf.findtext("c:expires", namespaces=ns))
+        except ValueError:
+            continue
+        if fim and fim < agora:
+            continue
+        try:
+            inicio = _hora(inf.findtext("c:onset", namespaces=ns))
+        except ValueError:
+            inicio = None
+        area = None
+        for ar in inf.findall("c:area", ns):
+            desc = ar.findtext("c:areaDesc", default="", namespaces=ns)
+            cods = [g.findtext("c:value", namespaces=ns) for g in ar.findall("c:geocode", ns)]
+            pol = [p.text for p in ar.findall("c:polygon", ns) if p.text]
+            if any(c in CIDADES for c in cods) or re.search(r"garopaba|imbituba", desc, re.I):
+                area = desc
+            elif pol:  # área desenhada: só vale se cobre o Rosa
+                if any(_cobre(lat, lon, p) for p in pol):
+                    area = "Santa Catarina" if "SANTA CATARINA" in desc.upper() else desc
+            elif desc.strip().upper() in ("SANTA CATARINA/SC", "SANTA CATARINA"):
+                area = "Santa Catarina"
+            if area:
+                break
+        if not area:
+            continue
+        ident = al.findtext("c:identifier", namespaces=ns)
+        if ident in vistos:
+            continue
+        vistos.add(ident)
+        out.append({"evento": inf.findtext("c:event", default="", namespaces=ns).strip().capitalize(),
+                    "texto": (inf.findtext("c:headline", default="", namespaces=ns).replace("Defesa Civil:", "").strip()
+                              or " ".join(inf.findtext("c:description", default="", namespaces=ns).split())[:280]),
+                    "nivel": inf.findtext("c:severity", default="", namespaces=ns),
+                    "inicio": inicio and inicio.isoformat(), "fim": fim and fim.isoformat(), "area": area,
+                    "quem": inf.findtext("c:senderName", default="Defesa Civil", namespaces=ns)})
 
 
 EXTRAS = {}
@@ -436,9 +483,85 @@ def por_do_sol(dia, lat, lon, nascer=False):
     return utc.astimezone(FUSO)
 
 
+# ---------------------------------------------------------------- lua
+# Posição da Lua pela série de Meeus (Astronomical Algorithms, cap. 47), só com os termos maiores:
+# nascer e pôr saem com erro de 1 a 2 minutos.
+LUA_LON = [(0, 0, 1, 0, 6288774), (2, 0, -1, 0, 1274027), (2, 0, 0, 0, 658314), (0, 0, 2, 0, 213618),
+           (0, 1, 0, 0, -185116), (0, 0, 0, 2, -114332), (2, 0, -2, 0, 58793), (2, -1, -1, 0, 57066),
+           (2, 0, 1, 0, 53322), (2, -1, 0, 0, 45758), (0, 1, -1, 0, -40923), (1, 0, 0, 0, -34720),
+           (0, 1, 1, 0, -30383), (2, 0, 0, -2, 15327), (0, 0, 1, 2, -12528), (0, 0, 1, -2, 10980),
+           (4, 0, -1, 0, 10675), (0, 0, 3, 0, 10034), (4, 0, -2, 0, 8548), (2, 1, -1, 0, -7888),
+           (2, 1, 0, 0, -6766), (1, 0, -1, 0, -5163), (1, 1, 0, 0, 4987), (2, -1, 1, 0, 4036)]
+LUA_LAT = [(0, 0, 0, 1, 5128122), (0, 0, 1, 1, 280602), (0, 0, 1, -1, 277693), (2, 0, 0, -1, 173237),
+           (2, 0, -1, 1, 55413), (2, 0, -1, -1, 46271), (2, 0, 0, 1, 32573), (0, 0, 2, 1, 17198),
+           (2, 0, 1, -1, 9266), (0, 0, 2, -1, 8822), (2, -1, 0, -1, 8216), (2, 0, -2, -1, 4324), (2, 0, 1, 1, 4200)]
+LUA_DIST = [(0, 0, 1, 0, -20905), (2, 0, -1, 0, -3699), (2, 0, 0, 0, -2956), (0, 0, 2, 0, -570), (2, 0, -2, 0, 246)]
 
 
-PREVIA = os.environ.get("PREVIA") == "1"
+def lua_posicao(t):
+    """Longitude e latitude da Lua, distância (km) e longitude do Sol, em graus, no instante t."""
+    T = ((t - datetime(2000, 1, 1, 12, tzinfo=timezone.utc)).total_seconds() + 69) / 86400 / 36525
+    L = 218.3164477 + 481267.88123421 * T
+    D = 297.8501921 + 445267.1114034 * T
+    M = 357.5291092 + 35999.0502909 * T
+    A = 134.9633964 + 477198.8675055 * T
+    F = 93.2720950 + 483202.0175233 * T
+    arg = lambda x: math.radians(x[0] * D + x[1] * M + x[2] * A + x[3] * F)
+    lon = L + sum(x[4] * math.sin(arg(x)) for x in LUA_LON) / 1e6
+    lat = sum(x[4] * math.sin(arg(x)) for x in LUA_LAT) / 1e6
+    dist = 385000.56 + sum(x[4] * math.cos(arg(x)) for x in LUA_DIST)
+    m = math.radians(M)
+    sol = 280.46646 + 36000.76983 * T + 1.914602 * math.sin(m) + 0.019993 * math.sin(2 * m) - 0.00569
+    return lon % 360, lat, dist, sol % 360
+
+
+def lua_altura(t, lat, lon):
+    """Altura da borda de cima da Lua sobre o horizonte, em graus (já com refração e paralaxe)."""
+    l, b, dist, _ = lua_posicao(t)
+    l, b, e = math.radians(l), math.radians(b), math.radians(23.4365)
+    dec = math.asin(math.sin(b) * math.cos(e) + math.cos(b) * math.sin(e) * math.sin(l))
+    ar = math.atan2(math.sin(l) * math.cos(e) - math.tan(b) * math.sin(e), math.cos(l))
+    dias = (t - datetime(2000, 1, 1, 12, tzinfo=timezone.utc)).total_seconds() / 86400
+    ha = math.radians(280.46061837 + 360.98564736629 * dias + lon) - ar
+    la = math.radians(lat)
+    alt = math.degrees(math.asin(math.sin(la) * math.sin(dec) + math.cos(la) * math.cos(dec) * math.cos(ha)))
+    return alt - (0.7275 * math.degrees(math.asin(6378.14 / dist)) - 0.5667)
+
+
+def _raiz(f, a, b):
+    """Instante entre a e b em que f troca de sinal (bisseção até 10 s)."""
+    fa = f(a)
+    while (b - a).total_seconds() > 10:
+        m = a + (b - a) / 2
+        if (f(m) > 0) == (fa > 0):
+            a = m
+        else:
+            b = m
+    return a
+
+
+def lua(agora, lat, lon, dias=8):
+    """Horários de nascer e pôr, fases dos próximos 40 dias e ângulo da fase por dia (0 nova, 180 cheia)."""
+    ini = agora.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=1)
+    iso = lambda t: (t.astimezone(FUSO) + timedelta(seconds=30)).strftime("%Y-%m-%dT%H:%M")
+    ang = lambda t: (lambda p: (p[0] - p[3]) % 360)(lua_posicao(t))
+    alt = lambda t: lua_altura(t, lat, lon)
+    eventos, passo, t = [], timedelta(minutes=20), ini
+    antes = alt(t)
+    while t < ini + timedelta(days=dias + 1):
+        depois = alt(t + passo)
+        if (antes > 0) != (depois > 0):
+            eventos.append([iso(_raiz(alt, t, t + passo)), "nasce" if depois > 0 else "poe"])
+        t, antes = t + passo, depois
+    fases = []
+    for d in range(41):
+        a, b = ini + timedelta(days=d), ini + timedelta(days=d + 1)
+        for q in range(4):  # 0 nova, 1 crescente, 2 cheia, 3 minguante
+            falta = lambda t: (ang(t) - q * 90 + 180) % 360 - 180
+            if falta(a) <= 0 < falta(b) and falta(b) - falta(a) < 90:
+                fases.append([iso(_raiz(falta, a, b))[:10], q])
+    por_dia = {(ini + timedelta(days=d)).date().isoformat(): round(ang(ini + timedelta(days=d, hours=21))) for d in range(dias + 2)}
+    return {"eventos": eventos, "fases": fases, "angulo": por_dia}
 
 
 def dados_cliente(tab, blocos, horas, agora):
@@ -450,9 +573,9 @@ def dados_cliente(tab, blocos, horas, agora):
             dia = (agora + timedelta(days=n)).date()
             sois[dia.isoformat()] = [nascer_do_sol(dia, lat, lon).strftime("%H:%M"), por_do_sol(dia, lat, lon).strftime("%H:%M")]
         d = {"atualizado": agora.isoformat(), "blocos": blocos, "horas": EXTRAS.get("horas_todas") or tempo_horas(horas, agora), "sol": sois,
-             "praias": [{k: v for k, v in p.items() if k != "perfis"} for p in tab["praias"]], "trilhas": tab["trilhas"],
-             "mare": mare(agora), "alertas": EXTRAS.get("alertas"), "alertas_em": EXTRAS.get("alertas_em"),
-             "fraco": tab["vento_fraco_nos"], "forte": tab["vento_forte_nos"], "rajada": tab.get("rajada_forte_nos")}
+             "praias": [{k: v for k, v in p.items() if k != "perfis" and not k.startswith("_")} for p in tab["praias"]], "trilhas": [{k: v for k, v in t.items() if not k.startswith("_")} for t in tab["trilhas"]],
+             "mare": mare(agora), "lua": lua(agora, lat, lon), "raios": EXTRAS.get("raios", []), "alertas": EXTRAS.get("alertas"), "alertas_em": EXTRAS.get("alertas_em"),
+             "fraco": tab["vento_fraco_nos"], "forte": tab["vento_forte_nos"], "rajada": tab["rajada_forte_nos"], "brisa": tab["vento_brisa_nos"], "vendaval": tab["vendaval_nos"]}
     return json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
@@ -474,15 +597,32 @@ def render(tab, blocos, horas, agora, modelo_arq="modelo.html"):
 SW = """// gerado pelo build.py: guarda o guia no celular para abrir sem internet
 const V = "praias-%s";
 const ARQS = ["./", "cormorant-600.woff2", "icone-192.png"];
-self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(ARQS))); });
+// só guarda o que é mesmo o guia: tela de login de Wi-Fi e página de erro nunca tomam o lugar dele
+const guia = res => res.ok && !res.redirected ? res.clone().text().then(x => x.includes('id="dados"')) : Promise.resolve(false);
+self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c =>
+  c.addAll(ARQS.slice(1)).then(() => fetch("./", { cache: "no-store" })).then(res => guia(res).then(ok => {
+    if (!ok) throw new Error("resposta não é o guia");
+    return c.put("./", res);
+  })))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks =>
   Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
   const r = e.request;
   if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
-  if (r.mode === "navigate") {  // página: tenta a mais nova; sem sinal, usa a guardada
-    e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put("./", cp)); return res; })
-      .catch(() => caches.match("./")));
+  if (r.mode === "navigate") {  // página: tenta a mais nova; sem sinal, com o site fora do ar ou depois de 3 s, usa a guardada
+    let tarde = false;
+    const salvo = caches.match("./");
+    const rede = fetch(r).then(async res => {
+      if (await guia(res)) {
+        await caches.open(V).then(c => c.put("./", res.clone())).catch(() => {});
+        if (tarde) (await self.clients.matchAll({ includeUncontrolled: true })).forEach(c => c.postMessage("novo"));
+        return res;
+      }
+      return res.status >= 500 ? (await salvo) || res : res;   // login de Wi-Fi precisa aparecer
+    }).catch(async err => { const s = await salvo; if (s) return s; throw err; });
+    const espera = new Promise(ok => setTimeout(ok, 3000)).then(async () => { const s = await salvo; tarde = !!s; return s || rede; });
+    e.respondWith(Promise.race([rede, espera]));
+    e.waitUntil(rede.catch(() => {}));
   } else {
     e.respondWith(caches.match(r).then(x => x || fetch(r)));
   }
@@ -521,10 +661,15 @@ def main():
         met = buscar_previsao(tab["ponto"]["lat"], tab["ponto"]["lon"])
 
     horas = horas_met(met)
+    boas = [h for h in horas if h["v"] is not None and h["g"] is not None and agora - timedelta(hours=1) <= h["tm"] <= agora + timedelta(hours=24)]
+    if len(boas) < 18:
+        sys.exit(f"A previsão veio incompleta ({len(boas)} horas com vento nas próximas 24). A página NÃO foi atualizada.")
     if not a.input or os.environ.get("RAJADAS") == "1":
         # ponto de grade do GFS (0,25°) logo a leste do Rosa, sobre o mar: o ponto mais próximo cai em
         # terra e dá rajadas menores que o próprio vento médio da praia
         print(f"rajadas: {rajadas_gfs(horas, agora, -28.0, -48.5)} horas com rajada do GFS")
+        EXTRAS["raios"] = raios_gfs(agora, -28.0, -48.5)
+        print(f"risco de raios: {', '.join(EXTRAS['raios']) or 'nenhum dia'}")
     if not a.input or os.environ.get("ALERTAS") == "1":
         EXTRAS["alertas"] = alertas(agora, tab["ponto"]["lat"], tab["ponto"]["lon"])
         EXTRAS["alertas_em"] = agora.isoformat()

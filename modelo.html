@@ -17,14 +17,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>
   @font-face { font-family:"Cormorant Garamond"; font-weight:600; font-display:swap; src:url(cormorant-600.woff2) format("woff2"); }
-  /* paleta: 5 neutros + marca, 4 cores de faixa (só texto), 4 do gráfico (dia, noite, maré, sol) */
+  /* paleta: 5 neutros + marca, 4 cores de faixa (só texto), 6 dos desenhos (céu, noite, mar, sol, morro, guarda-sol) */
   :root { --fundo:#f5eedd; --cartao:#fbf7ee; --texto:#2a2420; --suave:#5f574f; --acao:#8a4518; --linha:rgba(138,69,24,.16);
           --n3:#0f5132; --n2:#174a7c; --n1:#6b4500; --n0:#8a2a12; --n1f:#f6e2b6;
-          --dia:#dcecf8; --noite:#1f2b45; --mare:#2f8fd8; --sol:#e0a23a;
+          --dia:#dcecf8; --noite:#1f2b45; --mare:#2f8fd8; --sol:#e0a23a; --morro:#a9c3a0; --lona:#c4552d;
           --serif:"Cormorant Garamond",Georgia,serif; }
   @media (prefers-color-scheme: dark) {
     :root { --fundo:#1d1916; --cartao:#26211d; --texto:#f3ebe0; --suave:#c9bdb0; --acao:#e0955a; --linha:rgba(224,149,90,.22);
-            --n3:#8fd6a5; --n2:#9cc4ef; --n1:#e8c46e; --n0:#f0a58c; --n1f:#4d3b12; --dia:#33465c; --noite:#151c2b; }
+            --n3:#8fd6a5; --n2:#9cc4ef; --n1:#e8c46e; --n0:#f0a58c; --n1f:#4d3b12; --dia:#33465c; --noite:#151c2b; --morro:#3f5a45; --lona:#d9693f; }
   }
   /* tipografia: 4 tamanhos (12, 14, 16, 22) */
   * { box-sizing:border-box; }
@@ -34,7 +34,7 @@
   html.es [data-l="pt"], html:not(.es) [data-l="es"] { display:none !important; }
   [hidden] { display:none !important; }
   a { color:inherit; }
-  a:focus-visible, button:focus-visible, summary:focus-visible, .graf:focus-visible { outline:3px solid var(--acao); outline-offset:2px; border-radius:6px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, .turnos:focus-visible { outline:3px solid var(--acao); outline-offset:2px; border-radius:6px; }
   h1, h2, h3, p { margin:0; }
   header { max-width:600px; margin:0 auto; display:flex; align-items:center; gap:16px; padding:8px 16px; }
   header b { flex:1; min-width:0; font:600 1.375rem/1.15 var(--serif); color:var(--acao); text-wrap:balance; }
@@ -45,45 +45,67 @@
   .card:first-child { margin-top:8px; }
   .sub, .nota, .legenda, .semalerta { color:var(--suave); font-size:.875rem; }
   .legenda { font-size:.75rem; margin-top:8px; }
+  .so-vento { margin-top:12px; }
   .aviso { background:var(--n1f); color:var(--n1); border-radius:12px; padding:8px 12px; margin:8px 0 0; font-size:.875rem; }
+  .aviso p + p { margin-top:4px; }
+  .muda { margin-top:12px; }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .ic { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; vertical-align:-3px; }
 
-  /* 1. resumo */
-  .resumo { display:grid; grid-template-columns:1.1fr 1fr; gap:4px 16px; align-items:center; }
-  .resumo .quando { font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--suave); display:flex; align-items:center; gap:8px; }
-  .resumo h1 { font:600 1.375rem/1.15 var(--serif); margin-top:4px; }
-  .resumo .dir { border-left:1px solid var(--linha); padding-left:16px; font-size:.875rem; line-height:1.5; }
-  .medidor { display:inline-flex; gap:3px; align-items:flex-end; }
-  .medidor i { width:6px; border-radius:2px; background:var(--linha); } .medidor i:nth-child(1) { height:8px; } .medidor i:nth-child(2) { height:13px; } .medidor i:nth-child(3) { height:18px; }
-  .medidor i.on { background:var(--acao); }
+  /* 1. resumo: paisagem com o vento de agora */
+  .capa { padding:0; }
+  .capa > svg { display:block; width:100%; height:auto; }
+  .capa .tx { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:12px 16px 16px; }
+  .capa h1 { font:600 1.375rem/1.15 var(--serif); }
+  .capa .dir { text-align:right; font-size:.875rem; line-height:1.5; }
+  .capa .sem { padding:16px; }
 
-  /* 2. gráfico por turno */
-  .graf { overflow-x:auto; margin:8px -16px 0; padding:0 16px 4px; -webkit-overflow-scrolling:touch; }
-  .graf svg { display:block; font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  .graf .b-dia { fill:var(--dia); } .graf .b-noite { fill:var(--noite); }
-  .graf .passou { fill:var(--fundo); fill-opacity:.4; }
-  .graf .b-chuva { fill:var(--suave); fill-opacity:.25; }
-  .graf .tc { fill:#13314d; } .graf .te { fill:#e8eefb; } .graf .tx { fill:var(--texto); } .graf .ts { fill:var(--suave); }
-  .graf .ic-c { stroke:#13314d; } .graf .ic-e { stroke:#e8eefb; }
-  @media (prefers-color-scheme: dark) { .graf svg .tc { fill:#eef3fa; } .graf svg .ic-c { stroke:#eef3fa; } }
-  .graf .sep { stroke:var(--fundo); stroke-width:2; }
-  .graf .mar { fill:none; stroke:var(--mare); stroke-width:2; } .graf .marf { fill:var(--mare); fill-opacity:.16; }
-  .graf .eixo { stroke:var(--suave); stroke-width:1; }
-  .graf .arco { fill:none; stroke:var(--sol); stroke-width:1.5; stroke-dasharray:3 3; } .graf .arcol { fill:none; stroke:var(--suave); stroke-width:1.5; stroke-dasharray:3 3; }
-  .graf .sol { fill:var(--sol); } .graf .solh { stroke:var(--sol); stroke-width:2; }
+  /* 2. períodos */
+  .abas { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px; }
+  .abas button { font:inherit; font-size:.875rem; line-height:1.25; color:inherit; background:none; border:1px solid var(--linha); border-radius:12px; padding:8px 4px; cursor:pointer; min-height:44px; display:flex; flex-direction:column; align-items:center; }
+  .abas button[aria-pressed=true] { border-color:var(--acao); box-shadow:inset 0 0 0 1px var(--acao); background:color-mix(in srgb,var(--acao) 8%,transparent); font-weight:700; }
+  .abas button > span { display:block; } .abas button > span::first-letter { text-transform:uppercase; }
+  .abas small { font-size:.75rem; font-weight:400; color:var(--suave); margin-top:auto; }
+  .gs { display:block; width:48px; height:48px; flex:none; }
+  .bloco { border-left:4px solid var(--k); background:color-mix(in srgb,var(--k) 10%,transparent); border-radius:12px; padding:8px 12px; margin-top:8px; }
+  .bloco .faixa { margin:0; } .bloco .grade { margin-top:0; }
+
+  /* 5. mais sobre o dia */
+  .mais > details { border-top:1px solid var(--linha); } .mais > details:first-of-type { border-top:0; }
+  .mais > details > summary { display:flex; align-items:center; gap:12px; font-weight:700; padding:12px 0; }
+  .mais > details > summary::after { content:"▾"; color:var(--acao); margin-left:auto; } .mais > details[open] > summary::after { content:"▴"; }
+  .mais summary .ic { width:20px; height:20px; color:var(--acao); }
+  .turnos { display:flex; gap:8px; overflow-x:auto; margin:0 -16px 12px; padding:0 16px 4px; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; }
+  .turnos > div { flex:0 0 calc((100% - 16px) / 3); scroll-snap-align:center; text-align:center; font-size:.875rem; line-height:1.4; padding:8px 2px; border:1px solid transparent; border-radius:12px; display:flex; flex-direction:column; align-items:center; }
+  .turnos .ag { border-color:var(--acao); } .turnos .ant { opacity:.75; }
+  .turnos small { font-size:.75rem; color:var(--suave); }
+  .des { display:block; width:100%; height:auto; font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .des text { fill:var(--texto); } .des .fr { fill:var(--suave); }
+  .des .mar { fill:none; stroke:var(--mare); stroke-width:2.5; } .des .marf { fill:var(--mare); fill-opacity:.2; }
+  .des .fio { stroke:var(--linha); stroke-width:1.5; }
+  .des .arco { fill:none; stroke:var(--sol); stroke-width:2; stroke-dasharray:4 5; } .des .arcol { fill:none; stroke:var(--suave); stroke-width:2; stroke-dasharray:4 5; }
+  .ceus { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .ceus dl { display:flex; justify-content:space-between; margin:4px 0 0; font-size:.875rem; line-height:1.3; } .ceus dl div:last-child { text-align:right; }
+  .ceus dt { font-size:.75rem; color:var(--suave); } .ceus dd { margin:0; font-weight:700; } .ceus dd small { display:block; font-size:.75rem; font-weight:400; color:var(--suave); }
+  .ciclo { display:grid; grid-template-columns:repeat(5,auto); white-space:nowrap; text-align:center; font-size:.75rem; margin:16px -10px 12px; }
+  .ciclo > div { padding:8px 2px; border:1px solid transparent; border-radius:12px; } .ciclo .ag { border-color:var(--acao); }
+  .ciclo svg { display:block; width:36px; height:36px; margin:0 auto 4px; } .ciclo b { display:block; font-weight:600; letter-spacing:-.01em; } .ciclo span { color:var(--suave); } .ciclo b span { color:inherit; }
 
   /* 3–4. grades que abrem para baixo */
-  .grade { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 16px; margin-top:8px; }
+  .grade { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; margin-top:8px; }
   .grade details[open] { grid-column:1 / -1; background:color-mix(in srgb,var(--linha) 45%,transparent); border-radius:12px; padding:0 12px; margin:4px 0 8px; }
   summary { list-style:none; cursor:pointer; display:block; min-height:44px; padding:8px 0; }
   summary::-webkit-details-marker { display:none; }
   summary .nome { font-weight:700; font-size:.875rem; line-height:1.3; display:flex; gap:6px; align-items:baseline; }
   summary .nome > span:last-child::after { content:"\00a0▾"; color:var(--acao); font-weight:400; }
   details[open] > summary .nome > span:last-child::after { content:"\00a0▴"; }
-  summary .km { display:block; font-size:.75rem; color:var(--suave); margin:2px 0 0 16px; }
+  .perfil { display:block; width:100%; height:44px; margin-top:4px; }
+  .perfil path { fill:var(--morro); } .perfil .c2 { fill:none; stroke:var(--texto); stroke-width:1.5; stroke-dasharray:3 3; vector-effect:non-scaling-stroke; }
+  .pontas { display:flex; justify-content:space-between; font-size:.75rem; color:var(--suave); }
+  details[open] > summary .perfil { height:88px; }
   .ponto { width:10px; height:10px; border-radius:50%; flex:none; display:inline-block; position:relative; top:1px; }
   .p3 { background:var(--n3); } .p2 { background:var(--n2); } .p1 { background:var(--n1); } .p0 { background:var(--n0); } .px, .ponto.vazio { background:none; border:1.5px solid var(--suave); }
+  .pg { background:var(--suave); }
   .faixa { margin:16px 0 0; font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
   .sec + .faixa { margin-top:8px; }
   .f3 { color:var(--n3); } .f2 { color:var(--n2); } .f1 { color:var(--n1); } .f0 { color:var(--n0); } .fx { color:var(--suave); }
@@ -118,7 +140,7 @@
 </main>
 <footer>
   <p><b><span data-l="pt">Emergência</span><span data-l="es">Emergencia</span>:</b> <a href="tel:193">193</a> <span data-l="pt">bombeiros e guarda-vidas</span><span data-l="es">bomberos y guardavidas</span> · <a href="tel:192">192</a> SAMU · <a href="tel:190">190</a> <span data-l="pt">polícia</span><span data-l="es">policía</span></p>
-  <p style="margin-top:6px"><span data-l="pt">Previsão MET Norway (rajadas: NOAA GFS), atualizada</span><span data-l="es">Pronóstico MET Norway (ráfagas: NOAA GFS), actualizado</span> {{ATUALIZADO}}. <span data-l="pt">Chalés Caramelo do Rosa.</span><span data-l="es">Chalés Caramelo do Rosa.</span></p>
+  <p style="margin-top:6px"><span data-l="pt">Previsão MET Norway (rajadas e raios: NOAA GFS), atualizada</span><span data-l="es">Pronóstico MET Norway (ráfagas y rayos: NOAA GFS), actualizado</span> <span id="atualizado">{{ATUALIZADO}}</span>. <span data-l="pt">Trilhas: © colaboradores do OpenStreetMap; relevo: NASA SRTM.</span><span data-l="es">Senderos: © colaboradores de OpenStreetMap; relieve: NASA SRTM.</span> <span data-l="pt">Chalés Caramelo do Rosa.</span><span data-l="es">Chalés Caramelo do Rosa.</span></p>
 </footer>
 <script id="dados" type="application/json">{{DADOS}}</script>
 <script>
@@ -130,8 +152,8 @@
                  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   var salvo = guarda.get("idioma"), es = salvo ? salvo === "es" : /^es/i.test(navigator.language || "");
   function idioma() { H.classList.toggle("es", es); H.lang = es ? "es" : "pt-BR"; }
-  function centrar() { Array.prototype.forEach.call(document.querySelectorAll(".graf"), function (g) { if (g.clientWidth) g.scrollLeft = +g.getAttribute("data-agora") - g.clientWidth / 2 + 16; }); }
-  $("idioma").onclick = function () { es = !es; guarda.set("idioma", es ? "es" : "pt"); idioma(); centrar(); };
+  function centrar() { var g = document.querySelector(".turnos"), a = g && g.querySelector(".ag"); if (a && g.clientWidth) g.scrollLeft = a.offsetLeft - g.offsetLeft - (g.clientWidth - a.offsetWidth) / 2; }
+  $("idioma").onclick = function () { es = !es; guarda.set("idioma", es ? "es" : "pt"); idioma(); };
   idioma();
 
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
@@ -142,15 +164,16 @@
   var virgula = function (x) { return String(x).replace(".", ","); };
 
   // hora de Brasília pelo relógio do celular: a página continua certa mesmo se a atualização atrasar
-  var HORA = 36e5, agora = Date.now();
+  var HORA = 36e5, agora, hoje, amanha, idade, P, B, sel, M;   // P = períodos dos botões; B = o primeiro; sel = o escolhido; M = marés
+  function relogio() {   // refaz tudo o que depende da hora (ao abrir e ao voltar para o app)
+    agora = Date.now(); hoje = br(agora).slice(0, 10); amanha = br(agora + 24 * HORA).slice(0, 10);
+    idade = agora - new Date(D.atualizado).getTime();
+    P = idade <= 24 * HORA ? (D.blocos || []).filter(function (b) { return new Date(b.fim).getTime() > agora; }).slice(0, 3) : [];
+    B = sel = P[0] || null;
+    M = (D.mare || []).map(function (m) { return { ms: msBR(m[0]), alt: m[1], tipo: m[2], hm: m[0].slice(11, 16) }; });
+  }
   var br = function (ms) { return new Date(ms - 3 * HORA).toISOString(); };   // "AAAA-MM-DDTHH:MM" em Brasília
-  var hoje = br(agora).slice(0, 10), amanha = br(agora + 24 * HORA).slice(0, 10);
   var msBR = function (iso) { return new Date(iso.length <= 16 ? iso + ":00-03:00" : iso).getTime(); };
-  var idade = agora - new Date(D.atualizado).getTime();
-  var futuros = (D.blocos || []).filter(function (b) { return new Date(b.fim).getTime() > agora; });
-  var B = idade <= 24 * HORA ? futuros[0] : null;
-  var idx = {}; D.praias.forEach(function (p, i) { idx[p.id] = i; });
-  var nota = function (p, b) { b = b || B; return b ? b.notas[idx[p.id]] : null; };
   var DIA = function (d) { return d === hoje ? ["Hoje", "Hoy"] : d === amanha ? ["Amanhã", "Mañana"] : null; };
   var SEM = [["dom", "dom"], ["seg", "lun"], ["ter", "mar"], ["qua", "mié"], ["qui", "jue"], ["sex", "vie"], ["sáb", "sáb"]];
   function nomeDia(d) { var x = DIA(d); if (x) return x; var w = SEM[new Date(d + "T12:00:00-03:00").getDay()]; return [w[0] + " " + d.slice(8, 10), w[1] + " " + d.slice(8, 10)]; }
@@ -162,11 +185,9 @@
   var NIVEL = { 3: ["Vento não atrapalha", "El viento no molesta"], 2: ["Vento atrapalha pouco", "El viento molesta poco"], 1: ["Vento atrapalha", "El viento molesta"], 0: ["Melhor evitar", "Mejor evitar"] };
   var ACESSO = { 1: ["De carro até perto da areia", "En auto hasta cerca de la arena"], 2: ["Trecho a pé, ladeira ou terra", "Tramo a pie, bajada o tierra"], 3: ["Só a pé, por trilha", "Solo a pie, por sendero"] };
   var DIFT = { 1: ["Fácil", "Fácil"], 2: ["Média", "Media"], 3: ["Difícil", "Difícil"] };
-  var chove = !!(B && B.chuva >= 1);
   var trilhaOuDificil = function (p) { return p.so_trilha || p.dif === 3; };
 
   // ---------- maré: tábua da Marinha (Porto de Imbituba), entre preamar e baixa-mar ----------
-  var M = (D.mare || []).map(function (m) { return { ms: msBR(m[0]), alt: m[1], tipo: m[2], hm: m[0].slice(11, 16) }; });
   function mareEm(ms) {
     for (var i = 0; i < M.length - 1; i++) {
       if (M[i].ms <= ms && ms < M[i + 1].ms) {
@@ -192,155 +213,266 @@
   function tema(iso, h) {
     var d = iso.slice(0, 10), s = D.sol[d] || ["05:30", "19:00"], hm = iso.slice(11, 13) + ":30";
     var noite = hm < s[0] || hm > s[1];
-    var molhado = h[3] / h[4] >= 0.3;
+    var molhado = h[3] / h[4] >= 0.3 || h[3] >= 1;
     var ceu = molhado ? "chuva" : h[2] == null ? "" : h[2] < 25 ? (noite ? "lua" : "sol") : h[2] < 70 ? (noite ? "nuvem" : "parcial") : "nuvem";
     return { ceu: ceu, noite: noite };
   }
   function min(hm) { return +hm.slice(0, 2) * 60 + +hm.slice(3, 5); }
-  var forca = function (kmh) { var nos = kmh / 1.852; return nos < D.fraco ? ["fraco", "débil"] : nos > D.forte ? ["forte", "fuerte"] : ["moderado", "moderado"]; };
+  // força do vento (0 fraco, 1 moderado, 2 forte): a mesma conta no topo, nos botões e nas faixas; vale o pico de 2 h seguidas
+  var FORCA = [["fraco", "débil"], ["moderado", "moderado"], ["forte", "fuerte"]];
+  var maiusc = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
+  // a rajada vem antes do vento médio: rajada forte é vento forte, mesmo com média baixa
+  var forte = function (m) { return (m.raj || 0) / 1.852 > D.rajada; };
+  var forca = function (m) { var nos = (m.pico || m.km) / 1.852; return forte(m) || nos > D.forte ? 2 : nos < D.fraco ? 0 : 1; };
 
   // média de um turno a partir das horas com previsão (o resumo e o gráfico usam a mesma conta)
   function media(lista) {
     var u = 0, v = 0, kmh = 0, raj = 0, mm = 0, tp = -99, nuv = 0, kn = 0, tn = 0;
     lista.forEach(function (h) { if (h[5] != null && h[6] != null) { u += h[5] * Math.sin(h[6] * Math.PI / 180); v += h[5] * Math.cos(h[6] * Math.PI / 180); kmh += h[5]; kn++; }
       raj = Math.max(raj, h[7] || 0); mm += h[3] || 0; if (h[1] != null) { tp = Math.max(tp, h[1]); tn++; } nuv += h[2] || 0; });
-    return { g: (Math.atan2(u, v) * 180 / Math.PI + 360) % 360, km: kn ? Math.round(kmh / kn) : null, raj: Math.round(raj), mm: mm, tp: tn ? tp : null, nuv: lista.length ? nuv / lista.length : null };
+    return { var: kmh > 0 && Math.sqrt(u * u + v * v) < 0.5 * kmh, g: (Math.atan2(u, v) * 180 / Math.PI + 360) % 360, km: kn ? Math.round(kmh / kn) : null, raj: Math.round(raj), mm: mm, tp: tn ? tp : null, nuv: lista.length ? nuv / lista.length : null };
   }
   function turnoAgora() {   // horas do turno de 6 h em curso, de agora até o fim dele
     var a = br(agora), fim = msBR(a.slice(0, 11) + ("0" + (Math.floor(+a.slice(11, 13) / 6) * 6)).slice(-2) + ":00") + 6 * HORA;
     return (D.horas || []).filter(function (h) { var m = msBR(h[0] + ":00"); return h[4] === 1 && m + HORA > agora && m < fim; });
   }
 
+  // vento de um período, hora a hora (no turno em curso, só as horas que faltam): uma média esconderia
+  // o vento que vira ou que aumenta no meio do período
+  function horasDe(b) {
+    var ini = Math.max(new Date(b.ini).getTime(), agora), fim = new Date(b.fim).getTime();
+    return (D.horas || []).filter(function (h) { var m = msBR(h[0] + ":00"); return h[4] === 1 && m + HORA > ini && m < fim; });
+  }
+  // vale por pelo menos 2 horas seguidas (1, se só resta uma hora)
+  function dura(hs, ok) {
+    for (var i = 0, n = 0; i < hs.length; i++) { n = ok(hs[i], i) ? n + 1 : 0; if (n >= Math.min(2, hs.length)) return i - n + 1; }
+    return -1;
+  }
+  function analisa(lista) {
+    var m = media(lista), hs = m.hs = lista.filter(function (h) { return h[5] != null && h[6] != null; });
+    if (!hs.length) return m;
+    var ks = hs.map(function (h) { return h[5]; });
+    m.min = Math.min.apply(null, ks); m.max = Math.max.apply(null, ks);
+    m.pico = Math.max(m.km, ks.length < 2 ? ks[0] : Math.max.apply(null, ks.slice(1).map(function (k, i) { return Math.min(k, ks[i]); })));
+    // rajada forte vale também para as horas vizinhas: a previsão dela só existe de 3 em 3 h
+    m.raj_h = hs.map(function (h, i) { return Math.max(h[7] || 0, i ? hs[i - 1][7] || 0 : 0, i < hs.length - 1 ? hs[i + 1][7] || 0 : 0); });
+    // vento que vira: direção do começo contra a do resto, com vento suficiente para importar
+    var a = media(hs.slice(0, 2)), nos = function (k) { return k / 1.852 >= D.fraco; };
+    var longe = function (g) { var d = Math.abs(g - a.g) % 360; return Math.min(d, 360 - d) >= 67.5; };
+    var v = nos(a.km) ? dura(hs, function (h) { return longe(h[6]) && nos(h[5]); }) : -1;
+    if (v > 0) { var r = media(hs.slice(v)); if (longe(r.g)) m.vira = { de: a.g, para: r.g, h: +hs[v][0].slice(11, 13) }; }
+    // vento forte que só chega depois
+    if (forca(m) === 2) { var d = dura(hs, function (h, i) { return m.raj_h[i] / 1.852 > D.rajada || h[5] / 1.852 > D.forte; }); if (d > 0) m.desde = +hs[d][0].slice(11, 13); }
+    return m;
+  }
+  function vento(b) {
+    var m = analisa(horasDe(b));
+    return m.km != null ? m : analisa([[b.ini.slice(0, 13), null, null, 0, 1, b.kmh, b.g, b.raj]]);
+  }
+  var kmh = function (m) { return (m.max - m.min >= 15 ? m.min + t(" a ", " a ") + m.max : m.km) + ' km/h'; };
+  var partir = function (h) { return [" a partir das\u00a0" + h + "h", " a partir de las " + h + " h"]; };
+  // nota da praia pelo vento. Fraco: todas servem. Brisa (até brisa_nos): nenhuma chega a "Melhor evitar".
+  // Forte: só as abrigadas. Vendaval (média ou rajada): nenhuma. Vale o pior trecho de 2 horas seguidas.
+  function nota(p, b) {
+    b = b === undefined ? sel : b;
+    if (!b || !p.notas) return null;
+    var m = vento(b);
+    if (Math.max(m.pico, m.raj || 0) / 1.852 > D.vendaval) return 0;
+    var hs = m.hs.map(function (h, i) {
+      var n = p.notas[setor(h[6])], nos = h[5] / 1.852;
+      if (m.raj_h[i] / 1.852 > D.rajada || nos > D.forte) return n === 3 ? 3 : 0;
+      return nos < D.fraco ? 3 : nos <= D.brisa ? Math.max(n, 1) : n;
+    });
+    for (var q = 0; q < 3; q++) if (dura(hs, function (n) { return n <= q; }) >= 0) return q;
+    return 3;
+  }
+  // alerta grave da Defesa Civil que alcança o período: a lista perde o verde
+  function grave(b) {
+    if (!b) return false;
+    var ini = Math.max(new Date(b.ini).getTime(), agora), fim = new Date(b.fim).getTime();
+    return (D.alertas || []).some(function (a) { return /^(severe|extreme)$/i.test(a.nivel || "") && (!a.fim || new Date(a.fim).getTime() > ini) && (!a.inicio || new Date(a.inicio).getTime() < fim); });
+  }
+  var cor = function (n) { return n == null ? "x" : n === 3 && grave(sel) ? "g" : n; };
+  // com vento forte, a melhor faixa não promete praia sem vento
+  var faixa = function (n) { return n === 3 && forca(vento(sel)) === 2 ? ["Mais abrigadas", "Más protegidas"] : NIVEL[n]; };
+
+  // chuva de um período: total e horas em que chove (no turno em curso, só o que falta)
+  function chuva(b) {
+    var ini = Math.max(new Date(b.ini).getTime(), agora), fim = new Date(b.fim).getTime(), mm = 0, hs = [], n = 0;
+    (D.horas || []).forEach(function (h) {
+      var m = msBR(h[0] + ":00"); if (h[4] !== 1 || m + HORA <= ini || m >= fim) return;
+      n++; mm += h[3] || 0; if (h[3] >= 0.2) hs.push(+h[0].slice(11, 13));
+    });
+    return n ? { mm: mm, hs: hs } : { mm: b.chuva || 0, hs: [] };
+  }
+  var CHUVA_MM = 1;   // total no período que faz aparecer o aviso e a nuvem de chuva
+  var junta = function (xs, i) { return xs.map(function (x) { return x[i]; }).join(i ? " y " : " e "); };
+  // períodos com chuva ou vento forte, por dia, e dias com risco de raios: um quadro só
+  function porDia(ok) {
+    var dias = [];
+    P.forEach(function (b) {
+      if (!ok(b)) return;
+      var u = dias[dias.length - 1]; if (!u || u.b.dia !== b.dia) dias.push(u = { b: b, hs: [], n: 0 });
+      u.n++; u.hs = u.hs.concat(chuva(b).hs);
+    });
+    return dias;
+  }
+  var baixo = function (d) { return nomeDia(d).map(function (x) { return x.toLowerCase(); }); };
+  function diaPer(u) { var d = baixo(u.b.dia); return u.n > 1 ? d : u.b.per === "manha" ? [d[0] + " de manhã", d[1] + " por la mañana"] : [d[0] + " à tarde", d[1] + " por la tarde"]; }
+  function avisos() {
+    var ch = porDia(function (b) { return chuva(b).mm >= CHUVA_MM; }).map(function (u) {
+      if (!u.hs.length) return diaPer(u);
+      var d = baixo(u.b.dia), a = Math.min.apply(null, u.hs), z = Math.max.apply(null, u.hs) + 1; return [d[0] + " entre " + a + "h e " + z + "h", d[1] + " entre las " + a + " y las " + z + " h"];
+    }), ve = porDia(function (b) { return forca(vento(b)) === 2; }).map(diaPer), pt = [], esp = [], L = [];
+    if (ch.length) { pt.push("chuva " + junta(ch, 0)); esp.push("lluvia " + junta(ch, 1)); }
+    if (ve.length) { pt.push("vento forte " + junta(ve, 0)); esp.push("viento fuerte " + junta(ve, 1)); }
+    if (pt.length) L.push(t(maiusc(pt.join("; ")) + ": evite as trilhas.", maiusc(esp.join("; ")) + ": evitá los senderos."));
+    var ra = idade > 24 * HORA ? [] : (D.raios || []).filter(function (d) { return d === amanha || (d === hoje && +br(agora).slice(11, 13) < 21); }).map(baixo);
+    if (ra.length) L.push(t("Risco de raios " + junta(ra, 0) + ": se trovejar, saia da praia e da trilha.", "Riesgo de rayos " + junta(ra, 1) + ": si truena, salí de la playa y del sendero."));
+    return L.length ? '<div class="aviso">' + L.map(function (x) { return '<p>' + x + '</p>'; }).join("") + '</div>' : "";
+  }
+  // ícone do tempo no botão do período, com o nome para o leitor de tela
+  var TEMPO = { sol: ["sol", "sol"], parcial: ["sol e nuvens", "sol y nubes"], nuvem: ["nublado", "nublado"], chuva: ["chuva", "lluvia"] };
+  function tempo(b) {
+    var ini = new Date(b.ini).getTime(), fim = new Date(b.fim).getTime(), s = 0, n = 0;
+    (D.horas || []).forEach(function (h) { var m = msBR(h[0] + ":00"); if (m + HORA > Math.max(ini, agora) && m < fim && h[2] != null) { s += h[2]; n++; } });
+    var c = chuva(b).mm >= CHUVA_MM ? "chuva" : !n ? "" : s / n < 25 ? "sol" : s / n < 70 ? "parcial" : "nuvem";
+    return c ? ' ' + ic(c) + '<span class="sr">' + t(TEMPO[c][0], TEMPO[c][1]) + '</span>' : "";
+  }
+
+  // ---------- desenhos ----------
+  var traco = function (d, c, w) { return '<path d="' + d + '" fill="none" stroke="var(--' + c + ')" stroke-width="' + (w || 3) + '" stroke-linecap="round"/>'; };
+  // guarda-sol: firme (fraco), inclinado (moderado), virado (forte)
+  function guardaSol(n) {
+    return '<g transform="' + ["", "rotate(20 32 58)", "translate(6 -10) rotate(68 32 34)"][n] + '">' + traco("M32 58V14", "suave") +
+      '<path d="M11 30A21 21 0 0 1 53 30Z" fill="var(--lona)"/><path d="M25 30Q26 15 32 9Q38 15 39 30Z" fill="var(--cartao)"/></g>' + (n === 2 ? traco("M3 14h15", "suave", 2) + traco("M2 46h13", "suave", 2) : "");
+  }
+  var gs = function (n) { return '<svg class="gs" viewBox="0 0 64 64" aria-hidden="true">' + traco("M6 60H58", "sol") + guardaSol(n) + '</svg>'; };
+
   // ---------- 1. resumo do vento ----------
+  function paisagem(n, tm, chuva) {
+    var ceu = tm.noite ? "noite" : "dia", o = '<svg viewBox="0 0 400 130" aria-hidden="true"><rect width="400" height="130" fill="var(--' + ceu + ')"/>';
+    var nuv = function (x, y, e) { return '<path transform="translate(' + x + ' ' + y + ') scale(' + e + ')" d="' + NUV + '" fill="' + (tm.noite ? "#8f9bb3" : "#fbf7ee") + '"/>'; };
+    if (tm.ceu !== "nuvem" && tm.ceu !== "chuva") o += tm.noite ? '<g transform="translate(330 36) scale(1.9)">' + lua(anguloHoje()) + '</g>' : '<circle cx="330" cy="36" r="19" fill="var(--sol)"/>';
+    if (tm.ceu === "parcial" || (tm.noite && tm.ceu === "nuvem")) o += nuv(306, 22, 3);
+    else if (tm.ceu === "nuvem" || tm.ceu === "chuva") o += nuv(296, 6, 4) + nuv(236, 0, 3);
+    if (chuva) o += '<g stroke="var(--mare)" stroke-width="2" stroke-linecap="round"><path d="M312 64l-4 12M328 64l-4 12M344 64l-4 12M252 44l-4 12M266 44l-4 12"/></g>';
+    o += '<path d="M0 92Q60 58 130 84T270 80Q330 62 400 84V130H0Z" fill="var(--morro)"/>' +
+      '<path d="M0 100q25-9 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V130H0Z" fill="var(--mare)" fill-opacity=".55"/><path d="M0 114q25-8 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V130H0Z" fill="var(--mare)" fill-opacity=".6"/>' +
+      '<path d="M0 130V116Q70 98 170 130Z" fill="#ecd9a8"/><g transform="translate(30 14) scale(1.6)">' + guardaSol(n) + '</g>';
+    var L = ["M175 48h80", "M160 34h70q12 0 12-9t-9-8", "M150 62h60q11 0 11 8t-9 7"];
+    return o + '<g fill="none" stroke="' + (tm.noite ? "#e8eefb" : "#13314d") + '" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round">' + L.slice(0, n + 1).map(function (d) { return '<path d="' + d + '"/>'; }).join("") + '</g></svg>';
+  }
   function resumo() {
-    var hs = idade <= 24 * HORA ? turnoAgora() : [], m = media(hs);
-    if (m.km == null) return '<div class="card resumo"><div><h1>' + t("Sem previsão agora", "Sin pronóstico ahora") + '</h1></div><div class="dir"><p>' + t("Olhe o céu e o mar antes de sair.", "Mirá el cielo y el mar antes de salir.") + '</p></div></div>';
-    var nos = m.km / 1.852, nv = nos < D.fraco ? 1 : nos > D.forte || m.raj / 1.852 > D.rajada ? 3 : 2;
-    var tit = [null, t("Vento fraco", "Viento débil"), t("Vento moderado", "Viento moderado"), t("Vento forte", "Viento fuerte")][nv];
-    var med = '<span class="medidor" aria-hidden="true">' + [1, 2, 3].map(function (i) { return '<i' + (i <= nv ? ' class="on"' : '') + '></i>'; }).join("") + '</span>';
-    var tm = tema(hs[0][0], [hs[0][0], m.tp, m.nuv, m.mm, hs.length]), st = setor(m.g);
-    var h = '<div class="card resumo"><div><p class="quando">' + med + t("Agora", "Ahora") + '</p><h1>' + tit + '</h1></div><div class="dir">' +
-      '<p>' + t("De " + DIRX[st][0], "Del " + DIRX[st][1]) + '</p><p>' + m.km + ' km/h' + (m.raj / 1.852 > D.rajada ? t(", rajadas " + m.raj, ", ráfagas " + m.raj) : '') + '</p>' +
-      (m.tp != null ? '<p>' + ic(tm.ceu) + ' ' + Math.round(m.tp) + '°' + (m.mm >= 0.5 ? ' · ' + virgula(Math.round(m.mm * 10) / 10) + ' mm' : '') + '</p>' : '') + '</div></div>';
+    var hs = idade <= 24 * HORA ? turnoAgora() : [], m = analisa(hs);
+    if (m.km == null) return '<div class="card capa"><div class="sem"><h1>' + t("Sem previsão agora", "Sin pronóstico ahora") + '</h1><p>' + t("Olhe o céu e o mar antes de sair.", "Mirá el cielo y el mar antes de salir.") + '</p></div></div>';
+    var n = forca(m), tm = tema(hs[0][0], [hs[0][0], m.tp, m.nuv, m.mm, hs.length]), st = setor(m.vira ? m.vira.de : m.g);
+    var h = '<div class="card capa">' + paisagem(n, tm, tm.ceu === "chuva") + '<div class="tx"><div><p class="sub">' + t("Agora", "Ahora") + '</p><h1>' + t("Vento " + FORCA[n][0], "Viento " + FORCA[n][1]) + '</h1>' + (m.desde ? '<p class="sub">' + t(partir(m.desde)[0], partir(m.desde)[1]) + '</p>' : '') + '</div><div class="dir">' +
+      '<p>' + (m.var && !m.vira ? t("Direção variável", "Dirección variable") : t("De " + DIRX[st][0], "Del " + DIRX[st][1])) + '</p>' + (m.vira ? '<p>' + t("de " + DIRX[setor(m.vira.para)][0] + partir(m.vira.h)[0], "del " + DIRX[setor(m.vira.para)][1] + partir(m.vira.h)[1]) + '</p>' : '') + '<p>' + kmh(m) + (m.tp != null ? ' · ' + ic(tm.ceu) + ' ' + Math.round(m.tp) + '°' : '') + '</p>' +
+      (forte(m) ? '<p>' + t("rajadas ", "ráfagas ") + m.raj + ' km/h</p>' : '') + (m.mm >= 0.5 ? '<p>' + t("chuva ", "lluvia ") + virgula(Math.round(m.mm * 10) / 10) + ' mm</p>' : '') + '</div></div></div>';
     if (idade > 12 * HORA) h += '<p class="aviso">' + t("Previsão de " + D.atualizado.slice(8, 10) + "/" + D.atualizado.slice(5, 7) + " às " + D.atualizado.slice(11, 16) + ".", "Pronóstico del " + D.atualizado.slice(8, 10) + "/" + D.atualizado.slice(5, 7) + " a las " + D.atualizado.slice(11, 16) + ".") + '</p>';
-    if (chove) h += '<p class="aviso">' + t("Previsão de chuva: evite as trilhas.", "Pronóstico de lluvia: evitá los senderos.") + '</p>';
+    h += avisos();
     var mes = +hoje.slice(5, 7);
     if (mes >= 7 && mes <= 11) h += '<p class="aviso">' + t("Baleias-francas: veja do alto da trilha da Vermelha (de barco é proibido).", "Ballenas francas: miralas desde el sendero a la Vermelha (en barco está prohibido).") + '</p>';
     return h;
   }
 
-  // ---------- 2. gráfico por turno: vento, maré, sol e lua, tempo ----------
-  var TURNO = [["madrugada", "madrugada"], ["manhã", "mañana"], ["tarde", "tarde"], ["noite", "noche"]];
-  // fase da lua por data (mês sinódico médio, a partir da lua nova de 06/01/2000 18:14 UTC)
-  var SIN = 29.530588853;
-  function fase(ms) {
-    var d = ((ms - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % SIN; if (d < 0) d += SIN;
-    return { idade: d };
-  }
-  var nLua = 0;
-  function lua(x, y, fz) {   // no hemisfério sul a parte iluminada da crescente fica à esquerda
-    var r = 8, ph = 2 * Math.PI * fz.idade / SIN, c = Math.cos(ph), lado = fz.idade < SIN / 2 ? -1 : 1, rx = Math.abs(c) * r;
-    var ext = lado > 0 ? 1 : 0, term = c > 0 ? (lado > 0 ? 0 : 1) : (lado > 0 ? 1 : 0), id = "lu" + (++nLua);
-    var luz = 'M0 ' + (-r) + 'A' + r + ' ' + r + ' 0 0 ' + ext + ' 0 ' + r + 'A' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + term + ' 0 ' + (-r) + 'Z';
-    var crat = [[-3, -3, 2.2], [2.6, 1.2, 1.6], [-1.2, 3.6, 1.3], [3, -3.8, 1], [-4.6, 1, .9]].map(function (k) { return '<circle cx="' + k[0] + '" cy="' + k[1] + '" r="' + k[2] + '" fill="#c9bf9f"/>'; }).join("");
-    return '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"><circle r="' + (r + 2.5) + '" fill="#f4ecd2" fill-opacity=".25"/>' +
-      '<circle r="' + r + '" fill="#2e3850"/><clipPath id="' + id + '"><path d="' + luz + '"/></clipPath>' +
-      '<g clip-path="url(#' + id + ')"><circle r="' + r + '" fill="#f1e8cc"/>' + crat + '</g><circle r="' + r + '" fill="none" stroke="#8d97ab" stroke-width=".8"/></g>';
-  }
-  function grafL(L) {
-    var T = function (a, b) { return L ? b : a; };
-    // do início do turno anterior (passado, como referência) até o fim da previsão hora a hora
-    var por = {}, fimH = 0;
-    (D.horas || []).some(function (h) { if (h[4] > 1) return true; por[h[0]] = h; fimH = Math.max(fimH, msBR(h[0] + ":00")); return false; });
-    var hAgora = br(agora), ini = msBR(hAgora.slice(0, 11) + ("0" + (Math.floor(+hAgora.slice(11, 13) / 6) * 6)).slice(-2) + ":00") - 6 * HORA;
-    var hs = [];
-    for (var ms0 = ini; ms0 <= Math.min(fimH, agora + 48 * HORA); ms0 += HORA) { var k = br(ms0).slice(0, 13); hs.push(por[k] || [k, null, null, 0, 1, null, null, null]); }
-    if (hs.length < 9) return "";
-    // agrupa em turnos de 6 h; turno do fim com menos de 3 h sai
-    var ps = [];
-    hs.forEach(function (h) { var k = h[0].slice(0, 10) + Math.floor(+h[0].slice(11, 13) / 6); if (!ps.length || ps[ps.length - 1].k !== k) ps.push({ k: k, hs: [] }); ps[ps.length - 1].hs.push(h); });
-    if (ps.length > 1 && ps[ps.length - 1].hs.length < 3) ps.pop();
-    var PX = 24, T0 = msBR(ps[0].hs[0][0] + ":00"), n = ps.reduce(function (a, p) { return a + p.hs.length; }, 0), W = n * PX;
-    var X = function (ms) { return (ms - T0) / HORA * PX; };
-    var Y0 = 40, Y1 = 224, f = function (v) { return v.toFixed(1); };
-    var o = [], sr = [];
-    // fundo: noite, e dia exatamente do nascer ao pôr do sol; chuva por hora por cima
-    o.push('<rect x="0" y="' + Y0 + '" width="' + W + '" height="' + (Y1 - Y0) + '" class="b-noite"/>');
-    var SOL = Object.keys(D.sol).sort().map(function (dia) { return [msBR(dia + "T" + D.sol[dia][0]), msBR(dia + "T" + D.sol[dia][1]), D.sol[dia]]; });
-    SOL.forEach(function (s) { var a = Math.max(0, X(s[0])), b = Math.min(W, X(s[1])); if (b > a) o.push('<rect x="' + f(a) + '" y="' + Y0 + '" width="' + f(b - a) + '" height="' + (Y1 - Y0) + '" class="b-dia"/>'); });
-    hs.slice(0, n).forEach(function (h, i) { if (h[3] / h[4] >= 0.3) o.push('<rect x="' + i * PX + '" y="' + Y0 + '" width="' + PX + '" height="' + (Y1 - Y0) + '" class="b-chuva"/>'); });
-    SOL.forEach(function (s) { [[s[0], s[2][0]], [s[1], s[2][1]]].forEach(function (e) { var x = X(e[0]); if (x > 2 && x < W - 2) o.push('<line x1="' + f(x) + '" y1="' + Y0 + '" x2="' + f(x) + '" y2="' + Y1 + '" class="solh"/><text class="te" x="' + f(e[0] === s[0] ? x - 4 : x + 4) + '" y="' + (Y1 - 6) + '" text-anchor="' + (e[0] === s[0] ? "end" : "start") + '">' + e[1] + '</text>'); }); });
-    var posFundo = o.length;
-    // maré: curva contínua
-    var pts = [], lo = 9, hi = -9;
-    for (var ms = T0; ms <= T0 + n * HORA; ms += 15 * 6e4) { var m = mareEm(ms); if (m) { pts.push([X(ms), m.alt]); lo = Math.min(lo, m.alt); hi = Math.max(hi, m.alt); } }
-    var MY = function (a) { return Y1 - 14 - (a - lo) / Math.max(hi - lo, 0.3) * 80; };
-    if (pts.length > 1) {
-      var d = pts.map(function (p, i) { return (i ? "L" : "M") + f(p[0]) + " " + f(MY(p[1])); }).join("");
-      o.push('<path class="marf" d="' + d + 'L' + f(pts[pts.length - 1][0]) + ' ' + Y1 + 'L' + f(pts[0][0]) + ' ' + Y1 + 'Z"/><path class="mar" d="' + d + '"/>');
-      M.forEach(function (m) {
-        var x = X(m.ms); if (x < 4 || x > W - 4) return;
-        var hh = hs[Math.min(n - 1, Math.floor(x / PX))], cl = tema(hh[0], hh).noite ? "te" : "tc", y = MY(m.alt);
-        o.push('<circle cx="' + f(x) + '" cy="' + f(y) + '" r="3" fill="#2f8fd8"/><text class="' + cl + '" x="' + f(x) + '" y="' + f(m.tipo === "alta" || y + 15 > Y1 - 22 ? y - 8 : y + 16) + '" text-anchor="middle">' +
-          (m.tipo === "alta" ? T("alta ", "alta ") : T("baixa ", "baja ")) + m.hm + '</text>');
-      });
+  // ---------- 5. mais sobre o dia: vento e tempo por turno, maré, sol e lua ----------
+  var TURNO = [["Madrugada", "Madrugada"], ["Manhã", "Mañana"], ["Tarde", "Tarde"], ["Noite", "Noche"]];
+  var ts = function (a, b) { return '<tspan data-l="pt">' + a + '</tspan><tspan data-l="es">' + b + '</tspan>'; };
+  var f = function (v) { return v.toFixed(1); };
+  // turno anterior, agora no centro e os próximos ao rolar
+  function turnos() {
+    var por = {}, a = br(agora), ini = msBR(a.slice(0, 11) + ("0" + Math.floor(+a.slice(11, 13) / 6) * 6).slice(-2) + ":00");
+    (D.horas || []).forEach(function (h) { if (h[4] === 1) por[h[0]] = h; });
+    var o = "";
+    for (var i = -1; i < 8; i++) {
+      var p0 = ini + i * 6 * HORA, hs = [], k0 = br(p0);
+      for (var j = 0; j < 6; j++) { var x = por[br(p0 + j * HORA).slice(0, 13)]; if (x) hs.push(x); }
+      if (i === 0) hs = turnoAgora();
+      if (i > 0 && hs.length < 3) break;
+      var m = analisa(hs), nt = TURNO[Math.floor(+k0.slice(11, 13) / 6)], dia = nomeDia(k0.slice(0, 10));
+      o += '<div class="' + (i === 0 ? "ag" : i < 0 ? "ant" : "") + '"><b>' + (i === 0 ? t("Agora", "Ahora") : t(nt[0], nt[1])) + '</b><small>' + (i < 0 ? t("previsto", "previsto") : t(dia[0], dia[1])) + '</small>';
+      if (m.km == null) { o += '<small style="margin:auto">' + t("sem previsão guardada", "sin pronóstico guardado") + '</small></div>'; continue; }
+      var n = forca(m), meio = hs[Math.floor(hs.length / 2)], tm = tema(meio[0], [meio[0], m.tp, m.nuv, m.mm, hs.length]), st = setor(m.vira ? m.vira.de : m.g);
+      o += gs(n) + '<b>' + t(maiusc(FORCA[n][0]), maiusc(FORCA[n][1])) + '</b><span>' + (m.var && !m.vira ? t("variável", "variable") : t("de " + R16[st][0], "del " + R16[st][1])) + (m.vira ? t(", depois " + R16[setor(m.vira.para)][0], ", luego " + R16[setor(m.vira.para)][1]) : '') + '</span><span>' + kmh(m) + '</span>' +
+        (forte(m) ? '<span>' + t("rajadas ", "ráfagas ") + m.raj + '</span>' : '') + (m.tp != null ? '<span>' + ic(tm.ceu) + ' ' + Math.round(m.tp) + '°</span>' : '') +
+        (m.mm >= 0.5 ? '<span>' + virgula(Math.round(m.mm * 10) / 10) + ' mm</span>' : '') + '</div>';
     }
-    // sol: arco do nascer ao pôr; lua: arco do pôr ao nascer seguinte, com a fase daquela noite
-    var na = X(agora);
-    function arco(a, b, cls, desenho) {
-      if (b < 0 || a > W) return;
-      var rx = (b - a) / 2, cx = a + rx, fr = (na - a) / (b - a), th = fr >= 0 && fr <= 1 ? Math.PI * (1 - fr) : Math.PI / 2;
-      o.push('<path class="' + cls + '" d="M' + f(a) + ' ' + Y0 + 'A' + f(rx) + ' 26 0 0 1 ' + f(b) + ' ' + Y0 + '"/>');
-      var sx = cx + rx * Math.cos(th), sy = Y0 - 26 * Math.sin(th);
-      if (sx > 6 && sx < W - 6) o.push(desenho(sx, sy));
+    return '<div class="turnos" tabindex="0">' + o + '</div>';
+  }
+  // maré de 6 h atrás até 18 h à frente
+  function mare() {
+    var T0 = agora - 6 * HORA, X = function (ms) { return (ms - T0) / HORA * 15; }, pts = [], lo = 9, hi = -9;
+    for (var ms = T0; ms <= T0 + 24 * HORA; ms += 15 * 6e4) { var m = mareEm(ms); if (m) { pts.push([X(ms), m.alt]); lo = Math.min(lo, m.alt); hi = Math.max(hi, m.alt); } }
+    if (pts.length < 2) return "";
+    var Y = function (a) { return 92 - (a - lo) / Math.max(hi - lo, 0.3) * 58; };
+    var d = pts.map(function (p, i) { return (i ? "L" : "M") + f(p[0]) + " " + f(Y(p[1])); }).join(""), na = mareEm(agora);
+    var o = '<path class="marf" d="' + d + 'L' + f(pts[pts.length - 1][0]) + ' 116L' + f(pts[0][0]) + ' 116Z"/><path class="mar" d="' + d + '"/>';
+    M.forEach(function (m) {
+      var x = X(m.ms); if (x < 2 || x > 358) return;
+      o += '<circle cx="' + f(x) + '" cy="' + f(Y(m.alt)) + '" r="3" fill="var(--mare)"/><text x="' + f(Math.max(30, Math.min(330, x))) + '" y="' + f(m.tipo === "alta" ? Y(m.alt) - 9 : Y(m.alt) + 17) + '" text-anchor="middle">' + (m.tipo === "alta" ? "alta " : ts("baixa ", "baja ")) + m.hm + '</text>';
+    });
+    if (na) {   // "agora" embaixo quando a maré alta está perto, em cima quando é a baixa: não cobre o horário dela
+      var perto = M.slice().sort(function (a, b) { return Math.abs(a.ms - agora) - Math.abs(b.ms - agora); })[0], sob = perto.tipo === "alta", y = Y(na.alt);
+      o += '<path d="M90 ' + f(y) + 'V' + (sob ? 102 : 14) + '" stroke="var(--acao)" stroke-width="1.5"/><circle cx="90" cy="' + f(y) + '" r="5" fill="var(--acao)"/><text x="90" y="' + (sob ? 114 : 10) + '" text-anchor="middle" font-weight="700" style="fill:var(--acao)">' + ts("agora", "ahora") + '</text>';
     }
-    SOL.forEach(function (s, i) {
-      arco(X(s[0]), X(s[1]), "arco", function (x, y) { return '<circle class="sol" cx="' + f(x) + '" cy="' + f(y) + '" r="6.5"/>'; });
-      var prox = SOL[i + 1] ? SOL[i + 1][0] : s[0] + 24 * HORA;
-      arco(X(s[1]), X(prox), "arcol", function (x, y) { var fz = fase((s[1] + prox) / 2); return lua(x, y, fz); });
-    });
-    // por turno: separador, vento (seta para onde sopra), tempo, nome embaixo
-    var x0 = 0, atual = null;
-    ps.forEach(function (p, i) {
-      var w = p.hs.length * PX, p0 = msBR(p.hs[0][0] + ":00"), agoraAqui = p0 <= agora && agora < p0 + p.hs.length * HORA;
-      var mm0 = media(agoraAqui ? turnoAgora() : p.hs), g = mm0.g, km = mm0.km, raj = mm0.raj, mm = mm0.mm, tp = mm0.tp == null ? -99 : mm0.tp, mid = p.hs[Math.floor(p.hs.length / 2)];
-      var tmm = tema(mid[0], [mid[0], tp, mm0.nuv, mm, p.hs.length]);
-      var cl = p.hs.slice(0, 3).filter(function (h) { return tema(h[0], h).noite; }).length >= 2 ? "te" : "tc";
-      if (i) o.push('<line class="sep" x1="' + x0 + '" y1="' + Y0 + '" x2="' + x0 + '" y2="' + Y1 + '"/>');
-      if (agoraAqui) atual = [x0, w];
-      var cx = x0 + w / 2, yy = Y0 + 50;
-      if (km != null) o.push('<g transform="translate(' + cx + ' ' + (Y0 + 16) + ') rotate(' + f(g + 180) + ')"><path d="M0 -10L6 2L1.5 1L1.5 10L-1.5 10L-1.5 1L-6 2Z" class="' + cl + '"/></g>' +
-        '<text class="' + cl + '" x="' + cx + '" y="' + (Y0 + 40) + '" text-anchor="middle" font-weight="700">' + T("de ", "del ") + R16[setor(g)][L] + '</text>' +
-        '<text class="' + cl + '" x="' + cx + '" y="' + (Y0 + 53) + '" text-anchor="middle">' + km + ' km/h</text>');
-      yy = Y0 + 66;
-      if (raj / 1.852 > D.rajada) { o.push('<text class="' + cl + '" x="' + cx + '" y="' + yy + '" text-anchor="middle">' + T("rajadas ", "ráfagas ") + Math.round(raj) + '</text>'); yy += 14; }
-      if (km == null && tp === -99) o.push('<text class="' + cl + '" x="' + cx + '" y="' + (Y0 + 40) + '" text-anchor="middle">' + T("sem previsão guardada", "sin pronóstico guardado") + '</text>');
-      else if (tp > -99) { var ttx = Math.round(tp) + '°' + (mm >= 0.5 ? ' · ' + virgula(Math.round(mm * 10) / 10) + ' mm' : ''), lw = ttx.length * 6.6 + 20;
-        o.push((tmm.ceu ? '<g class="ic ic-' + cl.slice(1) + '" transform="translate(' + f(cx - lw / 2) + ' ' + (yy - 12) + ')">' + ICONE[tmm.ceu] + '</g>' : '') +
-          '<text class="' + cl + '" x="' + f(cx - lw / 2 + 20) + '" y="' + yy + '">' + ttx + '</text>'); }
-      var dd = p.hs[0][0].slice(0, 10), nd = nomeDia(dd), tu = TURNO[Math.floor(+p.hs[p.hs.length - 1][0].slice(11, 13) / 6)];
-      o.push('<text class="tx" x="' + (x0 + w / 2) + '" y="' + (Y1 + 34) + '" text-anchor="middle" font-weight="700">' + T(nd[0] + " · " + tu[0], nd[1] + " · " + tu[1]) + '</text>');
-      if (tp > -99 || km != null) sr.push(T(nd[0] + ", " + tu[0], nd[1] + ", " + tu[1]) + ': ' + T("vento ", "viento ") + (km != null ? R16[setor(g)][L] + ' ' + km + ' km/h' : '') + ', ' + Math.round(tp) + '°. ');
-      x0 += w;
-    });
-    // turno atual: bordas laterais para marcar o presente
-    if (atual) o.push('<rect x="' + (atual[0] + 1.5) + '" y="' + (Y0 + 1.5) + '" width="' + (atual[1] - 3) + '" height="' + (Y1 - Y0 - 3) + '" fill="none" stroke="var(--acao)" stroke-width="3" rx="4"/>');
-    // eixo das horas
-    o.push('<line class="eixo" x1="0" y1="' + Y1 + '" x2="' + W + '" y2="' + Y1 + '"/>');
-    hs.slice(0, n).forEach(function (h, i) { var hh = +h[0].slice(11, 13); o.push('<line class="eixo" x1="' + i * PX + '" y1="' + Y1 + '" x2="' + i * PX + '" y2="' + (Y1 + (hh % 2 ? 3 : 6)) + '"/>' + (hh % 2 ? '' : '<text class="ts" x="' + i * PX + '" y="' + (Y1 + 17) + '" text-anchor="' + (i ? "middle" : "start") + '">' + hh + 'h</text>')); });
-    var xa = X(agora); if (xa > 0 && xa < W) o.splice(posFundo, 0, '<rect x="0" y="' + Y0 + '" width="' + f(xa) + '" height="' + (Y1 - Y0) + '" class="passou"/>');
-    if (xa > 0 && xa < W) o.push('' + (hs.some(function (h) { return h[1] != null && msBR(h[0] + ":00") + HORA <= agora; }) ? '<text class="ts" x="6" y="' + (Y1 - 6) + '" font-style="italic">' + T("previsto", "previsto") + '</text>' : '') +
-      '<text x="' + f(atual ? atual[0] + atual[1] / 2 : xa) + '" y="' + (Y0 - 4) + '" text-anchor="middle" font-weight="700" fill="var(--acao)">' + T("agora", "ahora") + '</text>');
-    return '<div data-l="' + (L ? 'es' : 'pt') + '">' +
-      '<div class="graf" tabindex="0" data-agora="' + f(X(agora)) + '"><svg width="' + W + '" height="' + (Y1 + 42) + '" viewBox="0 0 ' + W + ' ' + (Y1 + 42) + '" aria-hidden="true">' + o.join("") + '</svg></div>' +
-      '<p class="sr">' + sr.join("") + '</p>' +
-      '<p class="legenda">' + T("Maré: Marinha do Brasil, Porto de Imbituba", "Marea: Marina de Brasil, Puerto de Imbituba") + '.</p></div>';
+    return '<svg class="des" viewBox="0 0 360 118" role="img" aria-label="' + (es ? "Marea" : "Maré") + '">' + o + '</svg>' +
+      '<p class="legenda" style="margin:4px 0 12px">' + (na ? t(na.sobe ? "Subindo. " : "Descendo. ", na.sobe ? "Subiendo. " : "Bajando. ") : "") + t("Marinha do Brasil, Porto de Imbituba.", "Marina de Brasil, Puerto de Imbituba.") + '</p>';
   }
 
-  function grafico() { var a = grafL(0); return a ? '<h2 class="sec">' + t("Vento, maré e tempo", "Viento, marea y tiempo") + '</h2>' + a + grafL(1) : ""; }
+  // fase desenhada pelo ângulo entre Sol e Lua (0 nova, 180 cheia); no hemisfério sul a crescente é iluminada à esquerda
+  var nLua = 0;
+  function anguloHoje() { var L = D.lua || {}, a = (L.angulo || {})[hoje]; return a == null ? 180 : a; }
+  function lua(ang) {
+    var r = 10, c = Math.cos(ang * Math.PI / 180), lado = ang < 180 ? -1 : 1, rx = Math.abs(c) * r;
+    var ex = lado > 0 ? 1 : 0, term = c > 0 ? (lado > 0 ? 0 : 1) : (lado > 0 ? 1 : 0), id = "lu" + (++nLua);
+    var luz = 'M0 ' + (-r) + 'A' + r + ' ' + r + ' 0 0 ' + ex + ' 0 ' + r + 'A' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + term + ' 0 ' + (-r) + 'Z';
+    var crat = [[-3.7, -3.7, 2.7], [3.2, 1.5, 2], [-1.5, 4.5, 1.6], [3.7, -4.7, 1.2], [-5.7, 1.2, 1.1]].map(function (k) { return '<circle cx="' + k[0] + '" cy="' + k[1] + '" r="' + k[2] + '" fill="#d3c69c"/>'; }).join("");
+    return '<circle r="' + r + '" fill="#3d4760"/><clipPath id="' + id + '"><path d="' + luz + '"/></clipPath><g clip-path="url(#' + id + ')"><circle r="' + r + '" fill="#f1e2b4"/>' + crat + '</g><circle r="' + r + '" fill="none" stroke="#8d97ab" stroke-width=".8"/>';
+  }
+  // a passagem em curso (ou a próxima) do astro pelo céu
+  function passagem(ev) {
+    for (var i = 0; i < ev.length - 1; i++) if (ev[i][1] === "nasce" && ev[i + 1][1] === "poe" && msBR(ev[i + 1][0]) > agora) return [ev[i][0], ev[i + 1][0]];
+    return null;
+  }
+  function arco(p, cls, desenho, nome) {
+    if (!p) return "";
+    var a = msBR(p[0]), b = msBR(p[1]), fr = (agora - a) / (b - a), no = fr >= 0, th = Math.PI * (1 - Math.max(0, fr));
+    var hora = function (iso) { var d = iso.slice(0, 10), n = nomeDia(d); return '<dd>' + iso.slice(11, 16) + (d === hoje ? '' : '<small>' + (msBR(iso) < agora ? t("ontem", "ayer") : t(n[0].toLowerCase(), n[1].toLowerCase())) + '</small>') + '</dd>'; };
+    return '<div><svg class="des" viewBox="0 0 160 82" aria-hidden="true"><path class="' + cls + '" d="M18 68A62 52 0 0 1 142 68"/><path class="fio" d="M4 68H156"/>' +
+      '<g transform="translate(' + f(80 + 62 * Math.cos(th)) + ' ' + f(68 - 52 * Math.sin(th)) + ')"' + (no ? '' : ' opacity=".55"') + '>' + desenho + '</g></svg>' +
+      '<p class="sr">' + nome + '</p><dl><div><dt>' + t("Nasce", "Sale") + '</dt>' + hora(p[0]) + '</div><div><dt>' + t("Põe-se", "Se pone") + '</dt>' + hora(p[1]) + '</div></dl></div>';
+  }
+  function ceus() {
+    var S = []; Object.keys(D.sol).sort().forEach(function (d) { S.push([d + "T" + D.sol[d][0], "nasce"], [d + "T" + D.sol[d][1], "poe"]); });
+    var L = D.lua || { eventos: [], fases: [] }, F = [["Nova", "Nueva"], ["Crescente", "Creciente"], ["Cheia", "Llena"], ["Minguante", "Menguante"]];
+    var item = function (ang, a, b, d, c) { return '<div class="' + c + '"><svg viewBox="-12 -12 24 24" aria-hidden="true">' + lua(ang) + '</svg><b>' + t(a, b) + '</b><span>' + d.slice(8, 10) + '/' + d.slice(5, 7) + '</span></div>'; };
+    var prox = L.fases.filter(function (x) { return x[0] > hoje; }).slice(0, 4), dia = L.fases.filter(function (x) { return x[0] === hoje; })[0];
+    return '<div class="ceus">' + arco(passagem(S), "arco", '<circle r="10" fill="var(--sol)"/>', t("Sol", "Sol")) + arco(passagem(L.eventos), "arcol", lua(anguloHoje()), t("Lua", "Luna")) + '</div>' +
+      (prox.length === 4 ? '<div class="ciclo">' + item(dia ? dia[1] * 90 : anguloHoje(), "Hoje", "Hoy", hoje, "ag") + prox.map(function (x) { return item(x[1] * 90, F[x[1]][0], F[x[1]][1], x[0], ""); }).join("") + '</div>' : '');
+  }
+  function mais() {
+    var bloco = function (icone, a, b, corpo) { return corpo ? '<details data-id="' + a + '"><summary><svg class="ic" viewBox="0 0 16 16" aria-hidden="true">' + icone + '</svg><span>' + t(a, b) + '</span></summary>' + corpo + '</details>' : ''; };
+    return '<h2 class="sec">' + t("Mais sobre o dia", "Más sobre el día") + '</h2><div class="mais">' +
+      bloco('<path d="M1.5 6h8a2 2 0 1 0-2-2M1.5 9h11a2 2 0 1 1-2 2M1.5 12h5"/>', "Vento e tempo", "Viento y tiempo", idade <= 24 * HORA ? turnos() : "") +
+      bloco('<path d="M1 6q1.8-2 3.5 0t3.5 0 3.5 0 3.5 0M1 11q1.8-2 3.5 0t3.5 0 3.5 0 3.5 0"/>', "Maré", "Marea", mare()) +
+      bloco(ICONE.sol, "Sol e lua", "Sol y luna", ceus()) + '</div>';
+  }
 
   // ---------- 3 e 4. praias em grade de três colunas: cor = qualidade pelo vento ----------
-  var km = function (p) { return p.km == null ? "" : virgula(p.km) + " km" + (p.so_trilha ? t(" + trilha", " + sendero") : ""); };
+  var km = function (p) { return p.km == null ? "" : t("A " + virgula(p.km) + " km da casa", "A " + virgula(p.km) + " km de la casa") + (p.so_trilha ? t(" + trilha", " + sendero") : "") + " · "; };
+  // elevação real da trilha, todas na mesma escala vertical (0 a 100 m)
+  function perfil(tr) {
+    var e = tr.elevacao; if (!e) return "";
+    var linha = function (z) { return z.map(function (a, i) { return (i ? "L" : "M") + f(i / (z.length - 1) * 100) + " " + f(43 - a * 0.42); }).join(""); };
+    return '<svg class="perfil" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">' + e.caminhos.map(function (c, i) { return '<path class="c' + (i + 1) + '" d="' + linha(c.alt) + (i ? '' : 'V44H0Z') + '"/>'; }).join("") + '</svg>';
+  }
+  function pontas(tr) {
+    var e = tr.elevacao; if (!e) return "";
+    return '<p class="pontas"><span>' + esc(e.de) + '</span><span>' + esc(e.ate) + '</span></p><p class="det" style="margin-bottom:8px">' + t("Ponto mais alto: cerca de ", "Punto más alto: unos ") +
+      e.caminhos.map(function (c) { return c.topo + " m" + (c.pt ? " " + t(esc(c.pt), esc(c.es)) : ""); }).join(e.caminhos.length > 1 ? t(" (área) e ", " (área) y ") : "") + (e.caminhos.length > 1 ? t(" (tracejado)", " (línea punteada)") : "") + '.</p>';
+  }
   function fichaTrilha(tr) {
     return '<p>' + (tr.nivel ? '<b>' + t(DIFT[tr.nivel][0], DIFT[tr.nivel][1]) + '</b> · ' : '') + tt(tr.ext) + '</p>' + (tr.fatos && tr.fatos.length ? '<ul>' + tr.fatos.map(function (x) { return '<li>' + tt(x) + '</li>'; }).join("") + '</ul>' : '') +
       (tr.melhor ? '<p class="det">' + tt(tr.melhor) + '</p>' : '') + (tr.inicio ? ext(mapa(tr.inicio), t("Como chegar ao início", "Cómo llegar al inicio")) : '');
@@ -348,26 +480,36 @@
   var nomeC = function (p) { return esc(p.curto || p.nome); };
   var rota = function (p) { return p.curto ? '<p class="rota">' + esc(p.nome) + '</p>' : ''; };
   function praia(p) {
-    var n = nota(p), tr = (p.trilhas || []).map(function (id) { return D.trilhas.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
-    var topo = '<details><summary><span class="nome"><span class="ponto p' + (n == null ? "x" : n) + '" aria-hidden="true"></span><span>' + nomeC(p) + (n != null ? '<span class="sr"> (' + t(NIVEL[n][0], NIVEL[n][1]) + ')</span>' : '') + '</span></span><span class="km">' + km(p) + '</span></summary><div class="corpo">' + rota(p) + '<p>' + tt(p.resumo) + '</p>' +
-      (p.fatos && p.fatos.length ? '<ul>' + p.fatos.map(function (x) { return '<li>' + tt(x) + '</li>'; }).join("") + '</ul>' : '');
-    if (p.so_trilha && tr.length) return topo + tr.map(function (x) { return '<p class="det"><b>' + esc(x.nome) + '</b></p>' + fichaTrilha(x); }).join("") + '</div></details>';
-    return topo + '<p class="det">' + (p.dif ? t(ACESSO[p.dif][0], ACESSO[p.dif][1]) : '') + (p.melhor ? ' · ' + tt(p.melhor) : '') +
+    var n = nota(p), tr = (p.trilhas || []).map(function (id) { return D.trilhas.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean), so = p.so_trilha && tr.length;
+    var topo = '<details data-id="' + esc(p.id) + '"><summary><span class="nome"><span class="ponto p' + cor(n) + '" aria-hidden="true"></span><span>' + nomeC(p) + (n != null ? '<span class="sr"> (' + t(faixa(n)[0], faixa(n)[1]) + ')</span>' : '') + '</span></span>' + (so ? perfil(tr[0]) : '') + '</summary><div class="corpo">' + (so ? pontas(tr[0]) : '') + rota(p) + '<p>' + tt(p.resumo) + '</p>' +
+      (p.fatos && p.fatos.length ? '<ul>' + p.fatos.map(function (x) { return '<li>' + tt(x) + '</li>'; }).join("") + '</ul>' : '') + '<p class="det">' + km(p);
+    if (so) return topo.replace(/ · $/, "") + '</p>' + tr.map(function (x) { return '<p class="det"><b>' + esc(x.nome) + '</b></p>' + fichaTrilha(x); }).join("") + '</div></details>';
+    return topo + (p.dif ? t(ACESSO[p.dif][0], ACESSO[p.dif][1]) : '') + (p.melhor ? ' · ' + tt(p.melhor) : '') +
       (tr.length ? ' · ' + t("Trilha daqui: ", "Sendero desde acá: ") + tr.map(function (x) { return esc(x.curto || x.nome); }).join(", ") : '') + '</p>' +
       ext(mapa(p.mapa), t("Como chegar", "Cómo llegar")) + '</div></details>';
   }
   var alfa = function (a, b) { return (a.curto || a.nome).localeCompare(b.curto || b.nome, "pt"); };
   var ordem = function (a, b) { var x = nota(a), y = nota(b); x = x == null ? -1 : x; y = y == null ? -1 : y; return y - x || alfa(a, b); };
-  function praias() {
-    var normais = D.praias.filter(function (p) { return !trilhaOuDificil(p); }).sort(ordem), h = "";
+  function lista() {
+    var normais = D.praias.filter(function (p) { return !trilhaOuDificil(p); }).sort(ordem), h = "", m = sel && vento(sel);
+    if (grave(sel)) h += '<p class="aviso">' + t("Há aviso grave da Defesa Civil para este período. Abra o aviso no topo.", "Hay un aviso grave de Defensa Civil para este período. Abrí el aviso de arriba.") + '</p>';
+    if (m && (m.vira || m.desde || m.max - m.min >= 15)) {
+      var x = function (i) { return (m.vira ? (i ? "Del " : "De ") + DIRX[setor(m.vira.de)][i] + (i ? "; del " : "; de ") + DIRX[setor(m.vira.para)][i] + partir(m.vira.h)[i] : m.desde ? (i ? "Fuerte" : "Forte") + partir(m.desde)[i] : "De " + m.min + " a " + m.max + " km/h") + (i ? ". El color considera el peor tramo." : ". A cor considera o pior trecho."); };
+      h += '<p class="sub muda">' + t(x(0), x(1)) + '</p>';
+    }
     [3, 2, 1, 0, null].forEach(function (n) {
-      var xs = normais.filter(function (p) { return nota(p) === n || (n === null && nota(p) == null); });
+      var xs = normais.filter(function (p) { return nota(p) === n; });
       if (!xs.length) return;
-      var nome = n === null ? ["Sem avaliação", "Sin evaluación"] : NIVEL[n];
-      h += '<p class="faixa f' + (n === null ? "x" : n) + '">' + t(nome[0], nome[1]) + '</p>' +
-        '<div class="grade">' + xs.map(praia).join("") + '</div>';
+      var nome = n === null ? ["Sem avaliação", "Sin evaluación"] : faixa(n);
+      h += '<div class="bloco" style="--k:var(--' + (cor(n) === "x" || cor(n) === "g" ? "suave" : "n" + n) + ')"><h3 class="faixa f' + (cor(n) === "g" ? "x" : cor(n)) + '">' + t(nome[0], nome[1]) + '</h3><div class="grade">' + xs.map(praia).join("") + '</div></div>';
     });
-    return '<h2 class="sec">' + t("Praias conforme o vento", "Playas según el viento") + '</h2>' + h;
+    return h + (sel ? '<p class="sub so-vento">' + t("A cor é só o vento. No mar, siga a bandeira.", "El color es solo el viento. En el mar, seguí la bandera.") + '</p>' : '');
+  }
+  function praias() {
+    return '<h2 class="sec">' + t("Praias conforme o vento", "Playas según el viento") + '</h2><div class="abas">' + P.map(function (b, i) {
+      var m = vento(b), n = forca(m), q = new Date(b.ini).getTime() <= agora ? t("Agora", "Ahora") : b.dia === hoje ? (b.per === "manha" ? t("De manhã", "A la mañana") : t("À tarde", "A la tarde")) : quando(b);
+      return '<button type="button" aria-pressed="' + (b === sel) + '" data-i="' + i + '">' + gs(n) + '<span>' + q + '</span><small>' + t(maiusc(FORCA[n][0]), maiusc(FORCA[n][1])) + tempo(b) + '</small></button>';
+    }).join("") + '</div><div id="lista">' + lista() + '</div>';
   }
 
   // ---------- 4. praias só por trilha e trilhas ----------
@@ -376,7 +518,7 @@
     var h = '<h2 class="sec">' + t("Trilhas", "Senderos") + '</h2>';
     var juntas = {}; dificeis.forEach(function (p) { if (p.so_trilha) (p.trilhas || []).forEach(function (id) { juntas[id] = 1; }); });
     return h + '<div class="grade">' + dificeis.map(praia).join("") + D.trilhas.filter(function (tr) { return !juntas[tr.id]; }).sort(alfa).map(function (tr) {
-      return '<details><summary><span class="nome"><span class="ponto vazio" aria-hidden="true"></span><span>' + nomeC(tr) + '</span></span></summary><div class="corpo">' + rota(tr) + fichaTrilha(tr) + '</div></details>';
+      return '<details data-id="' + esc(tr.id) + '"><summary><span class="nome"><span class="ponto vazio" aria-hidden="true"></span><span>' + nomeC(tr) + '</span></span>' + perfil(tr) + '</summary><div class="corpo">' + pontas(tr) + rota(tr) + fichaTrilha(tr) + '</div></details>';
     }).join("") + '</div>';
   }
 
@@ -412,10 +554,58 @@
     return '<details class="card topo"><summary><span class="al-t">⚠ ' + tit + '</span></summary>' + xs.map(itemAlerta).join("") + '</details>';
   }
   var card = function (h) { return h ? '<section class="card">' + h + '</section>' : ''; };
-  $("v").innerHTML = resumo() + alertasTopo() + card(grafico()) + card(praias()) + card(trilhas()) +
-    card(antes()) + (function (a) { return a ? card(a) : '<p class="nota fora">' + sms() + '</p>'; })(alertas());
-  centrar();
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(function () {});
+  function montar() {
+    relogio();
+    var a = D.atualizado; $("atualizado").textContent = a.slice(8, 10) + "/" + a.slice(5, 7) + " " + a.slice(11, 16);
+    var al = alertas();
+    $("v").innerHTML = resumo() + alertasTopo() + card(praias()) + '<section class="card" id="trilhas">' + trilhas() + '</section>' + card(mais()) +
+      card(antes()) + (al ? card(al) : '<p class="nota fora">' + sms() + '</p>');
+    Array.prototype.forEach.call(document.querySelectorAll(".abas button"), function (b, i, todos) {
+      b.onclick = function () {   // troca o período: praias e o ponto da Vermelha nas trilhas
+        sel = P[i];
+        Array.prototype.forEach.call(todos, function (x) { x.setAttribute("aria-pressed", x === b); });
+        $("lista").innerHTML = lista(); $("trilhas").innerHTML = trilhas();
+      };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".mais > details"), function (d) { d.ontoggle = centrar; });
+  }
+  montar();
+  // refaz a tela sem fechar o que a pessoa abriu nem trocar o período que ela escolheu
+  function refazer() {
+    var ab = Array.prototype.map.call(document.querySelectorAll("details[open][data-id]"), function (d) { return d.getAttribute("data-id"); });
+    var per = sel && sel !== B ? sel.ini : null, y = window.pageYOffset;
+    montar();
+    P.forEach(function (b, i) { if (b.ini === per) document.querySelectorAll(".abas button")[i].onclick(); });
+    Array.prototype.forEach.call(document.querySelectorAll("details[data-id]"), function (d) { if (ab.indexOf(d.getAttribute("data-id")) >= 0) d.open = true; });
+    window.scrollTo(0, y);
+  }
+
+  // app deixado aberto: ao voltar depois de 1 h, ou se o turno mudou, refaz a tela com a hora certa e busca a previsão nova
+  var turno = function (ms) { return Math.floor((ms - 3 * HORA) / (6 * HORA)); }, buscando = false;
+  function voltar() {
+    if (document.visibilityState === "hidden" || buscando) return;
+    var n = Date.now(); if (Math.abs(n - agora) < HORA && turno(n) === turno(agora)) return;
+    refazer();
+    if (!window.fetch || !/^https?:$/.test(location.protocol)) return;
+    buscando = true;
+    var fim = function () { buscando = false; };
+    setTimeout(fim, 3e4);   // rede muda: libera para tentar de novo
+    fetch("./?t=" + n, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(aplicar).catch(function () {}).then(fim);
+  }
+  function aplicar(x) {
+    var el = x && new DOMParser().parseFromString(x, "text/html").getElementById("dados"), novo = el && JSON.parse(el.textContent);
+    if (novo && novo.atualizado > D.atualizado) { D = novo; refazer(); }
+  }
+  document.addEventListener("visibilitychange", voltar);
+  window.addEventListener("pageshow", voltar);
+  setInterval(voltar, 5 * 6e4);
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+    // sinal fraco: a página abriu com o guia salvo e o novo chegou depois
+    navigator.serviceWorker.addEventListener("message", function (e) {
+      if (e.data === "novo" && window.caches) caches.match("./").then(function (r) { return r ? r.text() : ""; }).then(aplicar).catch(function () {});
+    });
+  }
 })();
 </script>
 </body>
